@@ -1,0 +1,103 @@
+.input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.label {
+  letter-spacing: var(--font-letter-spacing);
+}
+
+.control {
+  --field-padding-inline: var(--input-padding-inline);
+  --field-icon-gap: var(--control-icon-gap);
+  --field-icon-color: var(--color-text);
+
+  position: relative;
+}
+
+.search {
+  --field-padding-inline: var(--search-padding-inline);
+  --field-icon-gap: var(--space-sm);
+  --field-icon-color: var(--color-text-secondary);
+}
+
+.field {
+  display: block;
+  inline-size: 100%;
+  padding-block: calc(var(--control-padding-block) - var(--control-border-width));
+  padding-inline: var(--field-padding-inline);
+  border: var(--control-border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font: inherit;
+  letter-spacing: var(--font-letter-spacing);
+  color: var(--color-text);
+  background-color: transparent;
+  appearance: none;
+}
+
+.field::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.field::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.field:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.search .field {
+  border-color: transparent;
+  background-color: var(--color-bg-secondary);
+}
+
+.search .fieldError {
+  border-color: var(--color-error);
+}
+
+.fieldWithIconLeft {
+  padding-inline-start: calc(
+    var(--field-padding-inline) + var(--control-icon-size) + var(--field-icon-gap)
+  );
+}
+
+.fieldWithIconRight {
+  padding-inline-end: calc(
+    var(--field-padding-inline) + var(--control-icon-size) + var(--field-icon-gap)
+  );
+}
+
+.fieldError {
+  border-color: var(--color-error);
+}
+
+.icon {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--control-icon-size);
+  block-size: var(--control-icon-size);
+  margin-block: auto;
+  color: var(--field-icon-color);
+  pointer-events: none;
+}
+
+.iconLeft {
+  inset-inline-start: var(--field-padding-inline);
+}
+
+.iconRight {
+  inset-inline-end: var(--field-padding-inline);
+}
+
+.errorText {
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-xs);
+  letter-spacing: var(--font-letter-spacing);
+  color: var(--color-error);
+}

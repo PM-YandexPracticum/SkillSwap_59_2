@@ -63,6 +63,7 @@
   --control-height: 48px;
   --control-padding-block: 12px;
   --input-padding-inline: 20px;
+  --search-padding-inline: 12px;
   --control-border-width: 1px;
   --control-icon-size: 24px;
   --control-icon-gap: 10px;
@@ -135,4 +136,16 @@ button {
   border: none;
   background: none;
   font: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+  clip-path: inset(100%);
+  overflow: hidden;
 }
