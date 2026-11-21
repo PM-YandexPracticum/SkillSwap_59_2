@@ -63,6 +63,13 @@
   --control-height: 48px;
   --control-padding-block: 12px;
   --input-padding-inline: 20px;
+  --control-border-width: 1px;
+  --control-icon-size: 24px;
+  --control-icon-gap: 10px;
+
+  /* Focus */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
 
   /* Typography */
   --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;

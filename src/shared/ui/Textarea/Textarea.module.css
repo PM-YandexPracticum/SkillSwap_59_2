@@ -1,0 +1,56 @@
+.textarea {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.label {
+  letter-spacing: var(--font-letter-spacing);
+}
+
+.control {
+  position: relative;
+}
+
+.field {
+  display: block;
+  inline-size: 100%;
+  padding-block: calc(var(--control-padding-block) - var(--control-border-width));
+  padding-inline: var(--input-padding-inline);
+  border: var(--control-border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  font: inherit;
+  letter-spacing: var(--font-letter-spacing);
+  color: var(--color-text);
+  background-color: transparent;
+  resize: vertical;
+}
+
+.field::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.field:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.fieldWithIcon {
+  padding-inline-end: calc(
+    var(--input-padding-inline) + var(--control-icon-size) + var(--control-icon-gap)
+  );
+}
+
+.icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--input-padding-inline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--control-icon-size);
+  block-size: var(--control-icon-size);
+  margin-block: auto;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
