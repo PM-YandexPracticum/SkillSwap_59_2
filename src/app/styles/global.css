@@ -59,6 +59,11 @@
   --space-xl: 32px;
   --space-2xl: 48px;
 
+  /* Controls */
+  --control-height: 48px;
+  --control-padding-block: 12px;
+  --input-padding-inline: 20px;
+
   /* Typography */
   --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
   --font-size-sm: 0.875rem;
