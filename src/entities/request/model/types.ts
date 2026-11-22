@@ -1,1 +1,1 @@
-export type { SwapRequest, RequestStatus } from '@/shared/types'
+export type { ExchangeResponse } from '@/shared/types'

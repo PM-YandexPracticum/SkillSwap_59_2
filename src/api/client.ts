@@ -1,0 +1,27 @@
+const API_URL = 'https://beluza.pythonanywhere.com/api/'
+const TOKEN_KEY = 'skillswap_token'
+
+export const getAuthToken = (): string | null => localStorage.getItem(TOKEN_KEY)
+export const setAuthToken = (token: string): void => localStorage.setItem(TOKEN_KEY, token)
+export const clearAuthToken = (): void => localStorage.removeItem(TOKEN_KEY)
+
+// Как checkResponse в учебном burger-api.ts: ошибка превращается в Error.
+const checkResponse = async <T>(response: Response): Promise<T> => {
+  if (response.status === 204) return undefined as T
+
+  const data = (await response.json().catch(() => null)) as unknown
+  if (!response.ok) {
+    const firstError = data && typeof data === 'object' ? Object.values(data)[0] : null
+    const message = Array.isArray(firstError) ? firstError[0] : firstError
+    throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос к серверу')
+  }
+  return data as T
+}
+
+export const request = <T>(path: string, options: RequestInit = {}, withToken = true): Promise<T> => {
+  const headers = new Headers(options.headers)
+  const token = withToken ? getAuthToken() : null
+  if (token) headers.set('Authorization', `Token ${token}`)
+
+  return fetch(`${API_URL}${path}`, { ...options, headers }).then(checkResponse<T>)
+}
