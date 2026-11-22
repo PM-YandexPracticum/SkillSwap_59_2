@@ -27,7 +27,7 @@ npm run dev
 
 ```
 src/
-├── api/                  # fetch-функции для загрузки JSON-моков
+├── api/                  # функции для запросов к серверу
 ├── app/
 │   ├── providers/        # StoreProvider, RouterProvider
 │   └── styles/           # global.css с CSS-переменными
@@ -45,19 +45,35 @@ src/
 ├── store/                # Redux store и типизированные хуки
 └── widgets/              # Составные блоки: Header, SkillCard, FiltersBar
 
-public/
-└── db/
-    ├── skills.json       # Добавь сюда моки навыков
-    └── users.json        # Добавь сюда моки пользователей
 ```
 
 ---
 
-## Моки данных
+## Работа с API
 
-Файлы `public/db/skills.json` и `public/db/users.json` **пустые**.
+Функции для запросов находятся в src/api. Они разделены по темам: авторизация,
+каталог, профиль, навыки, избранное и уведомления. Общие типы лежат в
+src/shared/types/index.ts. Функции можно импортировать из @/api.
 
-Структура объектов описана в `src/shared/types/index.ts`.
+Для каталога есть fetchUsers и fetchUserById. В fetchUserById нужно передавать
+ID пользователя. fetchUsers и getFavorites возвращают сразу весь список,
+поэтому фильтрация делается на фронте.
+
+Для форм с категориями есть getCategories и getSubcategories. После выбора
+категории подкатегории можно отфильтровать по category_id.
+
+Для регистрации, входа и профиля есть registerUser, loginUser, getMe и
+updateMe. После входа токен сохраняется в браузере и добавляется к запросам
+автоматически. Аватар загружается отдельно через uploadMyAvatar.
+
+Свой навык можно получить через getMySkill и изменить через updateMySkill.
+Фотографии навыка добавляются и удаляются отдельными запросами. Для избранного
+и обмена есть getFavorites, setFavorite и offerExchange.
+
+Уведомления загружаются через getNotifications. После изменения уведомлений
+список лучше запросить заново, чтобы на странице появились актуальные данные.
+
+Старые файлы в public/db остались от шаблона и больше не используются.
 
 ---
 
@@ -95,6 +111,12 @@ VITE_APP_TITLE=SkillSwap
 ```
 
 Доступ в коде: `import.meta.env.VITE_APP_TITLE`
+
+---
+
+## Адрес API
+
+Все запросы отправляются на https://beluza.pythonanywhere.com/api/.
 
 ---
 
