@@ -40,7 +40,7 @@
 /* Фокус с клавиатуры */
 .trigger:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(171  210  122 / 0.4);
+  box-shadow: 0 0 0 3px rgba(171  210  122 / 40%);
   border-color: var(--color-primary);
 }
 
@@ -110,7 +110,7 @@
 
 /* Выбранная опция */
 .selected {
-  background-color: rgba(171  210  122 / 0.15);
+  background-color: rgba(171  210  122 / 15%);
   font-weight: var(--font-weight-medium);
 }
 
