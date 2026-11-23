@@ -1,0 +1,126 @@
+/* Контейнер селекта */
+.select {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-sans);
+  width: 206px;
+}
+
+/* Кнопка-триггер */
+.trigger {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--control-height);
+  padding: var(--control-padding-block) var(--input-padding-inline);
+  gap: var(--control-icon-gap);
+  background-color: var(--color-bg);
+  border: var(--control-border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: var(--font-letter-spacing);
+  color: var(--color-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-sizing: border-box;
+}
+
+/* При наведении и открытии — обводка акцентом */
+.trigger:hover,
+.open .trigger {
+  border-color: var(--color-primary);
+}
+
+/* Фокус с клавиатуры */
+.trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(171  210  122 / 40%);
+  border-color: var(--color-primary);
+}
+
+/* Текст внутри */
+.value {
+  flex-grow: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text);
+}
+
+/* Placeholder */
+.placeholder {
+  color: var(--color-text-secondary);
+}
+
+/* Стрелочка */
+.arrow {
+  flex-shrink: 0;
+  width: var(--control-icon-size);
+  height: var(--control-icon-size);
+  color: var(--color-text);
+  transition: transform 0.2s ease;
+}
+
+/* Поворот стрелочки при открытии */
+.open .arrow {
+  transform: rotate(180deg);
+}
+
+/* Выпадающий список */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  min-width: 100%;
+  background-color: var(--color-bg);
+  border: var(--control-border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  list-style: none;
+  padding: 4px 0;
+  margin: 0;
+  z-index: 100;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Опция списка */
+.option {
+  padding: var(--control-padding-block) var(--input-padding-inline);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: 24px;
+  letter-spacing: var(--font-letter-spacing);
+  color: var(--color-text);
+  transition: background-color 0.15s ease;
+}
+
+.option:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+/* Выбранная опция */
+.selected {
+  background-color: rgba(171  210  122 / 15%);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Отключенное состояние */
+.disabled .trigger {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--color-bg-secondary);
+}
+
+.disabled .trigger:hover {
+  border-color: var(--color-border);
+}
