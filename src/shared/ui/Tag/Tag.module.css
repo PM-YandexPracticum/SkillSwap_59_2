@@ -1,0 +1,92 @@
+/* Базовые стили тега */
+.tag {
+  display: inline-flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-xs);
+  border-radius: 20px;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: var(--font-letter-spacing);
+  color: var(--color-text);
+  cursor: default;
+}
+
+/* md — для карточек */
+.md {
+  padding: var(--space-sm) 12px;
+  gap: var(--space-xs);
+  height: 32px;
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-xs);
+  border-radius: 20px;
+}
+
+/* sm — для фильтров */
+.sm {
+  padding: var(--control-padding-block) var(--button-padding-inline);
+  gap: var(--space-sm);
+  height: var(--control-height);
+  font-size: var(--font-size-base);
+  line-height: 24px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-secondary);
+}
+
+/* Цвета */
+.md.yellow {
+  background-color: var(--tag-yellow);
+}
+
+.md.green {
+  background-color: var(--tag-green);
+}
+
+.md.blue {
+  background-color: var(--tag-blue);
+}
+
+.md.pink {
+  background-color: var(--tag-pink);
+}
+
+.md.purple {
+  background-color: var(--tag-purple);
+}
+
+.md.grey {
+  background-color: var(--tag-grey);
+}
+
+.md.peach {
+  background-color: var(--tag-peach);
+}
+
+/* Кнопка-крестик */
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-icon-size);
+  height: var(--control-icon-size);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1;
+  border-radius: 50%;
+  transition: background-color 0.15s ease;
+}
+
+.close:hover {
+  background-color: rgb(0 0 0 / 5%);
+}
+
+.close:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
+}
