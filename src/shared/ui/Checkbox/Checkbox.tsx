@@ -10,7 +10,7 @@ import styles from './Checkbox.module.css';
 export interface CheckboxProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange'> {
   children?: ReactNode;
-  checked?: boolean;
+  checked: boolean;
   indeterminate?: boolean;
   onChange?: (checked: boolean) => void;
   disabled?: boolean;
@@ -22,7 +22,7 @@ export interface CheckboxProps
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
   {
     children,
-    checked = false,
+    checked,
     indeterminate = false,
     onChange,
     disabled = false,

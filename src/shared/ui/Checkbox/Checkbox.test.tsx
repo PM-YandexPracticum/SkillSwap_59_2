@@ -4,13 +4,13 @@ import { Checkbox } from './Checkbox';
 
 describe('Checkbox', () => {
   it('отображает текст', () => {
-    render(<Checkbox>Музыка и звук</Checkbox>);
+    render(<Checkbox checked={false}>Музыка и звук</Checkbox>);
     expect(screen.getByText('Музыка и звук')).toBeInTheDocument();
   });
 
   it('вызывает onChange при клике', () => {
     const onChange = vi.fn();
-    render(<Checkbox onChange={onChange}>Музыка и звук</Checkbox>);
+    render(<Checkbox checked={false} onChange={onChange}>Музыка и звук</Checkbox>);
 
     fireEvent.click(screen.getByText('Музыка и звук'));
     expect(onChange).toHaveBeenCalledTimes(1);
@@ -25,7 +25,7 @@ describe('Checkbox', () => {
 
   it('поддерживает indeterminate', () => {
     render(
-      <Checkbox indeterminate onChange={() => { }}>
+      <Checkbox checked={false} indeterminate onChange={() => { }}>
         Творчество и искусство
       </Checkbox>,
     );
@@ -36,7 +36,7 @@ describe('Checkbox', () => {
   it('не вызывает onChange в disabled', () => {
     const onChange = vi.fn();
     render(
-      <Checkbox disabled onChange={onChange}>
+      <Checkbox checked={false} disabled onChange={onChange}>
         Музыка и звук
       </Checkbox>,
     );
@@ -48,7 +48,7 @@ describe('Checkbox', () => {
   it('пробрасывает ref и name/value', () => {
     const ref = createRef<HTMLInputElement>();
     render(
-      <Checkbox ref={ref} name="skill" value="music" onChange={() => { }}>
+      <Checkbox ref={ref} checked={false} name="skill" value="music" onChange={() => { }}>
         Музыка и звук
       </Checkbox>,
     );
