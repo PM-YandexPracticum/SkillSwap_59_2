@@ -1,47 +1,55 @@
-
 .container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  padding: 100px 30px 84px;
+}
+
+.content {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  grid-column: 2;
   justify-content: center;
-  min-height: 60vh;
-  padding: 40px 20px;
+  align-items: center;
+  gap: 40px;
+}
+
+.mainContent {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.textContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: min(460px, 100%);
   text-align: center;
 }
 
-.illustration {
-  margin-bottom: 40px;
-}
-
 .title {
-  margin: 0 0 4px;
-  font-family: var(--font-sans);
-  font-size: 24px;
-  font-weight: 500;
+  margin: 0;
   color: var(--color-text);
+  font-family: Jost, var(--font-sans);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: -0.011em;
 }
 
 .subtitle {
-  width: min(460px, 100%);
-  margin: 0 0 32px;
-  font-family: var(--font-sans);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
+  margin: 0;
   color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.02em;
 }
 
 .actions {
-  display: flex;
-  gap: var(--space-lg);
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.buttonWrapper {
-  min-width: 200px;
-}
-
-.buttonWrapper button {
-  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
 }
