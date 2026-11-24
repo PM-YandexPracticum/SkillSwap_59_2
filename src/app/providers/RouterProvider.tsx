@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
+import { checkAuth } from '@/features/auth/model/authSlice'
 import { ROUTES } from '@/shared/lib/constants'
+import { useAppDispatch } from '@/store/hooks'
 
 // Lazy-загрузка страниц — каждая страница грузится только при переходе на неё
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'))
@@ -10,8 +12,16 @@ const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'))
 const CreateSkillPage = lazy(() => import('@/pages/CreateSkillPage'))
 const LoginPage = lazy(() => import('@/pages/LoginPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
+const ServerErrorPage = lazy(() => import('@/pages/ServerErrorPage'))
+const AboutProjectPage = lazy(() => import('@/pages/AboutProjectPage'))
 
 export function AppRouter() {
+  const dispatch = useAppDispatch()
+
+  useEffect(() => {
+    void dispatch(checkAuth())
+  }, [dispatch])
+
   return (
     <BrowserRouter>
       <Suspense fallback={<div>Загрузка...</div>}>
@@ -25,7 +35,8 @@ export function AppRouter() {
           {/* Защищённые маршруты — добавь PrivateRoute обёртку */}
           <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
           <Route path={ROUTES.CREATE} element={<CreateSkillPage />} />
-
+          <Route path="/about" element={<AboutProjectPage />} />
+          <Route path="/500" element={<ServerErrorPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

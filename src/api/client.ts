@@ -23,5 +23,8 @@ export const request = <T>(path: string, options: RequestInit = {}, withToken = 
   const token = withToken ? getAuthToken() : null
   if (token) headers.set('Authorization', `Token ${token}`)
 
-  return fetch(`${API_URL}${path}`, { ...options, headers }).then(checkResponse<T>)
+  return fetch(`${API_URL}${path}`, { ...options, headers }).then((response) => {
+    if (response.status === 401) clearAuthToken()
+    return checkResponse<T>(response)
+  })
 }

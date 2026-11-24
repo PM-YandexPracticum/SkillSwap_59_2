@@ -89,6 +89,24 @@ updateMe. После входа токен сохраняется в брауз�
 | `npm run test` | Запуск тестов |
 | `npm run test:watch` | Тесты в watch-режиме |
 | `npm run test:coverage` | Покрытие (цель ≥ 70%) |
+| `npm run storybook` | Запуск Storybook на порту 6006 |
+| `npm run build-storybook` | Сборка Storybook в `storybook-static` |
+
+---
+
+## Storybook
+
+Компоненты UI Kit из `src/shared/ui` можно посмотреть отдельно от приложения:
+
+```bash
+npm run storybook
+```
+
+Открой [http://localhost:6006](http://localhost:6006)
+
+Истории лежат рядом с компонентами, например `src/shared/ui/Button/Button.stories.tsx`. Общие стили приложения подключены в `.storybook/preview.ts`.
+
+Сборка статической версии — `npm run build-storybook`, результат в папке `storybook-static` (в git не попадает).
 
 ---
 

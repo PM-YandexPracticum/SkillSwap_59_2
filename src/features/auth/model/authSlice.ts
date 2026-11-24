@@ -1,0 +1,98 @@
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+import { getAuthToken, getMe, loginUser, logoutUser, registerUser } from '@/api'
+import type { CurrentUser, LoginInput, RegisterInput } from '@/shared/types'
+
+interface AuthState {
+  user: CurrentUser | null
+  isAuthChecked: boolean
+  isLoading: boolean
+  error: string | null
+}
+
+const initialState: AuthState = {
+  user: null,
+  isAuthChecked: false,
+  isLoading: false,
+  error: null,
+}
+
+export const checkAuth = createAsyncThunk('auth/checkAuth', async () => {
+  if (!getAuthToken()) return null
+
+  try {
+    return await getMe()
+  } catch {
+    return null
+  }
+})
+
+export const login = createAsyncThunk('auth/login', async (data: LoginInput) => {
+  const response = await loginUser(data)
+  return response.user
+})
+
+export const register = createAsyncThunk('auth/register', async (data: RegisterInput) => {
+  const response = await registerUser(data)
+  return response.user
+})
+
+export const logout = createAsyncThunk('auth/logout', async () => {
+  try {
+    await logoutUser()
+  } catch {
+    // logoutUser удаляет локальный токен даже при ошибке запроса.
+  }
+})
+
+const authSlice = createSlice({
+  name: 'auth',
+  initialState,
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(checkAuth.fulfilled, (state, action) => {
+        state.user = action.payload
+        state.isAuthChecked = true
+      })
+      .addCase(checkAuth.rejected, (state) => {
+        state.isAuthChecked = true
+      })
+      .addCase(login.pending, (state) => {
+        state.isLoading = true
+        state.error = null
+      })
+      .addCase(login.fulfilled, (state, action) => {
+        state.user = action.payload
+        state.isAuthChecked = true
+        state.isLoading = false
+      })
+      .addCase(login.rejected, (state, action) => {
+        state.isLoading = false
+        state.error = action.error.message ?? 'Не удалось войти'
+      })
+      .addCase(register.pending, (state) => {
+        state.isLoading = true
+        state.error = null
+      })
+      .addCase(register.fulfilled, (state, action) => {
+        state.user = action.payload
+        state.isAuthChecked = true
+        state.isLoading = false
+      })
+      .addCase(register.rejected, (state, action) => {
+        state.isLoading = false
+        state.error = action.error.message ?? 'Не удалось зарегистрироваться'
+      })
+      .addCase(logout.pending, (state) => {
+        state.isLoading = true
+      })
+      .addCase(logout.fulfilled, (state) => {
+        state.user = null
+        state.isAuthChecked = true
+        state.isLoading = false
+        state.error = null
+      })
+  },
+})
+
+export default authSlice.reducer
