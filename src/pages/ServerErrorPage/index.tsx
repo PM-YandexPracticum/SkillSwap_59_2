@@ -14,7 +14,7 @@ export default function ServerErrorPage() {
 
         <div className={styles.mainContent}>
           <div className={styles.textContainer}>
-            <h1 className={styles.title}>На сервере произошла ошибка</h1>
+            <h1 className={styles.title}>На сервере произошла ошибка</h1>
             <p className={styles.subtitle}>
               Попробуйте позже или вернитесь на главную страницу
             </p>
