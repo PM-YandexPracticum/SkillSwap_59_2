@@ -4,8 +4,6 @@
   width: 1136px;
   max-width: 100%;
   justify-self: center;
-  padding: 60px;
-  background-color: var(--color-bg);
 }
 
 .column {
