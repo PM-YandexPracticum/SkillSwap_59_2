@@ -12,6 +12,7 @@ const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'))
 const CreateSkillPage = lazy(() => import('@/pages/CreateSkillPage'))
 const LoginPage = lazy(() => import('@/pages/LoginPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
+const CategoriesPage = lazy(() => import('@/pages/CategoriesPage'))
 
 export function AppRouter() {
   const dispatch = useAppDispatch()
@@ -33,7 +34,8 @@ export function AppRouter() {
           {/* Защищённые маршруты — добавь PrivateRoute обёртку */}
           <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
           <Route path={ROUTES.CREATE} element={<CreateSkillPage />} />
-
+          <Route path={ROUTES.CATEGORIES} element={<CategoriesPage />} />
+          
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
