@@ -60,14 +60,14 @@
   --color-success: #22c55e;
 
   /* Spacing */
-  --space-4: 4px;
-  --space-8: 8px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
   --space-12: 12px;
-  --space-16: 16px;
-  --space-24: 24px;
-  --space-32: 32px;
   --space-40: 40px;
-  --space-48: 48px;
 
   /* Controls */
   --control-height: 48px;
