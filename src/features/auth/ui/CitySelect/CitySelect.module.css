@@ -1,0 +1,103 @@
+.citySelect {
+  --city-select-border-light: #e4e8df;
+  
+  position: relative;
+  inline-size: 100%;
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+.inputWrapper input {
+  padding-inline-end: calc(
+    var(--input-padding-inline) + var(--control-icon-size) + var(--control-icon-gap)
+  );
+}
+
+.inputWrapper .actionButton {
+  position: absolute;
+  inset-inline-end: var(--input-padding-inline);
+  inset-block-end: calc((var(--control-height) - var(--control-icon-size)) / 2);
+  inline-size: var(--control-icon-size);
+  block-size: var(--control-icon-size);
+  color: var(--color-text);
+}
+
+.open .inputWrapper input {
+  border-color: var(--city-select-border-light);
+  background-color: var(--color-bg-secondary);
+}
+
+.open .inputWrapper input:focus-visible {
+  outline: none;
+}
+
+.open .inputWrapper::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: var(--control-height);
+  border: var(--control-border-width) solid var(--color-border);
+  border-block-end: none;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  pointer-events: none;
+}
+
+.cityList {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  z-index: 100;
+  max-block-size: 200px;
+  overflow-y: auto;
+  list-style: none;
+  background-color: var(--color-bg-secondary);
+  border: var(--control-border-width) solid var(--color-border);
+  border-block-start: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding-block: var(--space-xs);
+}
+
+.cityList::-webkit-scrollbar {
+  width: 4px;
+}
+
+.cityList::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: var(--radius-lg);
+}
+
+.cityList::-webkit-scrollbar-thumb {
+  background-color: var(--city-select-border-light);
+  border-radius: var(--radius-sm);
+}
+
+.cityList::-webkit-scrollbar-button {
+  display: none;
+}
+
+.cityOption {
+  display: block;
+  inline-size: 100%;
+  padding: var(--space-xs) var(--input-padding-inline);
+  text-align: start;
+  font: inherit;
+  letter-spacing: var(--font-letter-spacing);
+  color: var(--color-text);
+}
+
+.cityOption:hover {
+  background-color: var(--color-bg);
+}
+
+.cityOption:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.emptyMessage {
+  padding: var(--space-xs) var(--input-padding-inline);
+  color: var(--color-text-secondary);
+}
