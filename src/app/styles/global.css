@@ -76,28 +76,21 @@
   --tag-peach: #f7ebe5; /* Дом и уют */
 
   /* Spacing */
-<<<<<<< HEAD
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 32px;
-  --space-2xl: 48px;
   --space-12: 12px;
   --space-20: 20px;
   --space-36: 36px;
   --space-40: 40px;
   --space-60: 60px;
-=======
   --space-4: 4px;
   --space-8: 8px;
   --space-12: 12px;
-  --space-16: 16px;
-  --space-24: 24px;
-  --space-32: 32px;
   --space-40: 40px;
   --space-48: 48px;
->>>>>>> 79f2363 (feat: implement CategoryDirectory widget with Jost font and styling)
 
   /* Controls */
   --control-height: 48px;
@@ -126,11 +119,8 @@
   --font-line-height-xs: 1rem;
   --font-line-height-sm: 1.5rem;
   --font-line-height-lg: 1.75rem;
-<<<<<<< HEAD
   --font-line-height-xl: 2rem;
   --font-line-height-2xl: 2.5rem;
-=======
->>>>>>> 79f2363 (feat: implement CategoryDirectory widget with Jost font and styling)
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semi-bold: 600;
