@@ -10,10 +10,6 @@ dist-ssr
 # Coverage
 coverage
 
-# Storybook
-storybook-static
-*storybook.log
-
 # Env
 .env
 .env.local
@@ -39,3 +35,6 @@ pnpm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+*storybook.log
+storybook-static

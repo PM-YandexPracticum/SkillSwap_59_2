@@ -1,1 +1,0 @@
-export { CategoryDirectory } from './CategoryDirectory'

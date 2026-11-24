@@ -1,6 +1,0 @@
-export { BriefcaseIcon } from './BriefcaseIcon'
-export { GlobeIcon } from './GlobeIcon'
-export { HouseIcon } from './HouseIcon'
-export { PaletteIcon } from './PaletteIcon'
-export { BookIcon } from './BookIcon'
-export { LeafIcon } from './LeafIcon'
