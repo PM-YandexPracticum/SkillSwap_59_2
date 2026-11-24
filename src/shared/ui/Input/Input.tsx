@@ -8,6 +8,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   iconRight?: ReactNode
   isError?: boolean
   errorText?: string
+  onIconRightClick?: () => void
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
@@ -16,6 +17,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     variant = 'default',
     iconLeft,
     iconRight,
+    onIconRightClick,
     isError = false,
     errorText,
     id,
@@ -68,11 +70,21 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             {iconLeft}
           </span>
         )}
-        {iconRight && (
-          <span className={`${styles.icon} ${styles.iconRight}`} aria-hidden="true">
-            {iconRight}
-          </span>
-        )}
+        {iconRight &&
+          (onIconRightClick ? (
+            <button
+              type="button"
+              className={`${styles.icon} ${styles.iconRight}`}
+              onClick={onIconRightClick}
+              aria-label="Переключить видимость данных"
+            >
+              {iconRight}
+            </button>
+          ) : (
+            <span className={`${styles.icon} ${styles.iconRight}`} aria-hidden="true">
+              {iconRight}
+            </span>
+          ))}
       </div>
       {hasErrorText && (
         <p id={errorId} className={styles.errorText}>

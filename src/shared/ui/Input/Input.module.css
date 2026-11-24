@@ -44,6 +44,11 @@
   appearance: none;
 }
 
+.field::-ms-reveal,
+.field::-ms-clear {
+  display: none;
+}
+
 .field:focus-visible {
   outline: var(--focus-ring-width) solid var(--color-link);
   outline-offset: var(--focus-ring-offset);
@@ -85,6 +90,15 @@
   margin-block: auto;
   color: var(--field-icon-color);
   pointer-events: none;
+}
+
+button.icon {
+  z-index: 1;
+  padding: 0;
+  border: none;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 .iconLeft {
