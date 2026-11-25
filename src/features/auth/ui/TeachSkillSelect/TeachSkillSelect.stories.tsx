@@ -99,7 +99,7 @@ const mockCategories: Category[] = [
 ]
 
 export const Default: Story = {
-  render: () => {
+  render: function Render() {
     const [subcategoryId, setSubcategoryId] = useState<number | null>(null)
 
     return (
@@ -119,7 +119,7 @@ export const Default: Story = {
 }
 
 export const WithPreselectedSubcategory: Story = {
-  render: () => {
+  render: function Render() {
     const [subcategoryId, setSubcategoryId] = useState<number | null>(20)
 
     return (
