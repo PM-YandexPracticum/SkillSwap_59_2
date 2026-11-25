@@ -1,0 +1,267 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  padding: 18px 36px;
+  background-color: var(--color-bg);
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  margin: 16px auto 10px;
+  max-inline-size: 1368px;
+}
+
+.logoContainer {
+  flex-shrink: 0;
+  margin-right: 32px;
+}
+
+.logoIcon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.menu {
+  display: inline-flex;
+  gap: var(--space-xl);
+  margin-right: 32px;
+}
+
+.menuLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border: none;
+  padding: 0;
+  color: var(--color-text);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-base);
+  background: none;
+  cursor: pointer;
+}
+
+.arrowIcon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.searchWrapper {
+  margin-right: 32px;
+  inline-size: 50%;
+  max-inline-size: 648px;
+}
+
+.groupeRight {
+  display: inline-flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.iconButton {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  border: none;
+  color: var(--color-text);
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
+  inline-size: 40px;
+}
+
+.authButtonsContainer {
+  display: flex;
+  gap: var(--space-sm);
+  margin-left: 32px;
+  inline-size: 308px;
+}
+
+.userControls {
+  display: flex;
+  align-items: center;
+}
+
+.dropdownWrapper {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  height: var(--space-sm);
+  border-radius: 50%;
+  background-color: #e05b41;
+  inline-size: var(--space-sm);
+}
+
+.notificationsPopover {
+  position: absolute;
+  top: 70px;
+  right: -140px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  border: var(--control-border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-40);
+  background-color: var(--color-bg-secondary);
+  inline-size: 556px;
+}
+
+.notificationSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.popoverHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.popoverTitle {
+  color: var(--color-text);
+  font-family: var(--font-jost);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-2xl);
+}
+
+.popoverActionButton {
+  border: none;
+  color: var(--color-link);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
+  background: none;
+  cursor: pointer;
+}
+
+.skillsPopover {
+  position: absolute;
+  top: 70px;
+  left: -293px;
+  z-index: 10;
+  display: none;
+  border: var(--control-border-width) solid var(--color-text-secondary);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-secondary);
+}
+
+.skillsPopover > * {
+  background-color: transparent;
+}
+
+.popoverVisible {
+  display: block;
+}
+
+.notificationList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  list-style: none;
+}
+
+.notificationItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.notificationRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  inline-size: 100%;
+}
+
+.lampIcon {
+  flex-shrink: 0;
+  height: 40px;
+  inline-size: 40px;
+}
+
+.notificationContent {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.notificationItemTitle {
+  margin: 0 0 2px;
+  color: var(--color-text);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-base);
+  line-height: var(--font-line-height-sm);
+}
+
+.notificationSubtext {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-xs);
+}
+
+.notificationDate {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-base);
+  white-space: nowrap;
+}
+
+.profileTrigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  border: none;
+  padding: var(--space-xs);
+  background: none;
+  cursor: pointer;
+}
+
+.userName {
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+}
+
+.avatar {
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profilePopover {
+  position: absolute;
+  top: 70px;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  border: var(--control-border-width) solid var(--color-text-secondary);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  background-color: var(--color-bg-secondary);
+}
+
+.profileMenuItem {
+  display: inline-flex;
+  gap: var(--space-sm);
+  border: none;
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  text-align: left;
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
+  inline-size: 100%;
+}
