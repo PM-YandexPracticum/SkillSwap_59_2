@@ -100,7 +100,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
             type="button"
             className={styles.iconButton}
             aria-label="переключить тему"
-            onClick={() => console.log('')}
+            onClick={() => console.log('заглушка темной темы')}
           >
             <img src="/images/icons/moon.svg" alt="" />
           </button>
@@ -275,7 +275,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                       className={styles.profileMenuItem}
                       onClick={() => {
                         closeDropdowns()
-                        console.log('')
+                        console.log('заглушка выхода из аккаунта')
                       }}
                     >
                       <span>Выйти&nbsp;из&nbsp;аккаунта</span>
