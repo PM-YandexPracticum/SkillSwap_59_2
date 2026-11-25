@@ -1,5 +1,6 @@
 {
   "extends": ["stylelint-config-standard"],
+  "ignoreFiles": ["src/stories/**"],
   "rules": {
     "selector-class-pattern": null,
     "no-descending-specificity": null
