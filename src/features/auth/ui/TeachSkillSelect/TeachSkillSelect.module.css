@@ -5,6 +5,10 @@
   width: 100%;
 }
 
+.field + .field {
+  margin-top: var(--space-lg);
+}
+
 .label {
   font-family: var(--font-sans);
   font-size: var(--font-size-base);
