@@ -1,0 +1,22 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  line-height: var(--font-line-height-sm);
+}
+
+.selectWrapper {
+  width: 100%;
+}
+
+.selectWrapper > div {
+  width: 100%;
+}
