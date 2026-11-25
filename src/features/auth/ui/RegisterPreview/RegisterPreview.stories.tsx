@@ -61,3 +61,10 @@ export const Default: Story = {
   ],
   render: (args, { loaded }) => <RegisterPreview {...args} images={loaded.images ?? args.images} />,
 }
+
+export const WithoutImages: Story = {
+  args: {
+    ...Default.args,
+    images: [],
+  },
+}
