@@ -58,15 +58,17 @@
   --color-border: #69735d;
   --color-error: #bf3920;
   --color-success: #22c55e;
+  --indicator-color: #e4e8df;
+  --color-white: #fff;
 
-    /* Цвета тегов */
-  --tag-yellow: #ebe5c5;   /* Иностранные языки */
-  --tag-green: #e9f7e7;    /* Здоровье и лайфстайл */
-  --tag-blue: #e7f2f6;     /* Образование и развитие */
-  --tag-pink: #f7e7f2;     /* Творчество и искусство */
-  --tag-purple: #eee7f7;   /* Бизнес и карьера */
-  --tag-grey: #e8ecf7;     /* Счётчик / нейтральный */
-  --tag-peach: #f7ebe5;    /* Дом и уют */
+  /* Цвета тегов */
+  --tag-yellow: #ebe5c5; /* Иностранные языки */
+  --tag-green: #e9f7e7; /* Здоровье и лайфстайл */
+  --tag-blue: #e7f2f6; /* Образование и развитие */
+  --tag-pink: #f7e7f2; /* Творчество и искусство */
+  --tag-purple: #eee7f7; /* Бизнес и карьера */
+  --tag-grey: #e8ecf7; /* Счётчик / нейтральный */
+  --tag-peach: #f7ebe5; /* Дом и уют */
 
   /* Spacing */
   --space-xs: 4px;
@@ -76,6 +78,7 @@
   --space-xl: 32px;
   --space-2xl: 48px;
   --space-12: 12px;
+  --space-36: 36px;
   --space-40: 40px;
 
   /* Controls */
@@ -104,8 +107,10 @@
   --font-line-height-xs: 1rem;
   --font-line-height-sm: 1.5rem;
   --font-line-height-lg: 1.75rem;
+  --font-line-height-xl: 2rem;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
+  --font-weight-semi-bold: 600;
   --font-letter-spacing: 0.02em;
   --font-letter-spacing-tight: -0.011em;
 
