@@ -1,0 +1,101 @@
+.container {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatarWrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.avatarButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.avatarButton:hover {
+  opacity: 0.85;
+}
+
+.previewImage {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+}
+
+.placeholderWrapper {
+  position: relative;
+  display: inline-flex;
+  width: 100%;
+  height: 100%;
+  color: var(--color-text);
+}
+
+.plusBadge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-bg-secondary);
+  font-size: var(--font-size-base);
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.plusBadge:hover {
+  transform: scale(1.2);
+}
+
+.removeButton {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-error);
+  color: var(--color-bg-secondary);
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.removeButton:hover {
+  transform: scale(1.2);
+}
+
+.hiddenInput {
+  display: none;
+}
+
+.errorText {
+  font-size: 14px;
+  color: var(--color-error);
+  text-align: center;
+}
