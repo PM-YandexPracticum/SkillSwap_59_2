@@ -1,9 +1,10 @@
-import React from 'react'
-import DatePicker, { registerLocale } from 'react-datepicker'
+import React, { useEffect, useRef, useState, useMemo } from 'react'
+import DatePicker, { registerLocale, CalendarContainer } from 'react-datepicker'
 import { ru } from 'date-fns/locale/ru'
 import { format, parseISO, isValid, getMonth, getYear } from 'date-fns'
 import { CalendarIcon } from '../icons/CalendarIcon'
 import { ArrowDownIcon } from '../icons/ArrowDownIcon'
+import { Button } from '../Button/Button'
 
 import 'react-datepicker/dist/react-datepicker.css'
 import styles from './BirthDatePicker.module.css'
@@ -23,22 +24,65 @@ export type BirthDatePickerProps = {
 }
 
 export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({ value, onChange }) => {
-  const parsedDate = value ? parseISO(value) : null
-  const selectedDate = parsedDate && isValid(parsedDate) ? parsedDate : null
+  const [isOpen, setIsOpen] = useState(false)
+  const [openDropdown, setOpenDropdown] = useState<'month' | 'year' | null>(null)
+  const headerRef = useRef<HTMLDivElement>(null)
 
-  const handleDateChange = (date: Date | null) => {
-    if (!date) {
-      onChange('')
-      return
+  const committedDate = useMemo(() => {
+    const parsedDate = value ? parseISO(value) : null;
+    return parsedDate && isValid(parsedDate) ? parsedDate : null;
+  }, [value]);
+
+  const [tempDate, setTempDate] = useState<Date | null>(committedDate)
+
+  useEffect(() => {
+    setTempDate(committedDate)
+  }, [committedDate])
+
+  useEffect(() => {
+    if (!openDropdown) return
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        headerRef.current &&
+        event.target instanceof Node &&
+        !headerRef.current.contains(event.target)
+      ) {
+        setOpenDropdown(null)
+      }
     }
-    onChange(format(date, 'yyyy-MM-dd'))
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [openDropdown])
+
+  const handleOpen = () => {
+    setTempDate(committedDate)
+    setOpenDropdown(null)
+    setIsOpen(true)
+  }
+
+  const handleCancel = () => {
+    setTempDate(committedDate)
+    setOpenDropdown(null)
+    setIsOpen(false)
+  }
+
+  const handleConfirm = () => {
+    onChange(tempDate ? format(tempDate, 'yyyy-MM-dd') : '')
+    setOpenDropdown(null)
+    setIsOpen(false)
   }
 
   return (
     <div className={styles.wrapper}>
       <DatePicker
-        selected={selectedDate}
-        onChange={handleDateChange}
+        open={isOpen}
+        onInputClick={handleOpen}
+        onClickOutside={handleCancel}
+        selected={tempDate}
+        onChange={(date: Date | null) => setTempDate(date)}
+        shouldCloseOnSelect={false}
         locale="ru"
         dateFormat="dd.MM.yyyy"
         placeholderText="дд.мм.гггг"
@@ -48,37 +92,96 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({ value, onChang
         calendarClassName={styles.calendar}
         showPopperArrow={false}
         renderCustomHeader={({ date, changeYear, changeMonth }) => (
-          <div className={styles.customHeader}>
+          <div ref={headerRef} className={styles.customHeader}>
+            {/* Выбор месяца */}
             <div className={styles.selectWrapper}>
-              <select
-                className={styles.select}
-                value={getMonth(date)}
-                onChange={({ target }) => changeMonth(Number(target.value))}
+              <button
+                type="button"
+                className={styles.selectButton}
+                onClick={() => setOpenDropdown((prev) => (prev === 'month' ? null : 'month'))}
               >
-                {MONTHS.map((month, index) => (
-                  <option key={month} value={index}>
-                    {month}
-                  </option>
-                ))}
-              </select>
-              <ArrowDownIcon size={24} className={styles.selectIcon} />
+                <span className={styles.monthLabel}>{MONTHS[getMonth(date)]}</span>
+                <ArrowDownIcon
+                  size={24}
+                  className={`${styles.selectIcon} ${
+                    openDropdown === 'month' ? styles.selectIconOpen : ''
+                  }`}
+                />
+              </button>
+
+              {openDropdown === 'month' && (
+                <ul className={styles.dropdownList}>
+                  {MONTHS.map((month, index) => (
+                    <li key={month}>
+                      <button
+                        type="button"
+                        className={`${styles.dropdownItem} ${
+                          getMonth(date) === index ? styles.dropdownItemActive : ''
+                        }`}
+                        onClick={() => {
+                          changeMonth(index)
+                          setOpenDropdown(null)
+                        }}
+                      >
+                        {month}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
 
+            {/* Выбор года */}
             <div className={styles.selectWrapper}>
-              <select
-                className={styles.select}
-                value={getYear(date)}
-                onChange={({ target }) => changeYear(Number(target.value))}
+              <button
+                type="button"
+                className={styles.selectButton}
+                onClick={() => setOpenDropdown((prev) => (prev === 'year' ? null : 'year'))}
               >
-                {YEARS.map((year) => (
-                  <option key={year} value={year}>
-                    {year}
-                  </option>
-                ))}
-              </select>
-              <ArrowDownIcon size={24} className={styles.selectIcon} />
+                <span>{getYear(date)}</span>
+                <ArrowDownIcon
+                  size={24}
+                  className={`${styles.selectIcon} ${
+                    openDropdown === 'year' ? styles.selectIconOpen : ''
+                  }`}
+                />
+              </button>
+
+              {openDropdown === 'year' && (
+                <ul className={styles.dropdownList}>
+                  {YEARS.map((year) => (
+                    <li key={year}>
+                      <button
+                        type="button"
+                        className={`${styles.dropdownItem} ${
+                          getYear(date) === year ? styles.dropdownItemActive : ''
+                        }`}
+                        onClick={() => {
+                          changeYear(year)
+                          setOpenDropdown(null)
+                        }}
+                      >
+                        {year}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
+        )}
+        calendarContainer={({ className, children }) => (
+          <CalendarContainer className={className}>
+            <div>{children}</div>
+            <div className={styles.footer}>
+              <Button type="button" variant="secondary" isFullWidth onClick={handleCancel}>
+                Отменить
+              </Button>
+              <Button type="button" variant="primary" isFullWidth onClick={handleConfirm}>
+                Выбрать
+              </Button>
+            </div>
+          </CalendarContainer>
         )}
       />
       <CalendarIcon size={24} className={styles.icon} aria-hidden="true" />

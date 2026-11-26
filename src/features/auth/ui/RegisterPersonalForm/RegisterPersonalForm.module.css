@@ -7,26 +7,26 @@
 .avatarSection {
   display: flex;
   justify-content: center;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-md);
 }
 
 .fields {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-md);
 }
 
 .row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: var(--input-padding-inline);
   align-items: start;
 }
 
 .fieldGroup {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-xs);
 }
 
 .label {
@@ -36,8 +36,8 @@
 }
 
 .errorText {
-  margin: 4px 0 0;
-  font-size: 12px;
+  margin: var(--space-xs) 0 0;
+  font-size: var(--font-size-xs);
   line-height: 16px;
   color: var(--color-error);
 }
@@ -46,5 +46,13 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 20px;
-  margin-top: 32px;
+  margin-top: var(--space-xl);
+}
+
+.fieldError input {
+  border-color: var(--color-error);
+}
+
+.skillsError > div > div:nth-child(2) button {
+  border-color: var(--color-error);
 }
