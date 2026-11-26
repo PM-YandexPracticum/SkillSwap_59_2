@@ -8,7 +8,6 @@ import skill03 from './assets/skill_03.png'
 import skill04 from './assets/skill_04.png'
 import skill05 from './assets/skill_05.png'
 import skill06 from './assets/skill_06.png'
-import defaultImage from './assets/default.png'
 
 const skillAssets = [
   { url: skill01, name: 'skill_01.png' },
