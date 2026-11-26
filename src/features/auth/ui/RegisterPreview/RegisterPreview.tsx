@@ -2,6 +2,7 @@ import { Button } from '@/shared/ui/Button'
 import { EditIcon } from '@/shared/ui/icons'
 import React, { useEffect, useMemo, useRef } from 'react'
 import styles from './RegisterPreview.module.css'
+import defaultImage from './assets/default.png'
 
 type RegisterPreviewProps = {
   title: string
@@ -48,9 +49,12 @@ export const RegisterPreview = ({
     }
   }, [imageUrls])
 
-  const mainImage = imageUrls[0]
-  const sideImages = imageUrls.slice(1, 4)
-  const extraCount = imageUrls.length - 3
+  const displayImages =
+    imageUrls.length > 0 ? imageUrls : [defaultImage, defaultImage, defaultImage, defaultImage]
+
+  const mainImage = displayImages[0]
+  const sideImages = displayImages.slice(1, 4)
+  const extraCount = displayImages.length - 3
 
   return (
     <dialog
@@ -101,40 +105,34 @@ export const RegisterPreview = ({
                 disabled={isLoading}
                 isFullWidth
               >
-                Готово
+                {isLoading ? 'Создаём профиль' : 'Готово'}
               </Button>
             </div>
           </div>
 
-          {imageUrls.length > 0 && (
-            <div className={styles.gallery}>
-              {mainImage && (
-                <div className={styles.mainImageWrapper}>
-                  <img src={mainImage} alt={title} className={styles.image} />
-                </div>
-              )}
-
-              {sideImages.length > 0 && (
-                <div className={styles.sideImages}>
-                  {sideImages.map((url, index) => {
-                    const isLastWithOverlay = index === 2 && extraCount > 0
-                    return (
-                      <div key={url} className={styles.sideImageWrapper}>
-                        <img
-                          src={url}
-                          alt={`${title} — фото ${index + 2}`}
-                          className={styles.image}
-                        />
-                        {isLastWithOverlay && (
-                          <div className={styles.moreOverlay}>+{extraCount}</div>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
-              )}
+          <div className={styles.gallery}>
+            <div className={styles.mainImageWrapper}>
+              <img src={mainImage} alt={title} className={styles.mainImage} />
             </div>
-          )}
+
+            {sideImages.length > 0 && (
+              <div className={styles.sideImages}>
+                {sideImages.map((url, index) => {
+                  const isLastWithOverlay = index === 2 && extraCount > 0
+                  return (
+                    <div key={`${url}-${index}`} className={styles.sideImageWrapper}>
+                      <img
+                        src={url}
+                        alt={`${title} — фото ${index + 2}`}
+                        className={styles.image}
+                      />
+                      {isLastWithOverlay && <div className={styles.moreOverlay}>+{extraCount}</div>}
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </dialog>
