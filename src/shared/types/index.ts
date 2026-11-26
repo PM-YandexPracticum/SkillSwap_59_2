@@ -105,6 +105,7 @@ export interface UserDetail extends PublicUser {
 export interface CurrentUser extends PublicUser {
   email: string
   birth_date: string | null
+  city_id: number | null
   has_unread_notifications: boolean
 }
 
