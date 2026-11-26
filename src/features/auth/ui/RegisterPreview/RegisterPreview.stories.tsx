@@ -63,21 +63,6 @@ export const Default: Story = {
   render: (args, { loaded }) => <RegisterPreview {...args} images={loaded.images ?? args.images} />,
 }
 
-export const WithDefaultImage: Story = {
-  args: {
-    ...Default.args,
-    images: [],
-  },
-  loaders: [
-    async () => ({
-      images: await Promise.all(
-        [1, 2, 3, 4].map((index) => urlToFile(defaultImage, `default_${index}.png`)),
-      ),
-    }),
-  ],
-  render: (args, { loaded }) => <RegisterPreview {...args} images={loaded.images ?? args.images} />,
-}
-
 export const WithoutImages: Story = {
   args: {
     ...Default.args,
