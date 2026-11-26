@@ -29,9 +29,9 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({ value, onChang
   const headerRef = useRef<HTMLDivElement>(null)
 
   const committedDate = useMemo(() => {
-    const parsedDate = value ? parseISO(value) : null;
-    return parsedDate && isValid(parsedDate) ? parsedDate : null;
-  }, [value]);
+    const parsedDate = value ? parseISO(value) : null
+    return parsedDate && isValid(parsedDate) ? parsedDate : null
+  }, [value])
 
   const [tempDate, setTempDate] = useState<Date | null>(committedDate)
 
@@ -55,6 +55,13 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({ value, onChang
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [openDropdown])
+
+  const handleDateChange = (date: Date | null) => {
+    setTempDate(date)
+    if (!date) {
+      onChange('')
+    }
+  }
 
   const handleOpen = () => {
     setTempDate(committedDate)
@@ -81,7 +88,7 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({ value, onChang
         onInputClick={handleOpen}
         onClickOutside={handleCancel}
         selected={tempDate}
-        onChange={(date: Date | null) => setTempDate(date)}
+        onChange={handleDateChange}
         shouldCloseOnSelect={false}
         locale="ru"
         dateFormat="dd.MM.yyyy"
