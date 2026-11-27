@@ -5,21 +5,22 @@ import {
   useEffect,
   type HTMLAttributes,
   type KeyboardEvent,
-} from 'react';
-import styles from './Select.module.css';
+} from 'react'
+import { ArrowDownIcon } from '../icons/ArrowDownIcon'
+import styles from './Select.module.css'
 
 export interface SelectOption {
-  value: string;
-  label: string;
+  value: string
+  label: string
 }
 
 export interface SelectProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
-  options: SelectOption[];
-  value: string;
-  onChange: (value: string) => void;
-  placeholder?: string;
-  disabled?: boolean;
-  name?: string;
+  options: SelectOption[]
+  value: string
+  onChange: (value: string) => void
+  placeholder?: string
+  disabled?: boolean
+  name?: string
 }
 
 export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
@@ -35,42 +36,42 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
   },
   ref,
 ) {
-  const [isOpen, setIsOpen] = useState(false);
-  const selectRef = useRef<HTMLDivElement>(null);
+  const [isOpen, setIsOpen] = useState(false)
+  const selectRef = useRef<HTMLDivElement>(null)
 
-  const currentOption = options.find((opt) => opt.value === value);
-  const displayText = currentOption ? currentOption.label : placeholder;
-  const isPlaceholder = !currentOption;
+  const currentOption = options.find((opt) => opt.value === value)
+  const displayText = currentOption ? currentOption.label : placeholder
+  const isPlaceholder = !currentOption
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (selectRef.current && !selectRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
+        setIsOpen(false)
       }
-    };
+    }
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   const handleOptionClick = (optionValue: string) => {
-    if (disabled) return;
-    onChange(optionValue);
-    setIsOpen(false);
-  };
+    if (disabled) return
+    onChange(optionValue)
+    setIsOpen(false)
+  }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
-    if (disabled) return;
+    if (disabled) return
 
     if (event.key === 'Escape') {
-      setIsOpen(false);
+      setIsOpen(false)
     }
 
     if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      setIsOpen((prev) => !prev);
+      event.preventDefault()
+      setIsOpen((prev) => !prev)
     }
-  };
+  }
 
   const rootClassName = [
     styles.select,
@@ -79,16 +80,16 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     className,
   ]
     .filter(Boolean)
-    .join(' ');
+    .join(' ')
 
   return (
     <div
       ref={(node) => {
-        (selectRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
+        ;(selectRef as React.MutableRefObject<HTMLDivElement | null>).current = node
         if (typeof ref === 'function') {
-          ref(node);
+          ref(node)
         } else if (ref) {
-          ref.current = node;
+          ref.current = node
         }
       }}
       className={rootClassName}
@@ -104,15 +105,12 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
         aria-expanded={isOpen}
         aria-disabled={disabled}
       >
-        <span
-          className={`${styles.value} ${isPlaceholder ? styles.placeholder : ''}`}
-        >
+        <span className={`${styles.value} ${isPlaceholder ? styles.placeholder : ''}`}>
           {displayText}
         </span>
 
         <span className={styles.arrow} aria-hidden="true">
-          {/* TODO: заменить на иконку из shared/ui/Icons */}
-          ▼
+          <ArrowDownIcon size={24} />
         </span>
       </button>
 
@@ -134,5 +132,5 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
 
       {name && <input type="hidden" name={name} value={value} />}
     </div>
-  );
-});
+  )
+})
