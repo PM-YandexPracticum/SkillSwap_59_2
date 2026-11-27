@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import type { Category, City } from '@/shared/types'
 import { CitiesFilter } from '@/features/catalog/ui/CitiesFilter'
+import { SkillsFilter } from '@/features/catalog/ui/SkillsFilter'
 import { Button } from '@/shared/ui/Button'
 import { CloseIcon } from '@/shared/ui/icons'
 import { Radio } from '@/shared/ui/Radio'
@@ -39,12 +40,15 @@ const GENDER_OPTIONS: { value: AuthorGender; label: string }[] = [
 ]
 
 export const FiltersPanel = ({
+  categories,
   cities,
   mode,
+  selectedSubcategoryIds,
   gender,
   selectedCityIds,
   activeFiltersCount,
   onModeChange,
+  onSubcategoryIdsChange,
   onGenderChange,
   onCityIdsChange,
   onReset,
@@ -86,6 +90,12 @@ export const FiltersPanel = ({
             </Radio>
           ))}
         </fieldset>
+
+        <SkillsFilter
+          categories={categories}
+          selectedSubcategoryIds={selectedSubcategoryIds}
+          onChange={onSubcategoryIdsChange}
+        />
 
         <fieldset className={styles.group}>
           <legend className={styles.legend}>
