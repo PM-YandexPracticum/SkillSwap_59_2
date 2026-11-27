@@ -56,7 +56,7 @@ export interface UserCard {
   is_liked: boolean
 }
 
-export interface PublicUser {
+export interface UserBase {
   id: number
   name: string
   age: number | null
@@ -83,7 +83,7 @@ export interface UserSkillDetail {
 
 export interface MySkill extends UserSkillDetail {
   id: number
-  author: PublicUser
+  author: UserBase
   likes_count: number
   is_liked: boolean
   exchange_offered: boolean
@@ -95,16 +95,17 @@ export interface SkillUpdate {
   description?: string
 }
 
-export interface UserDetail extends PublicUser {
+export interface UserDetail extends UserBase {
   skill_offer: UserSkillDetail
   likes_count: number
   is_liked: boolean
   exchange_offered: boolean
 }
 
-export interface CurrentUser extends PublicUser {
+export interface CurrentUser extends UserBase {
   email: string
   birth_date: string | null
+  city_id: number | null
   has_unread_notifications: boolean
 }
 
