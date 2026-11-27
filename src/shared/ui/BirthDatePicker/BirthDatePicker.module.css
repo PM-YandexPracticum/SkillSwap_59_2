@@ -23,6 +23,11 @@
   border-color: var(--color-link);
 }
 
+.input:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
+}
+
 .input::placeholder {
   color: var(--color-border);
 }

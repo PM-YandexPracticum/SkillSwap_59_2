@@ -40,10 +40,10 @@
 }
 
 /* Фокус с клавиатуры */
+.open .trigger,
 .trigger:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(171 210 122 / 40%);
-  border-color: var(--color-border);
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* Текст внутри */
@@ -108,6 +108,11 @@
 
 .option:hover {
   background-color: var(--color-bg);
+}
+
+/* Выбранная опция */
+.selected {
+  background-color: var(--color-primary);
 }
 
 /* Отключенное состояние */
