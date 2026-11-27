@@ -1,0 +1,38 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--radius-lg, 12px);
+  background-color: var(--color-bg, #fff);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text, #253017);
+  cursor: pointer;
+}
+
+.chip:hover {
+  background-color: var(--color-bg-secondary, #f0f2ee);
+}
+
+.chip:focus-visible {
+  outline: var(--focus-ring-width, 2px) solid var(--color-link, #508826);
+  outline-offset: var(--focus-ring-offset, 2px);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 20px;
+  block-size: 20px;
+}
