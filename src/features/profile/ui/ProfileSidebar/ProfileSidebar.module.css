@@ -25,6 +25,14 @@
   font-weight: var(--font-weight-regular);
   line-height: var(--font-line-height-sm);
   letter-spacing: var(--font-letter-spacing);
+  inline-size: 100%;
+  text-align: start;
+  color: inherit;
+}
+
+.menuItem:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .icon {
@@ -37,5 +45,5 @@
 }
 
 .active {
-  background-color: #deebc5;
+  background-color: var(--color-primary-light);
 }

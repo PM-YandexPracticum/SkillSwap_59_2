@@ -1,10 +1,11 @@
-import { RequestsIcon, ExchangesIcon, HeartIcon, SkillsIcon, AvatarIcon } from '@/shared/ui/icons'
+import { RequestsIcon, ExchangesIcon, HeartIcon, SkillsIcon, UserIcon } from '@/shared/ui/icons'
 import styles from './ProfileSidebar.module.css'
 
 export type ProfileSidebarItem = 'requests' | 'exchanges' | 'favorites' | 'skills' | 'personal'
 
 export type ProfileSidebarProps = {
   activeItem?: ProfileSidebarItem
+  onItemClick?: (id: ProfileSidebarItem) => void
 }
 
 const menuItems = [
@@ -31,24 +32,27 @@ const menuItems = [
   {
     id: 'personal',
     label: 'Личные данные',
-    icon: AvatarIcon,
+    icon: UserIcon,
   },
 ] as const
 
-export const ProfileSidebar = ({ activeItem = 'personal' }: ProfileSidebarProps) => {
+export const ProfileSidebar = ({ activeItem = 'personal', onItemClick }: ProfileSidebarProps) => {
   return (
     <nav className={styles.sidebar} aria-label="Меню профиля">
       <ul className={styles.menu}>
         {menuItems.map(({ id, label, icon: Icon }) => (
-          <li
-            key={id}
-            className={`${styles.menuItem} ${id === activeItem ? styles.active : ''}`}
-            aria-current={id === activeItem ? 'page' : undefined}
-          >
-            <span className={styles.icon}>
-              <Icon size={id === 'favorites' ? 20 : 24} aria-hidden="true" />
-            </span>
-            <span>{label}</span>
+          <li key={id}>
+            <button
+              type="button"
+              className={`${styles.menuItem} ${id === activeItem ? styles.active : ''}`}
+              aria-current={id === activeItem ? 'page' : undefined}
+              onClick={() => onItemClick?.(id)}
+            >
+              <span className={styles.icon}>
+                <Icon size={id === 'favorites' ? 20 : 24} aria-hidden="true" />
+              </span>
+              <span>{label}</span>
+            </button>
           </li>
         ))}
       </ul>
