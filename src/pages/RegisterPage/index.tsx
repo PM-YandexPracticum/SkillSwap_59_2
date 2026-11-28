@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AuthLayout } from '@/features/auth/ui/AuthLayout'
 import { RegisterAccountForm } from '@/features/auth/ui/RegisterAccountForm'
@@ -9,23 +9,23 @@ import { register } from '@/features/auth/model/authSlice'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { getCities, getCategories, getSubcategories } from '@/api'
 import type { City, Category, Subcategory, RegisterInput } from '@/shared/types'
+import styles from './RegisterPage.module.css'
+
+type TStep = 1 | 2 | 3
 
 export default function RegisterPage() {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
 
-  // Redux'tan kayıt durumunu alıyoruz (yükleniyor mu, hata var mı?)
   const { isLoading, error } = useAppSelector((state) => state.auth)
+  const [dataError, setDataError] = useState<string | null>(null)
 
-  // Sayfa adımları ve önizleme durumu
-  const [step, setStep] = useState<1 | 2 | 3>(1)
+  const [step, setStep] = useState<TStep>(1)
   const [isPreviewOpen, setIsPreviewOpen] = useState(false)
 
-  // Adım 1 (Hesap) Verileri
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
-  // Adım 2 (Kişisel) Verileri
   const [personalData, setPersonalData] = useState<PersonalData>({
     avatar: null,
     name: '',
@@ -35,7 +35,6 @@ export default function RegisterPage() {
     wanted_subcategory_ids: [],
   })
 
-  // Adım 3 (Yetenek) Verileri
   const [skillData, setSkillData] = useState<SkillData>({
     skill_title: '',
     teach_subcategory_id: null,
@@ -43,12 +42,10 @@ export default function RegisterPage() {
     skill_images: [],
   })
 
-  // API'den gelen listeler
   const [cities, setCities] = useState<City[]>([])
   const [categories, setCategories] = useState<Category[]>([])
   const [subcategories, setSubcategories] = useState<Subcategory[]>([])
 
-  // Sayfa açıldığında 1 kez veri çek
   useEffect(() => {
     const loadData = async () => {
       try {
@@ -61,34 +58,27 @@ export default function RegisterPage() {
         setCategories(categoriesRes)
         setSubcategories(subcategoriesRes)
       } catch (err) {
+        setDataError('Не удалось загрузить данные. Пожалуйста, обновите страницу.')
         console.error('Ошибка при загрузке данных:', err)
       }
     }
     void loadData()
   }, [])
 
-  // Adımlar arası ileri geçişler
   const handleNextFromStep1 = () => setStep(2)
   const handleNextFromStep2 = () => setStep(3)
   const handleNextFromStep3 = () => setIsPreviewOpen(true)
 
-  // Geri gitme (Veriler state'te tutulduğu için silinmez)
   const handleBack = () => {
-    setStep((prev) => (prev > 1 ? ((prev - 1) as 1 | 2 | 3) : prev))
+    setStep((prev) => (prev > 1 ? ((prev - 1) as TStep) : prev))
   }
 
-  // Kapatma ve Yönlendirmeler
   const handleClose = () => navigate('/')
   const handleLoginClick = () => navigate('/login')
 
-  // Önizlemede "Готово" (Tamam) butonuna basıldığında
   const handleConfirm = async () => {
-    if (!skillData.teach_subcategory_id || personalData.city_id === null) {
-      console.error('Не хватает обязательных данных для отправки')
-      return
-    }
+    if (!skillData.teach_subcategory_id || personalData.city_id === null) return
 
-    // Task'ta istenen RegisterInput objesini birleştiriyoruz
     const registerInput: RegisterInput = {
       email,
       password,
@@ -106,24 +96,26 @@ export default function RegisterPage() {
 
     try {
       await dispatch(register(registerInput)).unwrap()
-      navigate('/') // Başarılıysa ana sayfaya yönlendir
+      navigate('/')
     } catch (err) {
-      console.error('Ошибка регистрации:', err)
-      // Hata mesajı Redux'tan `error` olarak okunup Preview içinde gösterilecek
+      const errorMessage = err instanceof Error ? err.message : 'Неизвестная ошибка'
+      console.error('Ошибка регистрации:', errorMessage)
     }
   }
 
-  // Önizlemede "Редактировать" (Düzenle) butonuna basıldığında
   const handleEdit = () => {
-    setIsPreviewOpen(false) // Önizlemeyi kapat, 3. adımdaki dolu forma geri dön
+    setIsPreviewOpen(false)
   }
 
-  // 3. Adım verileri için Kategori ve Alt Kategori isimlerini bul (Önizleme için)
-  const selectedSub = subcategories.find((s) => s.id === skillData.teach_subcategory_id)
-  const selectedCategory = categories.find((c) => c.id === selectedSub?.category_id)
+  const { selectedSub, selectedCategory } = useMemo(() => {
+    const sub = subcategories.find((s) => s.id === skillData.teach_subcategory_id)
+    const cat = categories.find((c) => c.id === sub?.category_id)
+    return { selectedSub: sub, selectedCategory: cat }
+  }, [subcategories, categories, skillData.teach_subcategory_id])
 
   return (
     <>
+      {dataError && <div className={styles.errorBox}>{dataError}</div>}
       <AuthLayout step={step} onClose={handleClose}>
         {step === 1 && (
           <RegisterAccountForm
@@ -133,7 +125,7 @@ export default function RegisterPage() {
             onPasswordChange={setPassword}
             onNext={handleNextFromStep1}
             onLoginClick={handleLoginClick}
-            error={error} // API hatası varsa göster
+            error={error}
           />
         )}
 
@@ -161,7 +153,6 @@ export default function RegisterPage() {
         )}
       </AuthLayout>
 
-      {/* 3. adım bittiyse ve önizleme açıksa RegisterPreview'yi göster */}
       {isPreviewOpen && (
         <RegisterPreview
           title={skillData.skill_title}

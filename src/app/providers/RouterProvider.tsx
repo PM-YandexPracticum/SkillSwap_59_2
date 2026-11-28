@@ -16,7 +16,6 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const CategoriesPage = lazy(() => import('@/pages/CategoriesPage'))
 const ServerErrorPage = lazy(() => import('@/pages/ServerErrorPage'))
 const AboutProjectPage = lazy(() => import('@/pages/AboutProjectPage'))
-
 export function AppRouter() {
   const dispatch = useAppDispatch()
 
