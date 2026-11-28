@@ -13,7 +13,10 @@ const checkResponse = async <T>(response: Response): Promise<T> => {
   if (!response.ok) {
     const firstError = data && typeof data === 'object' ? Object.values(data)[0] : null
     const message = Array.isArray(firstError) ? firstError[0] : firstError
-    throw new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос к серверу')
+    throw Object.assign(
+      new Error(typeof message === 'string' ? message : 'Не удалось выполнить запрос к серверу'),
+      { statusCode: response.status },
+    )
   }
   return data as T
 }
