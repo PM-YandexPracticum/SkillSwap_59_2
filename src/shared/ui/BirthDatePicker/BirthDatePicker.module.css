@@ -23,6 +23,11 @@
   border-color: var(--color-link);
 }
 
+.input:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
+}
+
 .input::placeholder {
   color: var(--color-border);
 }
@@ -76,32 +81,78 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: var(--space-sm);
 }
 
 .selectWrapper {
   position: relative;
-  display: inline-flex;
-  align-items: center;
 }
 
-.select {
-  appearance: none;
-  padding: 8px 36px 8px 16px;
+.selectButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 40px;
   border: none;
   background-color: transparent;
   font-family: inherit;
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-base, 16px);
+  line-height: 24px;
   color: var(--color-text);
-  text-transform: capitalize;
   cursor: pointer;
-  outline: none;
+}
+
+.monthLabel {
+  text-transform: capitalize;
 }
 
 .selectIcon {
-  position: absolute;
-  right: 8px;
-  pointer-events: none;
   color: var(--color-text);
+  transition: transform 0.2s ease;
+}
+
+.selectIconOpen {
+  transform: rotate(180deg);
+}
+
+.dropdownList {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: -10px;
+  z-index: 10;
+  min-width: 120px;
+  max-height: 200px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: var(--color-bg-secondary);
+}
+
+.dropdownItem {
+  width: 100%;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  line-height: 16px;
+  color: var(--color-text);
+  text-align: left;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.dropdownItem:hover {
+  background-color: var(--color-bg);
+}
+
+.dropdownItemActive {
+  background-color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
 }
 
 .calendar [class*='react-datepicker__day-names'] [class*='react-datepicker__day-name'] {
@@ -122,17 +173,21 @@
   border-radius: 50%;
 }
 
-.calendar [class*='react-datepicker__day--selected'],
-.calendar [class*='react-datepicker__day--keyboard-selected'] {
+.calendar [class*='react-datepicker__day--selected'] {
   background-color: var(--color-primary);
   color: var(--color-text);
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
 }
 
-.calendar [class*='react-datepicker__day--selected']:hover,
-.calendar [class*='react-datepicker__day--keyboard-selected']:hover {
+.calendar [class*='react-datepicker__day--selected']:hover {
   background-color: var(--color-primary);
   color: var(--color-bg);
+}
+
+.calendar [class*='react-datepicker__day--keyboard-selected'],
+.calendar [class*='react-datepicker__day--keyboard-selected']:hover {
+  background-color: transparent;
+  color: var(--color-text);
 }
 
 .calendar [class*='react-datepicker__day--outside-month'],
@@ -147,4 +202,13 @@
 
 .calendar [class*='react-datepicker__current-month'] {
   display: none;
+}
+
+.footer {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+  clear: both;
+  padding-block-start: var(--space-md);
+  width: 100%;
 }

@@ -1,0 +1,65 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 460px;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.emailBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.changePasswordButton {
+  align-self: flex-start;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--font-size-base, 16px);
+  line-height: 24px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-link);
+  cursor: pointer;
+}
+
+.changePasswordButton:hover {
+  text-decoration: underline;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.label {
+  font-size: var(--font-size-base, 16px);
+  line-height: 24px;
+  color: var(--color-text);
+}
+
+.submitError {
+  margin: var(--space-md) 0 0;
+  font-size: var(--font-size-sm);
+  line-height: 20px;
+  color: var(--color-error);
+}
+
+.actions {
+  margin-block-start: var(--space-xl);
+}

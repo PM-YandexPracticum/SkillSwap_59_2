@@ -16,7 +16,7 @@
   height: var(--control-height);
   padding: var(--control-padding-block) var(--input-padding-inline);
   gap: var(--control-icon-gap);
-  background-color: var(--color-bg);
+  background-color: var(--color-bg-secondary);
   border: var(--control-border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
   cursor: pointer;
@@ -27,21 +27,23 @@
   line-height: 24px;
   letter-spacing: var(--font-letter-spacing);
   color: var(--color-text);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
   box-sizing: border-box;
 }
 
 /* При наведении и открытии — обводка акцентом */
 .trigger:hover,
 .open .trigger {
-  border-color: var(--color-primary);
+  border-color: var(--color-border);
 }
 
 /* Фокус с клавиатуры */
+.open .trigger,
 .trigger:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(171  210  122 / 40%);
-  border-color: var(--color-primary);
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* Текст внутри */
@@ -80,7 +82,7 @@
   left: 0;
   right: 0;
   min-width: 100%;
-  background-color: var(--color-bg);
+  background-color: var(--color-bg-secondary);
   border: var(--control-border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
@@ -105,13 +107,12 @@
 }
 
 .option:hover {
-  background-color: var(--color-bg-secondary);
+  background-color: var(--color-bg);
 }
 
 /* Выбранная опция */
 .selected {
-  background-color: rgba(171  210  122 / 15%);
-  font-weight: var(--font-weight-medium);
+  background-color: var(--color-primary);
 }
 
 /* Отключенное состояние */

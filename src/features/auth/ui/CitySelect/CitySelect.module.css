@@ -1,6 +1,6 @@
 .citySelect {
   --city-select-border-light: #e4e8df;
-  
+
   position: relative;
   inline-size: 100%;
 }
@@ -30,7 +30,8 @@
 }
 
 .open .inputWrapper input:focus-visible {
-  outline: none;
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .open .inputWrapper::after {

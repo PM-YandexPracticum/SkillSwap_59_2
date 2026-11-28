@@ -50,6 +50,7 @@
 :root {
   /* Colors */
   --color-primary: #abd27a;
+  --color-primary-light: #deebc5;
   --color-bg: #f9faf7;
   --color-bg-secondary: #fff;
   --color-text: #253017;
@@ -78,6 +79,7 @@
   --space-xl: 32px;
   --space-2xl: 48px;
   --space-12: 12px;
+  --space-20: 20px;
   --space-36: 36px;
   --space-40: 40px;
 

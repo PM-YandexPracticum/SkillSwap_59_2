@@ -1,6 +1,6 @@
 export const ROUTES = {
   HOME: '/',
-  SKILL: '/skill/:id',
+  USER_DETAIL: '/user/:id',
   PROFILE: '/profile',
   FAVORITES: '/favorites',
   CREATE: '/create',
