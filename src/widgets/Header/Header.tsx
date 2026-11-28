@@ -80,7 +80,12 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   }, [])
 
   return (
-    <header ref={headerRef} className={[styles.header, className].filter(Boolean).join(' ')}>
+    <header
+      ref={headerRef}
+      className={[styles.header, user && styles.headerAuthorized, className]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <div className={styles.container}>
         <div className={styles.logoContainer}>
           <Link to="/" className={styles.logoIcon} onClick={closeDropdowns}>

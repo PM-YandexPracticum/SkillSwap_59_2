@@ -2,15 +2,23 @@
   position: sticky;
   top: 0;
   z-index: 9;
-  padding: 18px 36px;
+  padding-inline: 36px;
+  padding-block-start: 36px;
+
   background-color: var(--color-bg);
+}
+
+.headerAuthorized {
+  padding-block-end: 20px;
 }
 
 .container {
   display: flex;
   align-items: center;
+  margin: 0 auto;
   margin: 16px auto 10px;
   max-inline-size: 1368px;
+  min-block-size: 48px;
 }
 
 .logoContainer {
