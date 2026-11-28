@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { checkAuth } from '@/features/auth/model/authSlice'
 import { ROUTES } from '@/shared/lib/constants'
 import { useAppDispatch } from '@/store/hooks'
+import { MainLayout } from '@/app/layouts/MainLayout'
 
 // Lazy-загрузка страниц — каждая страница грузится только при переходе на неё
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'))
@@ -27,19 +28,20 @@ export function AppRouter() {
     <BrowserRouter>
       <Suspense fallback={<div>Загрузка...</div>}>
         <Routes>
-          <Route path={ROUTES.HOME} element={<CatalogPage />} />
-          <Route path={ROUTES.SKILL} element={<SkillPage />} />
-          <Route path={ROUTES.FAVORITES} element={<FavoritesPage />} />
           <Route path={ROUTES.LOGIN} element={<LoginPage />} />
           <Route path={ROUTES.REGISTER} element={<LoginPage />} />
 
-          {/* Защищённые маршруты — добавь PrivateRoute обёртку */}
-          <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
-          <Route path={ROUTES.CREATE} element={<CreateSkillPage />} />
-          <Route path={ROUTES.CATEGORIES} element={<CategoriesPage />} />
-          <Route path="/about" element={<AboutProjectPage />} />
-          <Route path="/500" element={<ServerErrorPage />} />
-          <Route path="*" element={<NotFoundPage />} />
+          <Route element={<MainLayout />}>
+            <Route path={ROUTES.HOME} element={<CatalogPage />} />
+            <Route path={ROUTES.SKILL} element={<SkillPage />} />
+            <Route path={ROUTES.FAVORITES} element={<FavoritesPage />} />
+            <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+            <Route path={ROUTES.CREATE} element={<CreateSkillPage />} />
+            <Route path={ROUTES.CATEGORIES} element={<CategoriesPage />} />
+            <Route path="/about" element={<AboutProjectPage />} />
+            <Route path="/500" element={<ServerErrorPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
         </Routes>
       </Suspense>
     </BrowserRouter>

@@ -5,7 +5,7 @@ import styles from './ServerErrorPage.module.css'
 
 export default function ServerErrorPage() {
   return (
-    <main className={styles.container}>
+    <div className={styles.container}>
       <div className={styles.content}>
         <img
           src={new URL('./Error500.svg', import.meta.url).href}
@@ -32,6 +32,6 @@ export default function ServerErrorPage() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   )
 }
