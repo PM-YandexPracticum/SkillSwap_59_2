@@ -7,7 +7,6 @@ import { MainLayout } from '@/app/layouts/MainLayout'
 
 // Lazy-загрузка страниц — каждая страница грузится только при переходе на неё
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'))
-const SkillPage = lazy(() => import('@/pages/SkillPage'))
 const ProfilePage = lazy(() => import('@/pages/ProfilePage'))
 const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'))
 const CreateSkillPage = lazy(() => import('@/pages/CreateSkillPage'))
@@ -16,6 +15,7 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const CategoriesPage = lazy(() => import('@/pages/CategoriesPage'))
 const ServerErrorPage = lazy(() => import('@/pages/ServerErrorPage'))
 const AboutProjectPage = lazy(() => import('@/pages/AboutProjectPage'))
+const UserDetailPage = lazy(() => import('@/pages/UserDetailPage'))
 
 export function AppRouter() {
   const dispatch = useAppDispatch()
@@ -33,7 +33,7 @@ export function AppRouter() {
 
           <Route element={<MainLayout />}>
             <Route path={ROUTES.HOME} element={<CatalogPage />} />
-            <Route path={ROUTES.SKILL} element={<SkillPage />} />
+            <Route path={ROUTES.USER_DETAIL} element={<UserDetailPage />} />
             <Route path={ROUTES.FAVORITES} element={<FavoritesPage />} />
             <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
             <Route path={ROUTES.CREATE} element={<CreateSkillPage />} />
