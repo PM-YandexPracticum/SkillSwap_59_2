@@ -1,0 +1,48 @@
+.picker {
+  inline-size: 244px;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 1;
+  color: var(--color-text);
+}
+
+.photo {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.button {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 50%;
+  background-color: var(--color-primary-light);
+  color: var(--color-text);
+}
+
+.button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.error {
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-xs);
+  letter-spacing: var(--font-letter-spacing);
+  text-align: center;
+  color: var(--color-error);
+}
+
+.error:not(:empty) {
+  margin-block-start: var(--space-xs);
+}
