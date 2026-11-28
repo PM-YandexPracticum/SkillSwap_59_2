@@ -1,0 +1,181 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 324px;
+  min-width: 0;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100px;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.avatar,
+.avatarPlaceholder {
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+}
+
+.avatar {
+  object-fit: cover;
+}
+
+.avatarPlaceholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  font-size: 32px;
+  font-weight: var(--font-weight-medium);
+}
+
+.userDetails {
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: var(--font-weight-medium);
+  line-height: 24px;
+}
+
+.location {
+  margin-top: var(--space-xs);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: var(--font-letter-spacing);
+  white-space: nowrap;
+}
+
+.likeButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: var(--space-xs);
+  color: var(--color-text);
+}
+
+.likeButton svg {
+  width: 20px;
+  height: 17.95px;
+}
+
+.likeButton:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-sm);
+}
+
+.likeCount {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skillSection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  width: 100%;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  line-height: 24px;
+  letter-spacing: var(--font-letter-spacing);
+}
+
+.tags {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-xs);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  list-style: none;
+}
+
+.tags > li {
+  display: flex;
+  min-width: 0;
+}
+
+.tags > li:first-child {
+  flex: 0 0 auto;
+}
+
+.tags > .more {
+  flex: 0 0 auto;
+}
+
+.secondTag {
+  flex: 0 1 auto;
+  min-width: 88px;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.secondTag > span {
+  display: flex;
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.tagText {
+  display: block;
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tags > li.secondTagHidden {
+  display: none;
+}
+
+.counterHidden {
+  position: absolute;
+  top: 0;
+  right: 0;
+  visibility: hidden;
+  pointer-events: none;
+}

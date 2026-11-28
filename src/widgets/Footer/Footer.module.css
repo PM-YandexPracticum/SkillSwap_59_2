@@ -1,7 +1,7 @@
 .footer {
   margin-top: auto;
   padding: var(--space-xl) 36px;
-  background-color: var(--color-bg);
+  background-color: var(--color-bg-secondary);
 }
 
 .container {

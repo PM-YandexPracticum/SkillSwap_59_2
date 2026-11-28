@@ -1,7 +1,7 @@
 import { Button } from '@/shared/ui/Button'
 import { Input } from '@/shared/ui/Input'
 import React, { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom'
 import { useAppSelector } from '@/store/hooks'
 import { ArrowDownIcon, BellIcon, HeartIcon, LogoutIcon, SearchIcon } from '@/shared/ui/icons'
 import { CategoryDirectory } from '../CategoryDirectory'
@@ -16,11 +16,41 @@ export interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ className }) => {
   const navigate = useNavigate()
-  const { user, isAuthChecked } = useAppSelector((state) => state.auth);
+  const location = useLocation()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const { user, isAuthChecked } = useAppSelector((state) => state.auth)
 
   const [openedDropdown, setOpenedDropdown] = useState<OpenedDropdown>(null)
-  const [searchQuery, setSearchQuery] = useState('')
   const headerRef = useRef<HTMLElement>(null)
+
+  const searchQuery = searchParams.get('search') ?? ''
+
+  const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const value = event.target.value
+
+    if (location.pathname !== '/') {
+      const nextParams = new URLSearchParams()
+      if (value) {
+        nextParams.set('search', value)
+      }
+      const queryString = nextParams.toString()
+      navigate(queryString ? `/?${queryString}` : '/')
+      return
+    }
+
+    setSearchParams(
+      (prevParams) => {
+        const nextParams = new URLSearchParams(prevParams)
+        if (value) {
+          nextParams.set('search', value)
+        } else {
+          nextParams.delete('search')
+        }
+        return nextParams
+      },
+      { replace: true },
+    )
+  }
 
   const toggleDropdown = (menu: Exclude<OpenedDropdown, null>) => {
     setOpenedDropdown((prev) => (prev === menu ? null : menu))
@@ -92,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
             placeholder="Искать навык"
             iconLeft={<SearchIcon size={20} />}
             value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
+            onChange={handleSearchChange}
           />
         </div>
         <div className={styles.groupeRight}>

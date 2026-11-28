@@ -114,22 +114,22 @@ export default function CatalogPage() {
 
   if (isLoading) {
     return (
-      <main className={styles.catalog}>
+      <div className={styles.catalog}>
         <p role="status">Загрузка фильтров…</p>
-      </main>
+      </div>
     )
   }
 
   if (hasError) {
     return (
-      <main className={styles.catalog}>
+      <div className={styles.catalog}>
         <p role="alert">Не удалось загрузить фильтры</p>
-      </main>
+      </div>
     )
   }
 
   return (
-    <main className={styles.catalog}>
+    <div className={styles.catalog}>
       <aside className={styles.sidebar}>
         <FiltersPanel
           categories={categories}
@@ -150,6 +150,6 @@ export default function CatalogPage() {
       <div className={styles.content}>
         <ActiveFilters items={items} onRemove={handleRemove} />
       </div>
-    </main>
+    </div>
   )
 }

@@ -1,6 +1,6 @@
 import { Button } from '@/shared/ui/Button'
 import { EditIcon } from '@/shared/ui/icons'
-import React, { useEffect, useMemo, useRef } from 'react'
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import styles from './RegisterPreview.module.css'
 import defaultImage from './assets/default.png'
 
@@ -41,13 +41,16 @@ export const RegisterPreview = ({
       }
     }
   }, [])
-  const imageUrls = useMemo(() => images.map((file) => URL.createObjectURL(file)), [images])
+  const [imageUrls, setImageUrls] = useState<string[]>([])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const urls = images.map((file) => URL.createObjectURL(file))
+    setImageUrls(urls)
+
     return () => {
-      imageUrls.forEach((url) => URL.revokeObjectURL(url))
+      urls.forEach((url) => URL.revokeObjectURL(url))
     }
-  }, [imageUrls])
+  }, [images])
 
   const displayImages =
     imageUrls.length > 0 ? imageUrls : [defaultImage, defaultImage, defaultImage, defaultImage]
