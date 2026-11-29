@@ -2,8 +2,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  inline-size:100%;
-  margin-bottom: 60px;
+  inline-size: 100%;
 }
 
 @media (width <= 900px) {
