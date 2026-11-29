@@ -107,10 +107,12 @@
   --font-size-lg: 1.125rem;
   --font-size-xl: 1.25rem;
   --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
   --font-line-height-xs: 1rem;
   --font-line-height-sm: 1.5rem;
   --font-line-height-lg: 1.75rem;
   --font-line-height-xl: 2rem;
+  --font-line-height-2xl: 2.5rem;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semi-bold: 600;

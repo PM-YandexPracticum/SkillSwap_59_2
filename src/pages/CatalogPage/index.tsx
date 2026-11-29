@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { getCategories, getCities } from '@/api/catalog'
 import type { Category, City, UserCard } from '@/shared/types'
 import { FiltersPanel } from '@/features/catalog/ui/FiltersPanel/FiltersPanel'
@@ -8,8 +8,8 @@ import {
 } from '@/features/catalog/ui/ActiveFilters/ActiveFilters'
 import styles from './CatalogPage.module.css'
 import { useNavigate } from 'react-router-dom'
-import { UsersGrid } from '@/widgets/UsersGrid'
 import { fetchUsers } from '@/api'
+import { UserSection } from '@/features/catalog/ui/UserSection'
 
 type SearchMode = 'all' | 'learn' | 'teach'
 type AuthorGender = 'any' | 'male' | 'female'
@@ -86,6 +86,20 @@ export default function CatalogPage() {
     }
   }, [])
 
+  const popularUsers = useMemo(() => {
+    return [...users].sort((a, b) => b.likes_count - a.likes_count)
+  }, [users])
+
+  const newUsers = useMemo(() => {
+    return [...users].sort(
+      (a, b) => new Date(b.date_joined).getTime() - new Date(a.date_joined).getTime(),
+    )
+  }, [users])
+
+  const recommendedUsers = useMemo(() => {
+    return [...users]
+  }, [users])
+
   const onDetailsClick = (id: number) => {
     navigate(`/user/${id}`)
   }
@@ -138,15 +152,11 @@ export default function CatalogPage() {
     } else if (id.startsWith('subcategory:')) {
       const subcategoryId = Number(id.split(':')[1])
 
-      setSelectedSubcategoryIds((previous) =>
-        previous.filter((item) => item !== subcategoryId),
-      )
+      setSelectedSubcategoryIds((previous) => previous.filter((item) => item !== subcategoryId))
     } else if (id.startsWith('city:')) {
       const cityId = Number(id.split(':')[1])
 
-      setSelectedCityIds((previous) =>
-        previous.filter((item) => item !== cityId),
-      )
+      setSelectedCityIds((previous) => previous.filter((item) => item !== cityId))
     }
   }
 
@@ -208,11 +218,33 @@ export default function CatalogPage() {
         )}
 
         {!isUsersLoading && !usersError && (
-          <UsersGrid
-            users={users}
-            onDetailsClick={onDetailsClick}
-            onLikeToggle={onLikeToggle}
-          />
+          <div className={styles.sectionsContainer}>
+            <UserSection
+              title="Популярное"
+              users={popularUsers}
+              initialCount={3}
+              maxCount={9}
+              onLikeToggle={onLikeToggle}
+              onDetailsClick={onDetailsClick}
+            />
+            <UserSection
+              title="Новое"
+              users={newUsers}
+              initialCount={3}
+              maxCount={9}
+              onLikeToggle={onLikeToggle}
+              onDetailsClick={onDetailsClick}
+            />
+            <UserSection
+              title="Рекомендуем"
+              users={recommendedUsers}
+              initialCount={6}
+              maxCount={12}
+              hideShowAll={true}
+              onLikeToggle={onLikeToggle}
+              onDetailsClick={onDetailsClick}
+            />
+          </div>
         )}
       </div>
     </div>
