@@ -3,7 +3,7 @@ import { EditIcon } from '@/shared/ui/icons'
 import { ImageGallery } from '@/shared/ui/ImageGallery'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import styles from './RegisterPreview.module.css'
-import defaultImage from './assets/default.png'
+import defaultImage from '@/shared/ui/ImageGallery/assets/default.png'
 
 type RegisterPreviewProps = {
   title: string
