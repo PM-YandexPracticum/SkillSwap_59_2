@@ -240,6 +240,7 @@ export default function CatalogPage() {
               users={recommendedUsers}
               initialCount={6}
               maxCount={12}
+              hideShowAll={true}
               onLikeToggle={onLikeToggle}
               onDetailsClick={onDetailsClick}
             />

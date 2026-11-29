@@ -10,6 +10,7 @@ type UserSectionProps = {
   users: UserCard[]
   initialCount: number
   maxCount: number
+  hideShowAll?: boolean
   onLikeToggle: (id: number) => void
   onDetailsClick: (id: number) => void
 }
@@ -19,6 +20,7 @@ export const UserSection = ({
   users,
   initialCount,
   maxCount,
+  hideShowAll = false,
   onLikeToggle,
   onDetailsClick,
 }: UserSectionProps) => {
@@ -28,7 +30,7 @@ export const UserSection = ({
 
   const visibleUsers = users.slice(0, isExpanded ? maxCount : initialCount)
 
-  const showShowAllButton = users.length > initialCount && !isExpanded
+  const showShowAllButton = !hideShowAll && users.length > initialCount && !isExpanded
 
   return (
     <section className={styles.section} aria-labelledby={`${gridId}-title`}>
