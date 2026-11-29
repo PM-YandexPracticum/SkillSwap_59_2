@@ -1,8 +1,9 @@
 import { Button } from '@/shared/ui/Button'
 import { EditIcon } from '@/shared/ui/icons'
+import { ImageGallery } from '@/shared/ui/ImageGallery'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import styles from './RegisterPreview.module.css'
-import defaultImage from './assets/default.png'
+import defaultImage from '@/shared/ui/ImageGallery/assets/default.png'
 
 type RegisterPreviewProps = {
   title: string
@@ -52,12 +53,10 @@ export const RegisterPreview = ({
     }
   }, [images])
 
-  const displayImages =
-    imageUrls.length > 0 ? imageUrls : [defaultImage, defaultImage, defaultImage, defaultImage]
-
-  const mainImage = displayImages[0]
-  const sideImages = displayImages.slice(1, 4)
-  const extraCount = displayImages.length - 3
+  const galleryImages = imageUrls.map((url, index) => ({
+    url,
+    id: `preview-${index}`,
+  }))
 
   return (
     <dialog
@@ -113,29 +112,12 @@ export const RegisterPreview = ({
             </div>
           </div>
 
-          <div className={styles.gallery}>
-            <div className={styles.mainImageWrapper}>
-              <img src={mainImage} alt={title} className={styles.mainImage} />
-            </div>
-
-            {sideImages.length > 0 && (
-              <div className={styles.sideImages}>
-                {sideImages.map((url, index) => {
-                  const isLastWithOverlay = index === 2 && extraCount > 0
-                  return (
-                    <div key={`${url}-${index}`} className={styles.sideImageWrapper}>
-                      <img
-                        src={url}
-                        alt={`${title} — фото ${index + 2}`}
-                        className={styles.image}
-                      />
-                      {isLastWithOverlay && <div className={styles.moreOverlay}>+{extraCount}</div>}
-                    </div>
-                  )
-                })}
-              </div>
-            )}
-          </div>
+          <ImageGallery
+            images={galleryImages}
+            fallbackImage={defaultImage}
+            title={title}
+            withNavigation={false}
+          />
         </div>
       </div>
     </dialog>
