@@ -3,7 +3,9 @@ import { Link, useParams } from 'react-router-dom'
 import { fetchUserById } from '@/api/users'
 import type { UserDetail } from '@/shared/types'
 import { Tag } from '@/shared/ui/Tag'
+import { ImageGallery } from '@/shared/ui/ImageGallery'
 import { HeartIcon, MoreIcon, ShareIcon, UserIcon } from '@/shared/ui/icons'
+import defaultImage from '@/shared/ui/ImageGallery/assets/default.png'
 import styles from './UserDetailPage.module.css'
 
 export default function UserDetailPage() {
@@ -53,8 +55,11 @@ export default function UserDetailPage() {
   }
 
   const { skill_offer } = user
-  const firstImage = skill_offer.images[0]
-  const otherImages = skill_offer.images.slice(1, 3)
+
+  const galleryImages = skill_offer.images.map((img) => ({
+    url: img.url,
+    id: img.id,
+  }))
 
   return (
     <div className={styles.page}>
@@ -71,9 +76,7 @@ export default function UserDetailPage() {
             <div className={styles.userText}>
               <h1 className={styles.userName}>{user.name}</h1>
               <p className={styles.userMeta}>
-                {[user.city, user.age && `${user.age} года`]
-                  .filter(Boolean)
-                  .join(', ')}
+                {[user.city, user.age && `${user.age} года`].filter(Boolean).join(', ')}
               </p>
             </div>
           </div>
@@ -144,29 +147,13 @@ export default function UserDetailPage() {
               </button>
             </div>
 
-            <div className={styles.gallery}>
-              {firstImage ? (
-                <img
-                  src={firstImage.url}
-                  alt={skill_offer.title}
-                  className={styles.mainImage}
-                />
-              ) : (
-                <div className={styles.galleryPlaceholder}>Нет фото</div>
-              )}
-
-              {otherImages.length > 0 && (
-                <div className={styles.thumbnails}>
-                  {otherImages.map((image) => (
-                    <img
-                      key={image.id}
-                      src={image.url}
-                      alt={`${skill_offer.title} ${image.sort}`}
-                      className={styles.thumbnail}
-                    />
-                  ))}
-                </div>
-              )}
+            <div className={styles.galleryWrapper}>
+              <ImageGallery
+                images={galleryImages}
+                fallbackImage={defaultImage}
+                title={skill_offer.title}
+                withNavigation={true}
+              />
             </div>
           </div>
         </section>
