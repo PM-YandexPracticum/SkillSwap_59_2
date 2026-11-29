@@ -4,7 +4,6 @@
   z-index: 9;
   padding-inline: 36px;
   padding-block-start: 36px;
-
   background-color: var(--color-bg);
 }
 
@@ -96,6 +95,7 @@
 
 .dropdownWrapper {
   position: relative;
+  display: flex;
 }
 
 .badge {
