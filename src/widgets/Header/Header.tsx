@@ -18,7 +18,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const navigate = useNavigate()
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
-  const { user, isAuthChecked } = useAppSelector((state) => state.auth)
+  const { user, isAuthChecked, authCheckError } = useAppSelector((state) => state.auth)
 
   const [openedDropdown, setOpenedDropdown] = useState<OpenedDropdown>(null)
   const headerRef = useRef<HTMLElement>(null)
@@ -139,7 +139,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
           >
             <img src="/images/icons/moon.svg" alt="" />
           </button>
-          {isAuthChecked && !user && (
+          {isAuthChecked && !user && !authCheckError && (
             <div className={styles.authButtonsContainer}>
               <Button
                 variant="secondary"

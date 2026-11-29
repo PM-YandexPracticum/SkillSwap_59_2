@@ -155,7 +155,9 @@ export const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
         />
       </div>
 
-      {error && <p className={styles.submitError}>{error}</p>}
+      <p role="alert" className={styles.submitError}>
+        {error}
+      </p>
 
       <div className={styles.actions}>
         <Button type="submit" variant="primary" isFullWidth disabled={isSaving}>

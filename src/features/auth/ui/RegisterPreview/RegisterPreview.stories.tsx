@@ -2,12 +2,12 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { fn } from 'storybook/test'
 import { RegisterPreview } from './RegisterPreview'
 
-import skill01 from './assets/skill_01.png'
-import skill02 from './assets/skill_02.png'
-import skill03 from './assets/skill_03.png'
-import skill04 from './assets/skill_04.png'
-import skill05 from './assets/skill_05.png'
-import skill06 from './assets/skill_06.png'
+import skill01 from '@/shared/ui/ImageGallery/assets/skill_01.png'
+import skill02 from '@/shared/ui/ImageGallery/assets/skill_02.png'
+import skill03 from '@/shared/ui/ImageGallery/assets/skill_03.png'
+import skill04 from '@/shared/ui/ImageGallery/assets/skill_04.png'
+import skill05 from '@/shared/ui/ImageGallery/assets/skill_05.png'
+import skill06 from '@/shared/ui/ImageGallery/assets/skill_06.png'
 
 const skillAssets = [
   { url: skill01, name: 'skill_01.png' },

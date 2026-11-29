@@ -5,6 +5,7 @@ import type { CurrentUser, LoginInput, RegisterInput } from '@/shared/types'
 interface AuthState {
   user: CurrentUser | null
   isAuthChecked: boolean
+  authCheckError: string | null
   isLoading: boolean
   error: string | null
 }
@@ -12,6 +13,7 @@ interface AuthState {
 const initialState: AuthState = {
   user: null,
   isAuthChecked: false,
+  authCheckError: null,
   isLoading: false,
   error: null,
 }
@@ -21,8 +23,9 @@ export const checkAuth = createAsyncThunk('auth/checkAuth', async () => {
 
   try {
     return await getMe()
-  } catch {
-    return null
+  } catch (error) {
+    if ((error as { statusCode?: number }).statusCode === 401) return null
+    throw error
   }
 })
 
@@ -53,9 +56,11 @@ const authSlice = createSlice({
       .addCase(checkAuth.fulfilled, (state, action) => {
         state.user = action.payload
         state.isAuthChecked = true
+        state.authCheckError = null
       })
-      .addCase(checkAuth.rejected, (state) => {
+      .addCase(checkAuth.rejected, (state, action) => {
         state.isAuthChecked = true
+        state.authCheckError = action.error.message ?? 'Не удалось проверить авторизацию'
       })
       .addCase(login.pending, (state) => {
         state.isLoading = true
@@ -64,6 +69,7 @@ const authSlice = createSlice({
       .addCase(login.fulfilled, (state, action) => {
         state.user = action.payload
         state.isAuthChecked = true
+        state.authCheckError = null
         state.isLoading = false
       })
       .addCase(login.rejected, (state, action) => {
@@ -77,6 +83,7 @@ const authSlice = createSlice({
       .addCase(register.fulfilled, (state, action) => {
         state.user = action.payload
         state.isAuthChecked = true
+        state.authCheckError = null
         state.isLoading = false
       })
       .addCase(register.rejected, (state, action) => {
@@ -89,6 +96,7 @@ const authSlice = createSlice({
       .addCase(logout.fulfilled, (state) => {
         state.user = null
         state.isAuthChecked = true
+        state.authCheckError = null
         state.isLoading = false
         state.error = null
       })
