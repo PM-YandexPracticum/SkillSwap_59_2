@@ -1,22 +1,31 @@
 import { useEffect, useState } from 'react'
 import { getCategories, getCities } from '@/api/catalog'
-import type { Category, City } from '@/shared/types'
+import type { Category, City, UserCard } from '@/shared/types'
 import { FiltersPanel } from '@/features/catalog/ui/FiltersPanel/FiltersPanel'
 import {
   ActiveFilters,
   type ActiveFilterItem,
 } from '@/features/catalog/ui/ActiveFilters/ActiveFilters'
 import styles from './CatalogPage.module.css'
+import { useNavigate } from 'react-router-dom'
+import { UsersGrid } from '@/widgets/UsersGrid'
+import { fetchUsers } from '@/api'
 
 type SearchMode = 'all' | 'learn' | 'teach'
 type AuthorGender = 'any' | 'male' | 'female'
 
 export default function CatalogPage() {
+  const navigate = useNavigate()
+
   const [categories, setCategories] = useState<Category[]>([])
   const [cities, setCities] = useState<City[]>([])
+  const [users, setUsers] = useState<UserCard[]>([])
 
   const [isLoading, setIsLoading] = useState(true)
   const [hasError, setHasError] = useState(false)
+
+  const [isUsersLoading, setIsUsersLoading] = useState(true)
+  const [usersError, setUsersError] = useState<string | null>(null)
 
   const [mode, setMode] = useState<SearchMode>('all')
   const [gender, setGender] = useState<AuthorGender>('any')
@@ -48,6 +57,42 @@ export default function CatalogPage() {
       isCancelled = true
     }
   }, [])
+
+  useEffect(() => {
+    let isCancelled = false
+
+    setIsUsersLoading(true)
+    setUsersError(null)
+
+    fetchUsers()
+      .then((usersData) => {
+        if (isCancelled) return
+
+        setUsers(usersData)
+      })
+      .catch(() => {
+        if (isCancelled) return
+
+        setUsersError('Не удалось загрузить предложения')
+      })
+      .finally(() => {
+        if (isCancelled) return
+
+        setIsUsersLoading(false)
+      })
+
+    return () => {
+      isCancelled = true
+    }
+  }, [])
+
+  const onDetailsClick = (id: number) => {
+    navigate(`/user/${id}`)
+  }
+
+  const onLikeToggle = (id: number) => {
+    void id
+  }
 
   const items: ActiveFilterItem[] = []
 
@@ -149,6 +194,26 @@ export default function CatalogPage() {
 
       <div className={styles.content}>
         <ActiveFilters items={items} onRemove={handleRemove} />
+
+        {isUsersLoading && (
+          <p className={styles.usersStatus} role="status">
+            Загрузка предложений…
+          </p>
+        )}
+
+        {!isUsersLoading && usersError && (
+          <p className={styles.usersError} role="alert">
+            {usersError}
+          </p>
+        )}
+
+        {!isUsersLoading && !usersError && (
+          <UsersGrid
+            users={users}
+            onDetailsClick={onDetailsClick}
+            onLikeToggle={onLikeToggle}
+          />
+        )}
       </div>
     </div>
   )
