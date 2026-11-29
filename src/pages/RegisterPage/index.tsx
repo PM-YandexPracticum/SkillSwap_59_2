@@ -2,13 +2,26 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AuthLayout } from '@/features/auth/ui/AuthLayout'
 import { RegisterAccountForm } from '@/features/auth/ui/RegisterAccountForm'
-import { RegisterPersonalForm, type PersonalData } from '@/features/auth/ui/RegisterPersonalForm'
-import { RegisterSkillForm, type SkillData } from '@/features/auth/ui/RegisterSkillForm'
+import {
+  RegisterPersonalForm,
+  type PersonalData,
+} from '@/features/auth/ui/RegisterPersonalForm'
+import {
+  RegisterSkillForm,
+  type SkillData,
+} from '@/features/auth/ui/RegisterSkillForm'
 import { RegisterPreview } from '@/features/auth/ui/RegisterPreview'
 import { register } from '@/features/auth/model/authSlice'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { getCities, getCategories, getSubcategories } from '@/api'
-import type { City, Category, Subcategory, RegisterInput } from '@/shared/types'
+import type {
+  City,
+  Category,
+  Subcategory,
+  RegisterInput,
+} from '@/shared/types'
+import { Modal } from '@/shared/ui/Modal'
+import { Button } from '@/shared/ui/Button'
 import styles from './RegisterPage.module.css'
 
 type TStep = 1 | 2 | 3
@@ -22,6 +35,7 @@ export default function RegisterPage() {
 
   const [step, setStep] = useState<TStep>(1)
   const [isPreviewOpen, setIsPreviewOpen] = useState(false)
+  const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false)
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -49,19 +63,24 @@ export default function RegisterPage() {
   useEffect(() => {
     const loadData = async () => {
       try {
-        const [citiesRes, categoriesRes, subcategoriesRes] = await Promise.all([
-          getCities(),
-          getCategories(),
-          getSubcategories(),
-        ])
+        const [citiesRes, categoriesRes, subcategoriesRes] =
+          await Promise.all([
+            getCities(),
+            getCategories(),
+            getSubcategories(),
+          ])
+
         setCities(citiesRes)
         setCategories(categoriesRes)
         setSubcategories(subcategoriesRes)
       } catch (err) {
-        setDataError('Не удалось загрузить данные. Пожалуйста, обновите страницу.')
+        setDataError(
+          'Не удалось загрузить данные. Пожалуйста, обновите страницу.',
+        )
         console.error('Ошибка при загрузке данных:', err)
       }
     }
+
     void loadData()
   }, [])
 
@@ -76,8 +95,19 @@ export default function RegisterPage() {
   const handleClose = () => navigate('/')
   const handleLoginClick = () => navigate('/login')
 
+  const handleSuccessClose = () => {
+    setIsSuccessModalOpen(false)
+    navigate('/')
+  }
+
   const handleConfirm = async () => {
-    if (!skillData.teach_subcategory_id || personalData.city_id === null) return
+    if (
+      isLoading ||
+      !skillData.teach_subcategory_id ||
+      personalData.city_id === null
+    ) {
+      return
+    }
 
     const registerInput: RegisterInput = {
       email,
@@ -96,26 +126,36 @@ export default function RegisterPage() {
 
     try {
       await dispatch(register(registerInput)).unwrap()
-      navigate('/')
+
+      setIsPreviewOpen(false)
+      setIsSuccessModalOpen(true)
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Неизвестная ошибка'
+      const errorMessage =
+        err instanceof Error ? err.message : 'Неизвестная ошибка'
+
       console.error('Ошибка регистрации:', errorMessage)
     }
   }
 
   const handleEdit = () => {
-    setIsPreviewOpen(false)
+    if (!isLoading) {
+      setIsPreviewOpen(false)
+    }
   }
 
   const { selectedSub, selectedCategory } = useMemo(() => {
-    const sub = subcategories.find((s) => s.id === skillData.teach_subcategory_id)
+    const sub = subcategories.find(
+      (s) => s.id === skillData.teach_subcategory_id,
+    )
     const cat = categories.find((c) => c.id === sub?.category_id)
+
     return { selectedSub: sub, selectedCategory: cat }
   }, [subcategories, categories, skillData.teach_subcategory_id])
 
   return (
     <>
       {dataError && <div className={styles.errorBox}>{dataError}</div>}
+
       <AuthLayout step={step} onClose={handleClose}>
         {step === 1 && (
           <RegisterAccountForm
@@ -135,7 +175,9 @@ export default function RegisterPage() {
             cities={cities}
             categories={categories}
             subcategories={subcategories}
-            onChange={(patch) => setPersonalData((prev) => ({ ...prev, ...patch }))}
+            onChange={(patch) =>
+              setPersonalData((prev) => ({ ...prev, ...patch }))
+            }
             onBack={handleBack}
             onNext={handleNextFromStep2}
           />
@@ -146,7 +188,9 @@ export default function RegisterPage() {
             data={skillData}
             categories={categories}
             subcategories={subcategories}
-            onChange={(patch) => setSkillData((prev) => ({ ...prev, ...patch }))}
+            onChange={(patch) =>
+              setSkillData((prev) => ({ ...prev, ...patch }))
+            }
             onBack={handleBack}
             onNext={handleNextFromStep3}
           />
@@ -166,6 +210,55 @@ export default function RegisterPage() {
           error={error}
         />
       )}
+
+      <Modal
+        isOpen={isSuccessModalOpen}
+        onClose={handleSuccessClose}
+        ariaLabel="Ваше предложение создано"
+      >
+        <div className={styles.successContent}>
+          <svg
+            className={styles.successIcon}
+            viewBox="0 0 100 100"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle
+              cx="50"
+              cy="50"
+              r="47"
+              stroke="currentColor"
+              strokeWidth="2"
+            />
+            <path
+              d="M32 50 L44 62 L68 38"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+
+          <div className={styles.successText}>
+            <h2 className={styles.successTitle}>
+              Ваше предложение создано
+            </h2>
+
+            <p className={styles.successDescription}>
+              Теперь вы можете предложить обмен
+            </p>
+          </div>
+
+          <Button
+            type="button"
+            variant="primary"
+            isFullWidth
+            onClick={handleSuccessClose}
+          >
+            Готово
+          </Button>
+        </div>
+      </Modal>
     </>
   )
 }
