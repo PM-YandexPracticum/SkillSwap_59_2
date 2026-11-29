@@ -241,7 +241,14 @@
   font-size: var(--font-size-base);
 }
 
+.userNameOverflow {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .avatar {
+  flex-shrink: 0;
   height: 48px;
   border-radius: 50%;
   object-fit: cover;

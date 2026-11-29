@@ -292,7 +292,14 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                   onClick={() => toggleDropdown('profile')}
                   aria-expanded={openedDropdown === 'profile'}
                 >
-                  <span className={styles.userName}>{user.name}</span>
+                  <span
+                    className={[styles.userName, user.name?.length > 20 && styles.userNameOverflow]
+                      .filter(Boolean)
+                      .join(' ')}
+                    title={user.name}
+                  >
+                    {user.name}
+                  </span>
                   <img
                     src={user.avatar_url || '/images/avatar.jpg'}
                     alt={user.name}
