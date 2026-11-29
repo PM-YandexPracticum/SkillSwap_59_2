@@ -242,6 +242,7 @@
 }
 
 .userNameOverflow {
+  max-inline-size: 140px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
