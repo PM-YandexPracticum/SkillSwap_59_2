@@ -4,6 +4,7 @@ import { checkAuth } from '@/features/auth/model/authSlice'
 import { ROUTES } from '@/shared/lib/constants'
 import { useAppDispatch } from '@/store/hooks'
 import { MainLayout } from '@/app/layouts/MainLayout'
+import { ProtectedRoute } from './ProtectedRoute'
 
 // Lazy-загрузка страниц — каждая страница грузится только при переходе на неё
 const CatalogPage = lazy(() => import('@/pages/CatalogPage'))
@@ -35,8 +36,12 @@ export function AppRouter() {
           <Route element={<MainLayout />}>
             <Route path={ROUTES.HOME} element={<CatalogPage />} />
             <Route path={ROUTES.USER_DETAIL} element={<UserDetailPage />} />
-            <Route path={ROUTES.FAVORITES} element={<FavoritesPage />} />
-            <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+
+            <Route element={<ProtectedRoute />}>
+              <Route path={ROUTES.FAVORITES} element={<FavoritesPage />} />
+              <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+            </Route>
+
             <Route path={ROUTES.CREATE} element={<CreateSkillPage />} />
             <Route path={ROUTES.CATEGORIES} element={<CategoriesPage />} />
             <Route path="/about" element={<AboutProjectPage />} />
