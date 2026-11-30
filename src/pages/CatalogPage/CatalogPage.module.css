@@ -44,3 +44,44 @@
   gap: var(--space-40);
   width: 100%;
 }
+
+.filterHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-40);
+  margin-bottom: var(--space-xl);
+  gap: var(--space-md);
+}
+
+.filterTitle {
+  font-family: var(--font-jost);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-line-height-2xl);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.sortButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-12) var(--space-lg);
+  background-color: var(--color-bg-secondary);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--font-line-height-sm);
+  color: var(--color-text);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.emptyMessage {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  text-align: center;
+  padding: var(--space-2xl) 0;
+}

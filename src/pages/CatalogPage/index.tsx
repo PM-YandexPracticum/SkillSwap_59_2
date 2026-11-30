@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { getCategories, getCities } from '@/api/catalog'
 import type { Category, City, UserCard } from '@/shared/types'
 import { FiltersPanel } from '@/features/catalog/ui/FiltersPanel/FiltersPanel'
@@ -6,16 +7,19 @@ import {
   ActiveFilters,
   type ActiveFilterItem,
 } from '@/features/catalog/ui/ActiveFilters/ActiveFilters'
-import styles from './CatalogPage.module.css'
-import { useNavigate } from 'react-router-dom'
-import { fetchUsers } from '@/api'
 import { UserSection } from '@/features/catalog/ui/UserSection'
+import { UsersGrid } from '@/widgets/UsersGrid'
+import { SortIcon } from '@/shared/ui/icons'
+import { fetchUsers } from '@/api'
+import styles from './CatalogPage.module.css'
 
 type SearchMode = 'all' | 'learn' | 'teach'
 type AuthorGender = 'any' | 'male' | 'female'
 
 export default function CatalogPage() {
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const searchQuery = searchParams.get('search') ?? ''
 
   const [categories, setCategories] = useState<Category[]>([])
   const [cities, setCities] = useState<City[]>([])
@@ -86,6 +90,36 @@ export default function CatalogPage() {
     }
   }, [])
 
+  const filteredUsers = useMemo(() => {
+    return users.filter((user) => {
+      if (searchQuery) {
+        const query = searchQuery.trim().toLowerCase()
+        if (!user.skill_offer.title.toLowerCase().includes(query)) return false
+      }
+
+      if (gender !== 'any') {
+        if (user.gender !== gender) return false
+      }
+
+      if (selectedCityIds.length > 0) {
+        if (user.city_id === null || !selectedCityIds.includes(user.city_id)) return false
+      }
+
+      if (selectedSubcategoryIds.length > 0) {
+        const isInWanted = user.wanted_subcategories.some((sub) =>
+          selectedSubcategoryIds.includes(sub.id),
+        )
+        const isInSkillOffer = selectedSubcategoryIds.includes(user.skill_offer.subcategory_id)
+
+        if (mode === 'learn' && !isInWanted) return false
+        if (mode === 'teach' && !isInSkillOffer) return false
+        if (mode === 'all' && !isInWanted && !isInSkillOffer) return false
+      }
+
+      return true
+    })
+  }, [users, searchQuery, gender, selectedCityIds, selectedSubcategoryIds, mode])
+
   const popularUsers = useMemo(() => {
     return [...users].sort((a, b) => b.likes_count - a.likes_count)
   }, [users])
@@ -99,14 +133,6 @@ export default function CatalogPage() {
   const recommendedUsers = useMemo(() => {
     return [...users]
   }, [users])
-
-  const onDetailsClick = (id: number) => {
-    navigate(`/user/${id}`)
-  }
-
-  const onLikeToggle = (id: number) => {
-    void id
-  }
 
   const items: ActiveFilterItem[] = []
 
@@ -167,6 +193,13 @@ export default function CatalogPage() {
     setSelectedCityIds([])
   }
 
+  const onDetailsClick = (id: number) => navigate(`/user/${id}`)
+  const onLikeToggle = (id: number) => void id
+
+  const hasActiveFilters = items.length > 0
+  const hasActiveSearch = searchQuery.trim().length > 0
+  const isFiltering = hasActiveFilters || hasActiveSearch
+
   if (isLoading) {
     return (
       <div className={styles.catalog}>
@@ -218,32 +251,61 @@ export default function CatalogPage() {
         )}
 
         {!isUsersLoading && !usersError && (
-          <div className={styles.sectionsContainer}>
-            <UserSection
-              title="Популярное"
-              users={popularUsers}
-              initialCount={3}
-              maxCount={9}
-              onLikeToggle={onLikeToggle}
-              onDetailsClick={onDetailsClick}
-            />
-            <UserSection
-              title="Новое"
-              users={newUsers}
-              initialCount={3}
-              maxCount={9}
-              onLikeToggle={onLikeToggle}
-              onDetailsClick={onDetailsClick}
-            />
-            <UserSection
-              title="Рекомендуем"
-              users={recommendedUsers}
-              initialCount={6}
-              maxCount={12}
-              hideShowAll={true}
-              onLikeToggle={onLikeToggle}
-              onDetailsClick={onDetailsClick}
-            />
+          <div className={styles.resultsContainer}>
+            {isFiltering ? (
+              <>
+                <div className={styles.filterHeader}>
+                  <h2 className={styles.filterTitle}>
+                    Подходящие предложения: {filteredUsers.length}
+                  </h2>
+
+                  {filteredUsers.length > 0 && (
+                    <button type="button" className={styles.sortButton}>
+                      <SortIcon size={24} />
+                      Сначала новые
+                    </button>
+                  )}
+                </div>
+
+                {filteredUsers.length === 0 ? (
+                  <p className={styles.emptyMessage}>Ничего не найдено</p>
+                ) : (
+                  <UsersGrid
+                    users={filteredUsers}
+                    onLikeToggle={onLikeToggle}
+                    onDetailsClick={onDetailsClick}
+                  />
+                )}
+              </>
+            ) : (
+              <div className={styles.sectionsContainer}>
+                <UserSection
+                  title="Популярное"
+                  users={popularUsers}
+                  initialCount={3}
+                  maxCount={9}
+                  onLikeToggle={onLikeToggle}
+                  onDetailsClick={onDetailsClick}
+                />
+                <UserSection
+                  title="Новое"
+                  users={newUsers}
+                  initialCount={3}
+                  maxCount={9}
+                  onLikeToggle={onLikeToggle}
+                  onDetailsClick={onDetailsClick}
+                />
+                <UserSection
+                  title="Рекомендуем"
+                  users={recommendedUsers}
+                  initialCount={6}
+                  maxCount={12}
+                  hideShowAll={true}
+                  onLikeToggle={onLikeToggle}
+                  onDetailsClick={onDetailsClick}
+                />
+              </div>
+            )}
           </div>
         )}
       </div>
