@@ -140,6 +140,7 @@ export interface ProfileUpdate {
   gender?: Gender
   city_id?: number | null
   about?: string
+  password?: string
 }
 
 export interface FavoriteResponse {

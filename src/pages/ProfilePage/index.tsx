@@ -64,6 +64,7 @@ const ProfileContent = ({ user }: ProfileContentProps) => {
     try {
       await updateMe(formData)
       isProfileSaved = true
+      setFormData((prev) => ({ ...prev, password: undefined }))
 
       if (avatarFile) {
         await uploadMyAvatar(avatarFile)
