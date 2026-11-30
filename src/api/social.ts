@@ -1,18 +1,38 @@
-import { request } from './client'
-import type { ExchangeResponse, FavoriteResponse, UserCard } from '@/shared/types'
+import { LOCAL_STORAGE_KEYS } from '@/shared/lib/constants'
 
-export const getFavorites = (): Promise<UserCard[]> => request('favorites/')
+export interface FavoriteResponse {
+  target_user_id: string
+  is_favorite: boolean
+  likes_count: number
+}
 
-export const setFavorite = (userId: number, liked: boolean): Promise<FavoriteResponse> =>
-  request(`favorites/${userId}/`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ is_favorite: liked }),
-  })
+const getSavedFavorites = (): Record<string, boolean> => {
+  try {
+    const saved = localStorage.getItem(LOCAL_STORAGE_KEYS.FAVORITES)
+    return saved ? JSON.parse(saved) : {}
+  } catch {
+    return {}
+  }
+}
 
-export const offerExchange = (userId: number): Promise<ExchangeResponse> =>
-  request('exchange-requests/', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ target_user_id: userId }),
-  })
+const saveFavorites = (favorites: Record<string, boolean>) => {
+  localStorage.setItem(LOCAL_STORAGE_KEYS.FAVORITES, JSON.stringify(favorites))
+}
+
+export const setFavorite = async (userId: string, liked: boolean): Promise<FavoriteResponse> => {
+  await new Promise((resolve) => setTimeout(resolve, 500))
+
+  const favorites = getSavedFavorites()
+  favorites[userId] = liked
+  saveFavorites(favorites)
+
+  return {
+    target_user_id: userId,
+    is_favorite: liked,
+    likes_count: liked ? 1 : 0, 
+  }
+}
+
+export const getFavorites = (): Record<string, boolean> => {
+  return getSavedFavorites()
+}
