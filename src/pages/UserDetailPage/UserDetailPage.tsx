@@ -1,18 +1,30 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { fetchUserById } from '@/api/users'
+import { offerExchange } from '@/api/social'
 import type { UserDetail } from '@/shared/types'
+import { Modal } from '@/shared/ui/Modal'
+import { Button } from '@/shared/ui/Button'
 import { Tag } from '@/shared/ui/Tag'
 import { ImageGallery } from '@/shared/ui/ImageGallery'
-import { HeartIcon, MoreIcon, ShareIcon, UserIcon } from '@/shared/ui/icons'
+import { BellIcon, HeartIcon, MoreIcon, ShareIcon, UserIcon } from '@/shared/ui/icons'
+import { useAppSelector } from '@/store/hooks'
 import defaultImage from '@/shared/ui/ImageGallery/assets/default.png'
 import styles from './UserDetailPage.module.css'
 
 export default function UserDetailPage() {
   const { id } = useParams<{ id: string }>()
+  const navigate = useNavigate()
+  const { user: currentUser, isAuthChecked } = useAppSelector((state) => state.auth)
+
   const [user, setUser] = useState<UserDetail | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [exchangeError, setExchangeError] = useState<string | null>(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [exchangeOffered, setExchangeOffered] = useState(false)
 
   useEffect(() => {
     if (!id) return
@@ -22,6 +34,7 @@ export default function UserDetailPage() {
         setLoading(true)
         const data = await fetchUserById(Number(id))
         setUser(data)
+        setExchangeOffered(data.exchange_offered)
         setError(null)
       } catch {
         setError('Не удалось загрузить данные пользователя')
@@ -33,6 +46,27 @@ export default function UserDetailPage() {
 
     loadUser()
   }, [id])
+
+  const handleOfferExchange = async () => {
+    if (!isAuthChecked || !currentUser) {
+      navigate('/login')
+      return
+    }
+
+    if (exchangeOffered) return
+
+    try {
+      setIsSubmitting(true)
+      setExchangeError(null)
+      await offerExchange(Number(id))
+      setExchangeOffered(true)
+      setIsModalOpen(true)
+    } catch {
+      setExchangeError('Не удалось предложить обмен. Попробуйте позже.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
   if (loading) {
     return (
@@ -76,7 +110,9 @@ export default function UserDetailPage() {
             <div className={styles.userText}>
               <h1 className={styles.userName}>{user.name}</h1>
               <p className={styles.userMeta}>
-                {[user.city, user.age && `${user.age} года`].filter(Boolean).join(', ')}
+                {[user.city, user.age && `${user.age} года`]
+                  .filter(Boolean)
+                  .join(', ')}
               </p>
             </div>
           </div>
@@ -138,13 +174,19 @@ export default function UserDetailPage() {
 
               <p className={styles.skillDescription}>{skill_offer.description}</p>
 
-              <button
-                type="button"
-                className={styles.exchangeButton}
-                onClick={() => console.log('Предложить обмен — заглушка')}
-              >
-                Предложить обмен
-              </button>
+              <div className={styles.exchangeSection}>
+                <Button
+                  variant="primary"
+                  isFullWidth
+                  disabled={isSubmitting || exchangeOffered}
+                  onClick={handleOfferExchange}
+                >
+                  {exchangeOffered ? 'Обмен предложен' : 'Предложить обмен'}
+                </Button>
+                {exchangeError && (
+                  <p className={styles.exchangeError}>{exchangeError}</p>
+                )}
+              </div>
             </div>
 
             <div className={styles.galleryWrapper}>
@@ -158,6 +200,23 @@ export default function UserDetailPage() {
           </div>
         </section>
       </div>
+
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        ariaLabel="Вы предложили обмен"
+      >
+        <div className={styles.modalContent}>
+          <BellIcon size={48} />
+          <h3 className={styles.modalTitle}>Вы предложили обмен</h3>
+          <p className={styles.modalText}>
+            Пользователь получит уведомление и сможет принять или отклонить ваше предложение.
+          </p>
+          <Button variant="primary" onClick={() => setIsModalOpen(false)}>
+            Готово
+          </Button>
+        </div>
+      </Modal>
     </div>
   )
 }
