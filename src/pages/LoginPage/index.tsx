@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { AuthLayout } from '@/features/auth/ui/AuthLayout'
 import { LoginForm } from '@/features/auth/ui/LoginForm'
 import { login } from '@/features/auth/model/authSlice'
@@ -10,6 +10,9 @@ import type { LoginInput } from '@/shared/types'
 export default function LoginPage() {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
+  const location = useLocation()
+  const state = location.state as { from?: string } | null
+  const from = state?.from ?? ROUTES.HOME
   const { isLoading, error } = useAppSelector((state) => state.auth)
 
   const handleClose = useCallback(() => {
@@ -20,10 +23,10 @@ export default function LoginPage() {
     async (data: LoginInput) => {
       const result = await dispatch(login(data))
       if (login.fulfilled.match(result)) {
-        navigate(ROUTES.HOME)
+        navigate(from, { replace: true })
       }
     },
-    [dispatch, navigate],
+    [dispatch, navigate, from],
   )
 
   return (

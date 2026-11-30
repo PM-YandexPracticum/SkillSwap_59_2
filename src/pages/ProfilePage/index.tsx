@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { Navigate, useLocation } from 'react-router-dom'
 import { getCities, updateMe, uploadMyAvatar } from '@/api'
 import type { City, CurrentUser, ProfileUpdate } from '@/shared/types'
 import { checkAuth } from '@/features/auth/model/authSlice'
@@ -7,7 +6,6 @@ import { ProfileSidebar } from '@/features/profile/ui/ProfileSidebar'
 import { PersonalDataForm } from '@/features/profile/ui/PersonalDataForm'
 import type { ProfileFormData } from '@/features/profile/ui/PersonalDataForm'
 import { ProfileAvatarPicker } from '@/features/profile/ui/ProfileAvatarPicker'
-import { ROUTES } from '@/shared/lib/constants'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import styles from './ProfilePage.module.css'
 
@@ -112,15 +110,9 @@ const ProfileContent = ({ user }: ProfileContentProps) => {
 }
 
 export default function ProfilePage() {
-  const location = useLocation()
   const user = useAppSelector((state) => state.auth.user)
-  const isAuthChecked = useAppSelector((state) => state.auth.isAuthChecked)
 
-  if (!isAuthChecked) return <p>Загрузка...</p>
-
-  if (!user) {
-    return <Navigate to={ROUTES.LOGIN} state={{ from: location.pathname }} replace />
-  }
+  if (!user) return null
 
   return <ProfileContent user={user} />
 }
