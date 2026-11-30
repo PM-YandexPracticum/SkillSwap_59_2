@@ -1,14 +1,14 @@
-import { LOCAL_STORAGE_KEYS } from '@/shared/lib/constants'
-
 export interface FavoriteResponse {
   target_user_id: string
   is_favorite: boolean
   likes_count: number
 }
 
+const STORAGE_KEY = 'skillswap_favorites'
+
 const getSavedFavorites = (): Record<string, boolean> => {
   try {
-    const saved = localStorage.getItem(LOCAL_STORAGE_KEYS.FAVORITES)
+    const saved = localStorage.getItem(STORAGE_KEY)
     return saved ? JSON.parse(saved) : {}
   } catch {
     return {}
@@ -16,10 +16,11 @@ const getSavedFavorites = (): Record<string, boolean> => {
 }
 
 const saveFavorites = (favorites: Record<string, boolean>) => {
-  localStorage.setItem(LOCAL_STORAGE_KEYS.FAVORITES, JSON.stringify(favorites))
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites))
 }
 
 export const setFavorite = async (userId: string, liked: boolean): Promise<FavoriteResponse> => {
+  // Имитируем задержку сети (500мс), чтобы проверить блокировку кнопки
   await new Promise((resolve) => setTimeout(resolve, 500))
 
   const favorites = getSavedFavorites()
