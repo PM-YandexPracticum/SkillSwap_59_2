@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useCallback } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { getCategories, getCities } from '@/api/catalog'
 import type { Category, City, UserCard } from '@/shared/types'
@@ -11,6 +11,9 @@ import { UserSection } from '@/features/catalog/ui/UserSection'
 import { UsersGrid } from '@/widgets/UsersGrid'
 import { SortIcon } from '@/shared/ui/icons'
 import { fetchUsers } from '@/api'
+import { setFavorite } from '@/api/social'
+import { useAppSelector } from '@/store/hooks'
+import { ROUTES } from '@/shared/lib/constants'
 import styles from './CatalogPage.module.css'
 
 type SearchMode = 'all' | 'learn' | 'teach'
@@ -20,6 +23,8 @@ export default function CatalogPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const searchQuery = searchParams.get('search') ?? ''
+  
+  const currentUser = useAppSelector((state) => state.auth.user)
 
   const [categories, setCategories] = useState<Category[]>([])
   const [cities, setCities] = useState<City[]>([])
@@ -30,6 +35,9 @@ export default function CatalogPage() {
 
   const [isUsersLoading, setIsUsersLoading] = useState(true)
   const [usersError, setUsersError] = useState<string | null>(null)
+
+  const [pendingLikes, setPendingLikes] = useState<Set<number>>(new Set())
+  const [likeError, setLikeError] = useState<string | null>(null)
 
   const [mode, setMode] = useState<SearchMode>('all')
   const [gender, setGender] = useState<AuthorGender>('any')
@@ -48,12 +56,10 @@ export default function CatalogPage() {
       })
       .catch(() => {
         if (isCancelled) return
-
         setHasError(true)
       })
       .finally(() => {
         if (isCancelled) return
-
         setIsLoading(false)
       })
 
@@ -71,17 +77,14 @@ export default function CatalogPage() {
     fetchUsers()
       .then((usersData) => {
         if (isCancelled) return
-
         setUsers(usersData)
       })
       .catch(() => {
         if (isCancelled) return
-
         setUsersError('Не удалось загрузить предложения')
       })
       .finally(() => {
         if (isCancelled) return
-
         setIsUsersLoading(false)
       })
 
@@ -89,6 +92,50 @@ export default function CatalogPage() {
       isCancelled = true
     }
   }, [])
+
+  const handleLikeToggle = useCallback(
+    async (userId: number) => {
+      if (!currentUser) {
+        navigate(ROUTES.LOGIN)
+        return
+      }
+
+      if (pendingLikes.has(userId)) return
+
+      const targetUser = users.find((u) => u.id === userId)
+      if (!targetUser) return
+
+      const newLikedValue = !targetUser.is_liked
+
+      setPendingLikes((prev) => new Set(prev).add(userId))
+      setLikeError(null)
+
+      try {
+        const response = await setFavorite(userId, newLikedValue)
+        
+        setUsers((prevUsers) =>
+          prevUsers.map((u) =>
+            u.id === userId
+              ? {
+                  ...u,
+                  is_liked: response.is_favorite,
+                  likes_count: response.likes_count,
+                }
+              : u
+          )
+        )
+      } catch (err) {
+        setLikeError(err instanceof Error ? err.message : 'Ошибка при обновлении избранного')
+      } finally {
+        setPendingLikes((prev) => {
+          const next = new Set(prev)
+          next.delete(userId)
+          return next
+        })
+      }
+    },
+    [currentUser, navigate, pendingLikes, users]
+  )
 
   const filteredUsers = useMemo(() => {
     return users.filter((user) => {
@@ -177,11 +224,9 @@ export default function CatalogPage() {
       setGender('any')
     } else if (id.startsWith('subcategory:')) {
       const subcategoryId = Number(id.split(':')[1])
-
       setSelectedSubcategoryIds((previous) => previous.filter((item) => item !== subcategoryId))
     } else if (id.startsWith('city:')) {
       const cityId = Number(id.split(':')[1])
-
       setSelectedCityIds((previous) => previous.filter((item) => item !== cityId))
     }
   }
@@ -194,7 +239,6 @@ export default function CatalogPage() {
   }
 
   const onDetailsClick = (id: number) => navigate(`/user/${id}`)
-  const onLikeToggle = (id: number) => void id
 
   const hasActiveFilters = items.length > 0
   const hasActiveSearch = searchQuery.trim().length > 0
@@ -238,6 +282,12 @@ export default function CatalogPage() {
       <div className={styles.content}>
         <ActiveFilters items={items} onRemove={handleRemove} />
 
+        {likeError && (
+          <p className={styles.usersError} role="alert" style={{ marginBottom: '16px' }}>
+            {likeError}
+          </p>
+        )}
+
         {isUsersLoading && (
           <p className={styles.usersStatus} role="status">
             Загрузка предложений…
@@ -272,7 +322,7 @@ export default function CatalogPage() {
                 ) : (
                   <UsersGrid
                     users={filteredUsers}
-                    onLikeToggle={onLikeToggle}
+                    onLikeToggle={handleLikeToggle}
                     onDetailsClick={onDetailsClick}
                   />
                 )}
@@ -284,7 +334,7 @@ export default function CatalogPage() {
                   users={popularUsers}
                   initialCount={3}
                   maxCount={9}
-                  onLikeToggle={onLikeToggle}
+                  onLikeToggle={handleLikeToggle}
                   onDetailsClick={onDetailsClick}
                 />
                 <UserSection
@@ -292,7 +342,7 @@ export default function CatalogPage() {
                   users={newUsers}
                   initialCount={3}
                   maxCount={9}
-                  onLikeToggle={onLikeToggle}
+                  onLikeToggle={handleLikeToggle}
                   onDetailsClick={onDetailsClick}
                 />
                 <UserSection
@@ -301,7 +351,7 @@ export default function CatalogPage() {
                   initialCount={6}
                   maxCount={12}
                   hideShowAll={true}
-                  onLikeToggle={onLikeToggle}
+                  onLikeToggle={handleLikeToggle}
                   onDetailsClick={onDetailsClick}
                 />
               </div>
