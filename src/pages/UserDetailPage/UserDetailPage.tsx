@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useLocation } from 'react-router-dom'
 import { fetchUserById } from '@/api/users'
 import { offerExchange } from '@/api/social'
 import type { UserDetail } from '@/shared/types'
@@ -15,6 +15,7 @@ import styles from './UserDetailPage.module.css'
 export default function UserDetailPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
+  const location = useLocation()
   const { user: currentUser, isAuthChecked } = useAppSelector((state) => state.auth)
 
   const [user, setUser] = useState<UserDetail | null>(null)
@@ -49,7 +50,7 @@ export default function UserDetailPage() {
 
   const handleOfferExchange = async () => {
     if (!isAuthChecked || !currentUser) {
-      navigate('/login')
+      navigate('/login', { state: { from: location.pathname } })
       return
     }
 
@@ -110,9 +111,7 @@ export default function UserDetailPage() {
             <div className={styles.userText}>
               <h1 className={styles.userName}>{user.name}</h1>
               <p className={styles.userMeta}>
-                {[user.city, user.age && `${user.age} года`]
-                  .filter(Boolean)
-                  .join(', ')}
+                {[user.city, user.age && `${user.age} года`].filter(Boolean).join(', ')}
               </p>
             </div>
           </div>
@@ -183,9 +182,7 @@ export default function UserDetailPage() {
                 >
                   {exchangeOffered ? 'Обмен предложен' : 'Предложить обмен'}
                 </Button>
-                {exchangeError && (
-                  <p className={styles.exchangeError}>{exchangeError}</p>
-                )}
+                {exchangeError && <p className={styles.exchangeError}>{exchangeError}</p>}
               </div>
             </div>
 
