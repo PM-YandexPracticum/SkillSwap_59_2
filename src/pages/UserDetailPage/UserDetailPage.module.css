@@ -307,3 +307,21 @@
   line-height: 24px;
   color: var(--color-text-secondary);
 }
+
+.iconButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.likesCount {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-left: 4px;
+}
+
+.favoriteError {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+  text-align: center;
+  margin-top: calc(-1 * var(--space-md));
+}

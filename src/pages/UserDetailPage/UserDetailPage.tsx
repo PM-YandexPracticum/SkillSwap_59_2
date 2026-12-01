@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { fetchUserById } from '@/api/users'
-import { offerExchange } from '@/api/social'
+import { offerExchange, setFavorite } from '@/api/social'
 import type { UserDetail } from '@/shared/types'
 import { Modal } from '@/shared/ui/Modal'
 import { Button } from '@/shared/ui/Button'
@@ -26,6 +26,11 @@ export default function UserDetailPage() {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [exchangeOffered, setExchangeOffered] = useState(false)
 
+  const [isLiked, setIsLiked] = useState(false)
+  const [likesCount, setLikesCount] = useState(0)
+  const [isFavoriteSubmitting, setIsFavoriteSubmitting] = useState(false)
+  const [favoriteError, setFavoriteError] = useState<string | null>(null)
+
   useEffect(() => {
     if (!id) return
 
@@ -35,6 +40,8 @@ export default function UserDetailPage() {
         const data = await fetchUserById(Number(id))
         setUser(data)
         setExchangeOffered(data.exchange_offered)
+        setIsLiked(data.is_liked)
+        setLikesCount(data.likes_count)
         setError(null)
       } catch {
         setError('Не удалось загрузить данные пользователя')
@@ -65,6 +72,27 @@ export default function UserDetailPage() {
       setExchangeError('Не удалось предложить обмен. Попробуйте позже.')
     } finally {
       setIsSubmitting(false)
+    }
+  }
+
+  const handleToggleFavorite = async () => {
+    if (!isAuthChecked || !currentUser) {
+      navigate('/login')
+      return
+    }
+
+    if (isFavoriteSubmitting) return
+
+    try {
+      setIsFavoriteSubmitting(true)
+      setFavoriteError(null)
+      const response = await setFavorite(Number(id), !isLiked)
+      setIsLiked(response.is_favorite)
+      setLikesCount(response.likes_count)
+    } catch {
+      setFavoriteError('Не удалось изменить избранное. Попробуйте позже.')
+    } finally {
+      setIsFavoriteSubmitting(false)
     }
   }
 
@@ -142,8 +170,16 @@ export default function UserDetailPage() {
 
         <section className={styles.skillCard}>
           <div className={styles.actions}>
-            <button type="button" className={styles.iconButton} aria-label="В избранное">
-              <HeartIcon size={24} />
+            <button
+              type="button"
+              className={styles.iconButton}
+              aria-label={isLiked ? 'Убрать из избранного' : 'Добавить в избранное'}
+              aria-pressed={isLiked}
+              disabled={isFavoriteSubmitting}
+              onClick={handleToggleFavorite}
+            >
+              <HeartIcon size={24} isActive={isLiked} />
+              <span className={styles.likesCount}>{likesCount}</span>
             </button>
             <button
               type="button"
@@ -162,6 +198,10 @@ export default function UserDetailPage() {
               <MoreIcon size={24} />
             </button>
           </div>
+
+          {favoriteError && (
+            <p className={styles.favoriteError}>{favoriteError}</p>
+          )}
 
           <div className={styles.skillBody}>
             <div className={styles.skillContent}>
