@@ -23,7 +23,7 @@ export default function CatalogPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const searchQuery = searchParams.get('search') ?? ''
-  
+
   const currentUser = useAppSelector((state) => state.auth.user)
 
   const [categories, setCategories] = useState<Category[]>([])
@@ -43,6 +43,7 @@ export default function CatalogPage() {
   const [gender, setGender] = useState<AuthorGender>('any')
   const [selectedSubcategoryIds, setSelectedSubcategoryIds] = useState<number[]>([])
   const [selectedCityIds, setSelectedCityIds] = useState<number[]>([])
+  const [isNewestFirst, setIsNewestFirst] = useState(true)
 
   useEffect(() => {
     let isCancelled = false
@@ -112,7 +113,7 @@ export default function CatalogPage() {
 
       try {
         const response = await setFavorite(userId, newLikedValue)
-        
+
         setUsers((prevUsers) =>
           prevUsers.map((u) =>
             u.id === userId
@@ -121,8 +122,8 @@ export default function CatalogPage() {
                   is_liked: response.is_favorite,
                   likes_count: response.likes_count,
                 }
-              : u
-          )
+              : u,
+          ),
         )
       } catch (err) {
         setLikeError(err instanceof Error ? err.message : 'Ошибка при обновлении избранного')
@@ -134,7 +135,7 @@ export default function CatalogPage() {
         })
       }
     },
-    [currentUser, navigate, pendingLikes, users]
+    [currentUser, navigate, pendingLikes, users],
   )
 
   const filteredUsers = useMemo(() => {
@@ -166,6 +167,15 @@ export default function CatalogPage() {
       return true
     })
   }, [users, searchQuery, gender, selectedCityIds, selectedSubcategoryIds, mode])
+
+  const sortedUsers = useMemo(() => {
+    return [...filteredUsers].sort((a, b) => {
+      const dateA = new Date(a.date_joined).getTime()
+      const dateB = new Date(b.date_joined).getTime()
+
+      return isNewestFirst ? dateB - dateA : dateA - dateB
+    })
+  }, [filteredUsers, isNewestFirst])
 
   const popularUsers = useMemo(() => {
     return [...users].sort((a, b) => b.likes_count - a.likes_count)
@@ -310,9 +320,13 @@ export default function CatalogPage() {
                   </h2>
 
                   {filteredUsers.length > 0 && (
-                    <button type="button" className={styles.sortButton}>
+                    <button
+                      type="button"
+                      className={styles.sortButton}
+                      onClick={() => setIsNewestFirst((prev) => !prev)}
+                    >
                       <SortIcon size={24} />
-                      Сначала новые
+                      {isNewestFirst ? 'Сначала новые' : 'Сначала старые'}
                     </button>
                   )}
                 </div>
@@ -321,7 +335,7 @@ export default function CatalogPage() {
                   <p className={styles.emptyMessage}>Ничего не найдено</p>
                 ) : (
                   <UsersGrid
-                    users={filteredUsers}
+                    users={sortedUsers}
                     onLikeToggle={handleLikeToggle}
                     onDetailsClick={onDetailsClick}
                   />
