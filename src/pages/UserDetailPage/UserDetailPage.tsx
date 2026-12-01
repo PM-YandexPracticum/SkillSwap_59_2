@@ -58,9 +58,13 @@ export default function UserDetailPage() {
     try {
       setIsSubmitting(true)
       setExchangeError(null)
-      await offerExchange(Number(id))
+      const response = await offerExchange(Number(id))
       setExchangeOffered(true)
       setIsModalOpen(true)
+
+      if (response.has_unread_notifications) {
+        window.dispatchEvent(new Event('notifications:updated'))
+      }
     } catch {
       setExchangeError('Не удалось предложить обмен. Попробуйте позже.')
     } finally {
@@ -110,9 +114,7 @@ export default function UserDetailPage() {
             <div className={styles.userText}>
               <h1 className={styles.userName}>{user.name}</h1>
               <p className={styles.userMeta}>
-                {[user.city, user.age && `${user.age} года`]
-                  .filter(Boolean)
-                  .join(', ')}
+                {[user.city, user.age && `${user.age} года`].filter(Boolean).join(', ')}
               </p>
             </div>
           </div>
@@ -183,9 +185,7 @@ export default function UserDetailPage() {
                 >
                   {exchangeOffered ? 'Обмен предложен' : 'Предложить обмен'}
                 </Button>
-                {exchangeError && (
-                  <p className={styles.exchangeError}>{exchangeError}</p>
-                )}
+                {exchangeError && <p className={styles.exchangeError}>{exchangeError}</p>}
               </div>
             </div>
 
