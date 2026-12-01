@@ -29,7 +29,7 @@
 }
 
 .input::placeholder {
-  color: var(--color-border);
+  color: var(--color-text-secondary);
 }
 
 .icon {
@@ -152,7 +152,12 @@
 
 .dropdownItemActive {
   background-color: var(--color-primary);
+  color: var(--color-text-on-light);
   font-weight: var(--font-weight-medium);
+}
+
+.dropdownItemActive:hover {
+  color: var(--color-text);
 }
 
 .calendar [class*='react-datepicker__day-names'] [class*='react-datepicker__day-name'] {
@@ -175,7 +180,7 @@
 
 .calendar [class*='react-datepicker__day--selected'] {
   background-color: var(--color-primary);
-  color: var(--color-text);
+  color: var(--color-text-on-light);
   font-weight: var(--font-weight-medium);
 }
 
