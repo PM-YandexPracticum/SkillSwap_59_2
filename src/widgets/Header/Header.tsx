@@ -19,7 +19,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const navigate = useNavigate()
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
-  
+
   const dispatch = useAppDispatch()
   const { user, isAuthChecked, authCheckError } = useAppSelector((state) => state.auth)
 
@@ -31,7 +31,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value
 
-    if (location.pathname !== '/') {
+    if (location.pathname !== '/' && location.pathname !== '/favorites') {
       const nextParams = new URLSearchParams()
       if (value) {
         nextParams.set('search', value)
@@ -321,12 +321,8 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                     <Link to="/profile" className={styles.profileMenuItem} onClick={closeDropdowns}>
                       Личный&nbsp;кабинет
                     </Link>
-                    
-                    <button
-                      type="button"
-                      className={styles.profileMenuItem}
-                      onClick={handleLogout}
-                    >
+
+                    <button type="button" className={styles.profileMenuItem} onClick={handleLogout}>
                       <span>Выйти&nbsp;из&nbsp;аккаунта</span>
                       <LogoutIcon size={20} />
                     </button>
