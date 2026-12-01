@@ -22,6 +22,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
 
   const [openedDropdown, setOpenedDropdown] = useState<OpenedDropdown>(null)
   const headerRef = useRef<HTMLElement>(null)
+  const skillsPopoverRef = useRef<HTMLDivElement>(null)
 
   const searchQuery = searchParams.get('search') ?? ''
 
@@ -59,25 +60,87 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const closeDropdowns = () => setOpenedDropdown(null)
 
   useEffect(() => {
-    const handleOutsideClick = (event: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+    if (!openedDropdown) return
+
+    const startScrollY = window.scrollY
+    const popoverEl = skillsPopoverRef.current
+
+    const getLimits = () => {
+      if (!popoverEl) return { overflow: 0, maxScrollY: startScrollY }
+
+      const prev = popoverEl.style.transform
+      popoverEl.style.transform = ''
+      const overflow = Math.max(
+        0,
+        Math.ceil(popoverEl.getBoundingClientRect().bottom + 24 - window.innerHeight),
+      )
+      popoverEl.style.transform = prev
+
+      return { overflow, maxScrollY: startScrollY + overflow }
+    }
+
+    const syncScroll = () => {
+      if (openedDropdown !== 'skills' || !popoverEl) return
+
+      const { overflow, maxScrollY } = getLimits()
+      if (window.scrollY > maxScrollY) {
+        window.scrollTo({ top: maxScrollY, behavior: 'instant' as ScrollBehavior })
+      }
+
+      const shiftY = Math.min(Math.max(0, window.scrollY - startScrollY), overflow)
+      popoverEl.style.transform = shiftY > 0 ? `translateY(-${shiftY}px)` : ''
+    }
+
+    const handleWheel = (e: WheelEvent) => {
+      if (openedDropdown === 'skills' && e.deltaY > 0 && window.scrollY >= getLimits().maxScrollY) {
+        e.preventDefault()
+      }
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        closeDropdowns()
+        return
+      }
+
+      const isScrollDownKey = ['ArrowDown', 'PageDown', 'End', ' '].includes(e.key)
+      if (
+        openedDropdown === 'skills' &&
+        isScrollDownKey &&
+        window.scrollY >= getLimits().maxScrollY
+      ) {
+        e.preventDefault()
+      }
+    }
+
+    const handleOutsideClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null
+      if (!target) return
+
+      const isInsidePopoverOrTrigger = target.closest(
+        `button, a, input, .${styles.skillsPopover}, .${styles.notificationsPopover}, .${styles.profilePopover}`,
+      )
+
+      if (!headerRef.current?.contains(target) || !isInsidePopoverOrTrigger) {
         closeDropdowns()
       }
     }
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        closeDropdowns()
-      }
-    }
+    syncScroll()
 
     document.addEventListener('mousedown', handleOutsideClick)
-    document.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('wheel', handleWheel, { passive: false })
+    window.addEventListener('scroll', syncScroll, { passive: true })
+
     return () => {
       document.removeEventListener('mousedown', handleOutsideClick)
-      document.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('wheel', handleWheel)
+      window.removeEventListener('scroll', syncScroll)
+      if (popoverEl) popoverEl.style.transform = ''
     }
-  }, [])
+  }, [openedDropdown])
 
   return (
     <header
@@ -94,7 +157,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
         </div>
 
         <nav className={styles.menu}>
-          <Link to="/about" className={styles.menuLink}>
+          <Link to="/about" className={styles.menuLink} onClick={closeDropdowns}>
             О&nbsp;проекте
           </Link>
           <div className={styles.dropdownWrapper}>
@@ -111,6 +174,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
             </button>
 
             <div
+              ref={skillsPopoverRef}
               className={`${styles.skillsPopover} ${
                 openedDropdown === 'skills' ? styles.popoverVisible : ''
               }`}
@@ -130,6 +194,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
             onChange={handleSearchChange}
           />
         </div>
+
         <div className={styles.groupeRight}>
           <button
             type="button"

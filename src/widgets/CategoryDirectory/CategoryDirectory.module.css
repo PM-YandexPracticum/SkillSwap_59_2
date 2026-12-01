@@ -1,7 +1,7 @@
 .grid {
   display: flex;
   gap: var(--space-40);
-  width: 1136px;
+  width: 1016px;
   max-width: 100%;
   justify-self: center;
 }
