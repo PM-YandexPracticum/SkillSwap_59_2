@@ -32,7 +32,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value
 
-    if (location.pathname !== '/') {
+    if (location.pathname !== '/' && location.pathname !== '/favorites') {
       const nextParams = new URLSearchParams()
       if (value) {
         nextParams.set('search', value)
