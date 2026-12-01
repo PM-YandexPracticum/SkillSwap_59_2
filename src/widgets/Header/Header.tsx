@@ -2,7 +2,8 @@ import { Button } from '@/shared/ui/Button'
 import { Input } from '@/shared/ui/Input'
 import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom'
-import { useAppSelector } from '@/store/hooks'
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { logout } from '@/features/auth/model/authSlice'
 import { ArrowDownIcon, BellIcon, HeartIcon, LogoutIcon, SearchIcon } from '@/shared/ui/icons'
 import { CategoryDirectory } from '../CategoryDirectory'
 
@@ -18,6 +19,8 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const navigate = useNavigate()
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
+  
+  const dispatch = useAppDispatch()
   const { user, isAuthChecked, authCheckError } = useAppSelector((state) => state.auth)
 
   const [openedDropdown, setOpenedDropdown] = useState<OpenedDropdown>(null)
@@ -58,6 +61,12 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   }
 
   const closeDropdowns = () => setOpenedDropdown(null)
+
+  const handleLogout = async () => {
+    await dispatch(logout())
+    closeDropdowns()
+    navigate('/')
+  }
 
   useEffect(() => {
     if (!openedDropdown) return
@@ -377,13 +386,11 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                     <Link to="/profile" className={styles.profileMenuItem} onClick={closeDropdowns}>
                       Личный&nbsp;кабинет
                     </Link>
+                    
                     <button
                       type="button"
                       className={styles.profileMenuItem}
-                      onClick={() => {
-                        closeDropdowns()
-                        console.log('заглушка выхода из аккаунта')
-                      }}
+                      onClick={handleLogout}
                     >
                       <span>Выйти&nbsp;из&nbsp;аккаунта</span>
                       <LogoutIcon size={20} />
