@@ -31,7 +31,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
               </Link>
             </li>
             <li>
-              <Link to="/all-skills" className={styles.link}>
+              <Link to="/categories" className={styles.link}>
                 Все навыки
               </Link>
             </li>
