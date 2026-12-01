@@ -9,6 +9,7 @@ import { Tag } from '@/shared/ui/Tag'
 import { ImageGallery } from '@/shared/ui/ImageGallery'
 import { BellIcon, HeartIcon, MoreIcon, ShareIcon, UserIcon } from '@/shared/ui/icons'
 import { useAppSelector } from '@/store/hooks'
+import { SimilarOffers } from '@/widgets/SimilarOffers'
 import defaultImage from '@/shared/ui/ImageGallery/assets/default.png'
 import styles from './UserDetailPage.module.css'
 
@@ -200,6 +201,12 @@ export default function UserDetailPage() {
           </div>
         </section>
       </div>
+
+      <SimilarOffers
+        key={user.id}
+        userId={user.id}
+        categoryId={skill_offer.subcategory.category_id}
+      />
 
       <Modal
         isOpen={isModalOpen}
