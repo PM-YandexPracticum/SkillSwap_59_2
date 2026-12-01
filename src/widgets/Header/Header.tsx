@@ -4,7 +4,18 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { logout } from '@/features/auth/model/authSlice'
-import { ArrowDownIcon, BellIcon, HeartIcon, LogoutIcon, SearchIcon } from '@/shared/ui/icons'
+import { useTheme } from '@/shared/hooks/useTheme'
+import {
+  ArrowDownIcon,
+  BellIcon,
+  HeartIcon,
+  LampIcon,
+  LogoutIcon,
+  MoonIcon,
+  SearchIcon,
+  SkillSwapWordmark,
+  SunIcon,
+} from '@/shared/ui/icons'
 import { CategoryDirectory } from '../CategoryDirectory'
 
 import styles from './Header.module.css'
@@ -19,6 +30,9 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const navigate = useNavigate()
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
+
+  const { theme, toggleTheme } = useTheme()
+  const themeButtonLabel = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'
 
   const dispatch = useAppDispatch()
   const { user, isAuthChecked, authCheckError } = useAppSelector((state) => state.auth)
@@ -161,7 +175,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
       <div className={styles.container}>
         <div className={styles.logoContainer}>
           <Link to="/" className={styles.logoIcon} onClick={closeDropdowns}>
-            <img src="/images/icons/logo.svg" alt="logo" />
+            <SkillSwapWordmark role="img" aria-label="SkillSwap" />
           </Link>
         </div>
 
@@ -208,10 +222,15 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
           <button
             type="button"
             className={styles.iconButton}
-            aria-label="переключить тему"
-            onClick={() => console.log('заглушка темной темы')}
+            aria-label={themeButtonLabel}
+            title={themeButtonLabel}
+            onClick={toggleTheme}
           >
-            <img src="/images/icons/moon.svg" alt="" />
+            {theme === 'dark' ? (
+              <SunIcon size={24} aria-hidden="true" />
+            ) : (
+              <MoonIcon size={24} aria-hidden="true" />
+            )}
           </button>
           {isAuthChecked && !user && !authCheckError && (
             <div className={styles.authButtonsContainer}>
@@ -262,7 +281,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                       <ul className={styles.notificationList}>
                         <li className={styles.notificationItem}>
                           <div className={styles.notificationRow}>
-                            <img src="/images/icons/lamp.svg" alt="" className={styles.lampIcon} />
+                            <LampIcon className={styles.lampIcon} aria-hidden="true" />
                             <div className={styles.notificationContent}>
                               <h4 className={styles.notificationItemTitle}>
                                 Николай принял ваш обмен
@@ -286,7 +305,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
 
                         <li className={styles.notificationItem}>
                           <div className={styles.notificationRow}>
-                            <img src="/images/icons/lamp.svg" alt="" className={styles.lampIcon} />
+                            <LampIcon className={styles.lampIcon} aria-hidden="true" />
                             <div className={styles.notificationContent}>
                               <h4 className={styles.notificationItemTitle}>
                                 Татьяна приняла ваш обмен
@@ -320,7 +339,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                       <ul className={styles.notificationList}>
                         <li className={styles.notificationItem}>
                           <div className={styles.notificationRow}>
-                            <img src="/images/icons/lamp.svg" alt="" className={styles.lampIcon} />
+                            <LampIcon className={styles.lampIcon} aria-hidden="true" />
                             <div className={styles.notificationContent}>
                               <h4 className={styles.notificationItemTitle}>
                                 Олег принял ваш обмен
@@ -334,7 +353,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                         </li>
                         <li className={styles.notificationItem}>
                           <div className={styles.notificationRow}>
-                            <img src="/images/icons/lamp.svg" alt="" className={styles.lampIcon} />
+                            <LampIcon className={styles.lampIcon} aria-hidden="true" />
                             <div className={styles.notificationContent}>
                               <h4 className={styles.notificationItemTitle}>
                                 Игорь принял ваш обмен

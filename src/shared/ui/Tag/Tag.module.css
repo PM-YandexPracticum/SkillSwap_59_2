@@ -22,6 +22,7 @@
   font-size: var(--font-size-xs);
   line-height: var(--font-line-height-xs);
   border-radius: 20px;
+  color: var(--color-text-on-light);
 }
 
 /* sm — для фильтров */
@@ -75,7 +76,7 @@
   border: none;
   background: transparent;
   cursor: pointer;
-  color: var(--color-text);
+  color: inherit;
   font-size: 14px;
   line-height: 1;
   border-radius: 50%;

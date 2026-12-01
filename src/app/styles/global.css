@@ -60,7 +60,11 @@
   --color-error: #bf3920;
   --color-success: #22c55e;
   --indicator-color: #e4e8df;
-  --color-white: #fff;
+  --color-text-on-light: #253017;
+  --color-text-secondary-on-light: #69735d;
+  --color-error-bg: #fef2f2;
+  --color-focus-shadow: rgb(171 210 122 / 40%);
+  --color-backdrop: rgb(142 142 142 / 60%);
 
   /* Цвета тегов */
   --tag-yellow: #ebe5c5; /* Иностранные языки */
@@ -132,11 +136,23 @@
 
 /* Тёмная тема — добавить поддержку через data-theme="dark" */
 [data-theme='dark'] {
-  --color-bg: #0f172a;
-  --color-bg-secondary: #1e293b;
-  --color-text: #f1f5f9;
-  --color-text-secondary: #94a3b8;
-  --color-border: #334155;
+  color-scheme: dark;
+
+  --color-primary-light: #36502a;
+  --color-bg: #14190f;
+  --color-bg-secondary: #262e1e;
+  --color-text: #f1f5ea;
+  --color-text-secondary: #a5b098;
+  --color-text-secondary-on-light: #48523d;
+  --color-link: #abd27a;
+  --color-border: #76826a;
+  --color-error: #f87171;
+  --indicator-color: #3a4430;
+  --color-error-bg: #3b1d1a;
+  --color-focus-shadow: #abd27a;
+  --color-backdrop: rgb(0 0 0 / 60%);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-md: 0 4px 6px rgb(0 0 0 / 40%);
 }
 
 /* ─── Reset ──────────────────────────────────────────────── */

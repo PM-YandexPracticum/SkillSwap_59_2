@@ -1,7 +1,7 @@
 .page {
   padding-block: var(--space-xl);
   padding-inline: 22px;
-  color: var(--color-text-main);
+  color: var(--color-text);
 }
 
 .title {
@@ -31,7 +31,7 @@
   font-weight: var(--font-weight-regular);
   font-size: var(--font-size-base);
   line-height: 24px;
-  background-color: #fff;
+  background-color: var(--color-bg-secondary);
 }
 
 .developerHeader {
@@ -81,7 +81,7 @@
   text-decoration: underline;
   align-items: center;
   max-width: 100%;
-  color: var(--color-text-main);
+  color: var(--color-text);
   overflow-wrap: anywhere;
 }
 

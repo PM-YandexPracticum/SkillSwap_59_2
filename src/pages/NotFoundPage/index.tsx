@@ -6,7 +6,16 @@ export default function NotFoundPage() {
   return (
     <div className={styles.notFoundPage}>
       <div className={styles.content}>
-        <img src={new URL('./Error404.svg', import.meta.url).href} alt="Страница не найдена" />
+        <svg
+          className={styles.illustration}
+          width={460}
+          height={304}
+          viewBox="0 0 460 304"
+          role="img"
+          aria-label="Страница не найдена"
+        >
+          <use href={`${new URL('./Error404.svg', import.meta.url).href}#illustration`} />
+        </svg>
 
         <div className={styles.mainContent}>
           <div className={styles.textContainer}>

@@ -92,6 +92,6 @@
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-regular);
   line-height: var(--font-line-height-sm);
-  color: var(--color-text);
+  color: var(--color-text-on-light);
   pointer-events: none;
 }
