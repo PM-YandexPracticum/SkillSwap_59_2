@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState, useCallback } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { getCategories, getCities } from '@/api/catalog'
@@ -123,15 +122,11 @@ export default function CatalogPage() {
                   is_liked: response.is_favorite,
                   likes_count: response.likes_count,
                 }
-              : u
-          )
+              : u,
+          ),
         )
       } catch (err) {
-        setLikeError(
-          err instanceof Error
-            ? err.message
-            : 'Ошибка при обновлении избранного'
-        )
+        setLikeError(err instanceof Error ? err.message : 'Ошибка при обновлении избранного')
       } finally {
         setPendingLikes((prev) => {
           const next = new Set(prev)
@@ -140,7 +135,7 @@ export default function CatalogPage() {
         })
       }
     },
-    [currentUser, navigate, pendingLikes, users]
+    [currentUser, navigate, pendingLikes, users],
   )
 
   const filteredUsers = useMemo(() => {
@@ -160,7 +155,7 @@ export default function CatalogPage() {
 
       if (selectedSubcategoryIds.length > 0) {
         const isInWanted = user.wanted_subcategories.some((sub) =>
-          selectedSubcategoryIds.includes(sub.id)
+          selectedSubcategoryIds.includes(sub.id),
         )
         const isInSkillOffer = selectedSubcategoryIds.includes(user.skill_offer.subcategory_id)
 
@@ -188,7 +183,7 @@ export default function CatalogPage() {
 
   const newUsers = useMemo(() => {
     return [...users].sort(
-      (a, b) => new Date(b.date_joined).getTime() - new Date(a.date_joined).getTime()
+      (a, b) => new Date(b.date_joined).getTime() - new Date(a.date_joined).getTime(),
     )
   }, [users])
 
