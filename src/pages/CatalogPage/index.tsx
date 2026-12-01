@@ -9,6 +9,7 @@ import {
 } from '@/features/catalog/ui/ActiveFilters/ActiveFilters'
 import { UserSection } from '@/features/catalog/ui/UserSection'
 import { UsersGrid } from '@/widgets/UsersGrid'
+import { useInfiniteUsers } from '@/shared/lib/hooks/useInfiniteUsers'
 import { SortIcon } from '@/shared/ui/icons'
 import { fetchUsers } from '@/api'
 import { setFavorite } from '@/api/social'
@@ -177,6 +178,26 @@ export default function CatalogPage() {
     })
   }, [filteredUsers, isNewestFirst])
 
+  const {
+    visibleCount: catalogVisibleCount,
+    isLoadingMore: isCatalogLoading,
+    observerTargetRef: catalogObserverRef,
+  } = useInfiniteUsers({
+    totalCount: sortedUsers.length,
+    initialCount: 9,
+    pageSize: 6,
+    resetKey: JSON.stringify([
+      searchQuery,
+      mode,
+      gender,
+      selectedCityIds,
+      selectedSubcategoryIds,
+      isNewestFirst,
+    ]),
+  })
+
+  const visibleCatalogUsers = sortedUsers.slice(0, catalogVisibleCount)
+
   const popularUsers = useMemo(() => {
     return [...users].sort((a, b) => b.likes_count - a.likes_count)
   }, [users])
@@ -190,6 +211,19 @@ export default function CatalogPage() {
   const recommendedUsers = useMemo(() => {
     return [...users]
   }, [users])
+
+  const {
+    visibleCount: recommendedVisibleCount,
+    isLoadingMore: isRecommendedLoading,
+    observerTargetRef: recommendedObserverRef,
+  } = useInfiniteUsers({
+    totalCount: recommendedUsers.length,
+    initialCount: 6,
+    pageSize: 6,
+    resetKey: recommendedUsers.length,
+  })
+
+  const visibleRecommendedUsers = recommendedUsers.slice(0, recommendedVisibleCount)
 
   const items: ActiveFilterItem[] = []
 
@@ -334,11 +368,27 @@ export default function CatalogPage() {
                 {filteredUsers.length === 0 ? (
                   <p className={styles.emptyMessage}>Ничего не найдено</p>
                 ) : (
-                  <UsersGrid
-                    users={sortedUsers}
-                    onLikeToggle={handleLikeToggle}
-                    onDetailsClick={onDetailsClick}
-                  />
+                  <>
+                    <UsersGrid
+                      users={visibleCatalogUsers}
+                      onLikeToggle={handleLikeToggle}
+                      onDetailsClick={onDetailsClick}
+                    />
+
+                    {isCatalogLoading && (
+                      <p className={styles.usersStatus} role="status">
+                        Загрузка…
+                      </p>
+                    )}
+
+                    {catalogVisibleCount < sortedUsers.length && (
+                      <div
+                        ref={catalogObserverRef}
+                        className={styles.loadingTrigger}
+                        aria-hidden="true"
+                      />
+                    )}
+                  </>
                 )}
               </>
             ) : (
@@ -359,15 +409,29 @@ export default function CatalogPage() {
                   onLikeToggle={handleLikeToggle}
                   onDetailsClick={onDetailsClick}
                 />
-                <UserSection
-                  title="Рекомендуем"
-                  users={recommendedUsers}
-                  initialCount={6}
-                  maxCount={12}
-                  hideShowAll={true}
-                  onLikeToggle={handleLikeToggle}
-                  onDetailsClick={onDetailsClick}
-                />
+                <section className={styles.recommendedSection}>
+                  <h2 className={styles.filterTitle}>Рекомендуем</h2>
+
+                  <UsersGrid
+                    users={visibleRecommendedUsers}
+                    onLikeToggle={handleLikeToggle}
+                    onDetailsClick={onDetailsClick}
+                  />
+
+                  {isRecommendedLoading && (
+                    <p className={styles.usersStatus} role="status">
+                      Загрузка…
+                    </p>
+                  )}
+
+                  {recommendedVisibleCount < recommendedUsers.length && (
+                    <div
+                      ref={recommendedObserverRef}
+                      className={styles.loadingTrigger}
+                      aria-hidden="true"
+                    />
+                  )}
+                </section>
               </div>
             )}
           </div>
