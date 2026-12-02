@@ -79,8 +79,9 @@
   padding: 0;
   color: var(--color-link);
   margin-top: var(--space-12);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-xl);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--font-letter-spacing);
 }
 
 .showAllIcon {
