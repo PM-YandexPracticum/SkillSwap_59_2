@@ -12,6 +12,7 @@ import { useAppSelector } from '@/store/hooks'
 import { SimilarOffers } from '@/widgets/SimilarOffers'
 import defaultImage from '@/shared/ui/ImageGallery/assets/default.png'
 import styles from './UserDetailPage.module.css'
+import { ClockIcon } from '@/shared/ui/icons/ClockIcon'
 
 export default function UserDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -205,9 +206,7 @@ export default function UserDetailPage() {
             </button>
           </div>
 
-          {favoriteError && (
-            <p className={styles.favoriteError}>{favoriteError}</p>
-          )}
+          {favoriteError && <p className={styles.favoriteError}>{favoriteError}</p>}
 
           <div className={styles.skillBody}>
             <div className={styles.skillContent}>
@@ -222,12 +221,14 @@ export default function UserDetailPage() {
 
               <div className={styles.exchangeSection}>
                 <Button
-                  variant="primary"
+                  variant="secondary"
                   isFullWidth
+                  iconLeft={exchangeOffered ? <ClockIcon size={24} /> : undefined}
+                  className={exchangeOffered ? styles.offeredButton : undefined}
                   disabled={isSubmitting || exchangeOffered}
                   onClick={handleOfferExchange}
                 >
-                  {exchangeOffered ? 'Обмен предложен' : 'Предложить обмен'}
+                  {exchangeOffered ? ' ' + 'Обмен предложен' : 'Предложить обмен'}
                 </Button>
                 {exchangeError && <p className={styles.exchangeError}>{exchangeError}</p>}
               </div>

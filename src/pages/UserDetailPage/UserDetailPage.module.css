@@ -319,6 +319,11 @@
   cursor: not-allowed;
 }
 
+.offeredButton:disabled {
+  color: var(--color-text, black);
+  opacity: 1;
+}
+
 .likesWrapper {
   display: inline-flex;
   align-items: center;
