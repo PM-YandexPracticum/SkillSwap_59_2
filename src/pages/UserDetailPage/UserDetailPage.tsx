@@ -12,7 +12,7 @@ import { useAppSelector } from '@/store/hooks'
 import { SimilarOffers } from '@/widgets/SimilarOffers'
 import defaultImage from '@/shared/ui/ImageGallery/assets/default.png'
 import styles from './UserDetailPage.module.css'
-import { ClockIcon } from '@/shared/ui/icons/ClockIcon'
+import { ClockIcon } from '@/shared/ui/icons'
 
 export default function UserDetailPage() {
   const { id } = useParams<{ id: string }>()
