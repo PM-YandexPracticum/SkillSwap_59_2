@@ -126,7 +126,7 @@ function deploy() {
   })
 
   console.log(`\n✔ Файлы отправлены: сборка develop ${hash}.`)
-  console.log('Сайт обновится через 1–2 минуты: https://skillswap-59-2.github.io')
+  console.log('Сайт обновится в течение нескольких минут: https://skillswap-59-2.github.io')
 }
 
 try {
