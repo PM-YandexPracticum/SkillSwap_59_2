@@ -67,9 +67,13 @@ export default function UserDetailPage() {
     try {
       setIsSubmitting(true)
       setExchangeError(null)
-      await offerExchange(Number(id))
+      const response = await offerExchange(Number(id))
       setExchangeOffered(true)
       setIsModalOpen(true)
+
+      if (response.has_unread_notifications) {
+        window.dispatchEvent(new Event('notifications:updated'))
+      }
     } catch {
       setExchangeError('Не удалось предложить обмен. Попробуйте позже.')
     } finally {
