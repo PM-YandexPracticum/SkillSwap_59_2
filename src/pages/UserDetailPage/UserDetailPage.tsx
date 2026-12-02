@@ -170,17 +170,19 @@ export default function UserDetailPage() {
 
         <section className={styles.skillCard}>
           <div className={styles.actions}>
-            <button
-              type="button"
-              className={styles.iconButton}
-              aria-label={isLiked ? 'Убрать из избранного' : 'Добавить в избранное'}
-              aria-pressed={isLiked}
-              disabled={isFavoriteSubmitting}
-              onClick={handleToggleFavorite}
-            >
-              <HeartIcon size={24} isActive={isLiked} />
+            <div className={styles.likesWrapper}>
               <span className={styles.likesCount}>{likesCount}</span>
-            </button>
+              <button
+                type="button"
+                className={styles.iconButton}
+                aria-label={isLiked ? 'Убрать из избранного' : 'Добавить в избранное'}
+                aria-pressed={isLiked}
+                disabled={isFavoriteSubmitting}
+                onClick={handleToggleFavorite}
+              >
+                <HeartIcon size={24} isActive={isLiked} />
+              </button>
+            </div>
             <button
               type="button"
               className={styles.iconButton}
