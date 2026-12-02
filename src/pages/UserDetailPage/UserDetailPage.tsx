@@ -221,7 +221,7 @@ export default function UserDetailPage() {
 
               <div className={styles.exchangeSection}>
                 <Button
-                  variant="secondary"
+                  variant={exchangeOffered ? 'secondary' : 'primary'}
                   isFullWidth
                   iconLeft={exchangeOffered ? <ClockIcon size={24} /> : undefined}
                   className={exchangeOffered ? styles.offeredButton : undefined}
