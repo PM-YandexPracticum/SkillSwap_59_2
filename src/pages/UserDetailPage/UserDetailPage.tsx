@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useLocation } from 'react-router-dom'
 import { fetchUserById } from '@/api/users'
 import { offerExchange } from '@/api/social'
 import type { UserDetail } from '@/shared/types'
@@ -9,12 +9,14 @@ import { Tag } from '@/shared/ui/Tag'
 import { ImageGallery } from '@/shared/ui/ImageGallery'
 import { BellIcon, HeartIcon, MoreIcon, ShareIcon, UserIcon } from '@/shared/ui/icons'
 import { useAppSelector } from '@/store/hooks'
+import { SimilarOffers } from '@/widgets/SimilarOffers'
 import defaultImage from '@/shared/ui/ImageGallery/assets/default.png'
 import styles from './UserDetailPage.module.css'
 
 export default function UserDetailPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
+  const location = useLocation()
   const { user: currentUser, isAuthChecked } = useAppSelector((state) => state.auth)
 
   const [user, setUser] = useState<UserDetail | null>(null)
@@ -49,7 +51,7 @@ export default function UserDetailPage() {
 
   const handleOfferExchange = async () => {
     if (!isAuthChecked || !currentUser) {
-      navigate('/login')
+      navigate('/login', { state: { from: location.pathname } })
       return
     }
 
@@ -200,6 +202,12 @@ export default function UserDetailPage() {
           </div>
         </section>
       </div>
+
+      <SimilarOffers
+        key={user.id}
+        userId={user.id}
+        categoryId={skill_offer.subcategory.category_id}
+      />
 
       <Modal
         isOpen={isModalOpen}

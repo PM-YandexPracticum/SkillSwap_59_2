@@ -7,10 +7,16 @@ export default function ServerErrorPage() {
   return (
     <div className={styles.container}>
       <div className={styles.content}>
-        <img
-          src={new URL('./Error500.svg', import.meta.url).href}
-          alt="Ошибка сервера"
-        />
+        <svg
+          className={styles.illustration}
+          width={460}
+          height={304}
+          viewBox="0 0 460 304"
+          role="img"
+          aria-label="Ошибка сервера"
+        >
+          <use href={`${new URL('./Error500.svg', import.meta.url).href}#illustration`} />
+        </svg>
 
         <div className={styles.mainContent}>
           <div className={styles.textContainer}>

@@ -84,7 +84,9 @@ export function AuthLayout({ children, step, onClose }: AuthLayoutProps) {
         </div>
 
         <div className={styles.rightPanel}>
-          <img src={content.image} alt="" className={styles.illustration} />
+          <svg className={styles.illustration} viewBox="0 0 300 300" aria-hidden="true">
+            <use href={`${content.image}#illustration`} />
+          </svg>
           <div className={styles.textWrapper}>
             <h3 className={styles.imageTitle}>{content.imageTitle}</h3>
             <p className={styles.imageText}>{content.text}</p>
