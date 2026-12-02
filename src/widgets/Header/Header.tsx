@@ -4,7 +4,18 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { logout } from '@/features/auth/model/authSlice'
-import { ArrowDownIcon, BellIcon, HeartIcon, LogoutIcon, SearchIcon } from '@/shared/ui/icons'
+import { useTheme } from '@/shared/hooks/useTheme'
+import {
+  ArrowDownIcon,
+  BellIcon,
+  HeartIcon,
+  LampIcon,
+  LogoutIcon,
+  MoonIcon,
+  SearchIcon,
+  SkillSwapWordmark,
+  SunIcon,
+} from '@/shared/ui/icons'
 import { CategoryDirectory } from '../CategoryDirectory'
 import { getNotifications } from '@/api/notifications'
 import type { Notification } from '@/shared/types'
@@ -23,12 +34,18 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
 
+  // Tema ile ilgili kısımlar (develop'tan gelen)
+  const { theme, toggleTheme } = useTheme()
+  const themeButtonLabel = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'
+
   const dispatch = useAppDispatch()
   const { user, isAuthChecked, authCheckError } = useAppSelector((state) => state.auth)
 
   const [openedDropdown, setOpenedDropdown] = useState<OpenedDropdown>(null)
   const headerRef = useRef<HTMLElement>(null)
+  const skillsPopoverRef = useRef<HTMLDivElement>(null)
 
+  // Bildirim ile ilgili kısımlar (senin kodun)
   const [notifications, setNotifications] = useState<Notification[]>([])
   const [hasUnread, setHasUnread] = useState(false)
   const [isNotificationsLoading, setIsNotificationsLoading] = useState(false)
@@ -70,7 +87,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const handleSearchChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const value = event.target.value
 
-    if (location.pathname !== '/') {
+    if (location.pathname !== '/' && location.pathname !== '/favorites') {
       const nextParams = new URLSearchParams()
       if (value) {
         nextParams.set('search', value)
@@ -112,26 +129,89 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
     }
   }, [openedDropdown])
 
+  // Dış tıklama, scroll ve tema (develop'tan gelen) dinleyicileri
   useEffect(() => {
-    const handleOutsideClick = (event: MouseEvent) => {
-      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+    if (!openedDropdown) return
+
+    const startScrollY = window.scrollY
+    const popoverEl = skillsPopoverRef.current
+
+    const getLimits = () => {
+      if (!popoverEl) return { overflow: 0, maxScrollY: startScrollY }
+
+      const prev = popoverEl.style.transform
+      popoverEl.style.transform = ''
+      const overflow = Math.max(
+        0,
+        Math.ceil(popoverEl.getBoundingClientRect().bottom + 24 - window.innerHeight),
+      )
+      popoverEl.style.transform = prev
+
+      return { overflow, maxScrollY: startScrollY + overflow }
+    }
+
+    const syncScroll = () => {
+      if (openedDropdown !== 'skills' || !popoverEl) return
+
+      const { overflow, maxScrollY } = getLimits()
+      if (window.scrollY > maxScrollY) {
+        window.scrollTo({ top: maxScrollY, behavior: 'instant' as ScrollBehavior })
+      }
+
+      const shiftY = Math.min(Math.max(0, window.scrollY - startScrollY), overflow)
+      popoverEl.style.transform = shiftY > 0 ? `translateY(-${shiftY}px)` : ''
+    }
+
+    const handleWheel = (e: WheelEvent) => {
+      if (openedDropdown === 'skills' && e.deltaY > 0 && window.scrollY >= getLimits().maxScrollY) {
+        e.preventDefault()
+      }
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        closeDropdowns()
+        return
+      }
+
+      const isScrollDownKey = ['ArrowDown', 'PageDown', 'End', ' '].includes(e.key)
+      if (
+        openedDropdown === 'skills' &&
+        isScrollDownKey &&
+        window.scrollY >= getLimits().maxScrollY
+      ) {
+        e.preventDefault()
+      }
+    }
+
+    const handleOutsideClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null
+      if (!target) return
+
+      const isInsidePopoverOrTrigger = target.closest(
+        `button, a, input, .${styles.skillsPopover}, .${styles.notificationsPopover}, .${styles.profilePopover}`,
+      )
+
+      if (!headerRef.current?.contains(target) || !isInsidePopoverOrTrigger) {
         closeDropdowns()
       }
     }
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        closeDropdowns()
-      }
-    }
+    syncScroll()
 
     document.addEventListener('mousedown', handleOutsideClick)
-    document.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('keydown', handleKeyDown)
+    window.addEventListener('wheel', handleWheel, { passive: false })
+    window.addEventListener('scroll', syncScroll, { passive: true })
+
     return () => {
       document.removeEventListener('mousedown', handleOutsideClick)
-      document.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('wheel', handleWheel)
+      window.removeEventListener('scroll', syncScroll)
+      if (popoverEl) popoverEl.style.transform = ''
     }
-  }, [])
+  }, [openedDropdown])
 
   const newNotifications = notifications.filter((n) => !n.is_read)
   const readNotifications = notifications.filter((n) => n.is_read)
@@ -146,12 +226,12 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
       <div className={styles.container}>
         <div className={styles.logoContainer}>
           <Link to="/" className={styles.logoIcon} onClick={closeDropdowns}>
-            <img src="/images/icons/logo.svg" alt="logo" />
+            <SkillSwapWordmark role="img" aria-label="SkillSwap" />
           </Link>
         </div>
 
         <nav className={styles.menu}>
-          <Link to="/about" className={styles.menuLink}>
+          <Link to="/about" className={styles.menuLink} onClick={closeDropdowns}>
             О&nbsp;проекте
           </Link>
           <div className={styles.dropdownWrapper}>
@@ -168,6 +248,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
             </button>
 
             <div
+              ref={skillsPopoverRef}
               className={`${styles.skillsPopover} ${
                 openedDropdown === 'skills' ? styles.popoverVisible : ''
               }`}
@@ -187,15 +268,23 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
             onChange={handleSearchChange}
           />
         </div>
+
         <div className={styles.groupeRight}>
+          {/* Tema Butonu (develop'tan gelen) */}
           <button
             type="button"
             className={styles.iconButton}
-            aria-label="переключить тему"
-            onClick={() => console.log('заглушка темной темы')}
+            aria-label={themeButtonLabel}
+            title={themeButtonLabel}
+            onClick={toggleTheme}
           >
-            <img src="/images/icons/moon.svg" alt="" />
+            {theme === 'dark' ? (
+              <SunIcon size={24} aria-hidden="true" />
+            ) : (
+              <MoonIcon size={24} aria-hidden="true" />
+            )}
           </button>
+
           {isAuthChecked && !user && !authCheckError && (
             <div className={styles.authButtonsContainer}>
               <Button
@@ -245,6 +334,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                       <div style={{ padding: '20px', textAlign: 'center' }}>Нет уведомлений</div>
                     ) : (
                       <>
+                        {/* Yeni Bildirimler */}
                         <div className={styles.notificationSection}>
                           <div className={styles.popoverHeader}>
                             <h3 className={styles.popoverTitle}>Новые уведомления</h3>
@@ -259,11 +349,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                               {newNotifications.map((notification) => (
                                 <li key={notification.id} className={styles.notificationItem}>
                                   <div className={styles.notificationRow}>
-                                    <img
-                                      src="/images/icons/lamp.svg"
-                                      alt=""
-                                      className={styles.lampIcon}
-                                    />
+                                    <LampIcon className={styles.lampIcon} aria-hidden="true" />
                                     <div className={styles.notificationContent}>
                                       <h4 className={styles.notificationItemTitle}>
                                         {notification.message}
@@ -299,6 +385,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                           )}
                         </div>
 
+                        {/* Görüntülenenler */}
                         <div className={styles.notificationSection}>
                           <div className={styles.popoverHeader}>
                             <h3 className={styles.popoverTitle}>Просмотренные</h3>
@@ -313,11 +400,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                               {readNotifications.map((notification) => (
                                 <li key={notification.id} className={styles.notificationItem}>
                                   <div className={styles.notificationRow}>
-                                    <img
-                                      src="/images/icons/lamp.svg"
-                                      alt=""
-                                      className={styles.lampIcon}
-                                    />
+                                    <LampIcon className={styles.lampIcon} aria-hidden="true" />
                                     <div className={styles.notificationContent}>
                                       <h4 className={styles.notificationItemTitle}>
                                         {notification.message}
