@@ -329,6 +329,13 @@
   block-size: 20px;
 }
 
+.offeredContent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
 .likesWrapper {
   display: inline-flex;
   align-items: center;

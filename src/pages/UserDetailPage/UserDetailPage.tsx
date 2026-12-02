@@ -223,12 +223,18 @@ export default function UserDetailPage() {
                 <Button
                   variant={exchangeOffered ? 'secondary' : 'primary'}
                   isFullWidth
-                  iconLeft={exchangeOffered ? <ClockIcon size={20} /> : undefined}
                   className={exchangeOffered ? styles.offeredButton : undefined}
                   disabled={isSubmitting || exchangeOffered}
                   onClick={handleOfferExchange}
                 >
-                  {exchangeOffered ? 'Обмен предложен' : 'Предложить обмен'}
+                  {exchangeOffered ? (
+                    <span className={styles.offeredContent}>
+                      <ClockIcon size={20} />
+                      <span>Обмен предложен</span>
+                    </span>
+                  ) : (
+                    'Предложить обмен'
+                  )}
                 </Button>
                 {exchangeError && <p className={styles.exchangeError}>{exchangeError}</p>}
               </div>

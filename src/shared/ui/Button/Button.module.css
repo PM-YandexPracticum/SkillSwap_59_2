@@ -53,8 +53,6 @@
 
 .icon {
   display: flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
   inline-size: var(--control-icon-size);
   block-size: var(--control-icon-size);
