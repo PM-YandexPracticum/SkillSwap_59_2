@@ -116,14 +116,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: var(--control-icon-size);
-  block-size: var(--control-icon-size);
+  inline-size: 24px;
+  block-size: 24px;
   padding: 0;
   border: none;
   background: transparent;
   color: var(--color-text);
   cursor: pointer;
   transition: opacity 0.15s ease;
+  flex-shrink: 0;
+}
+
+.iconButton svg {
+  width: 20px;
+  height: 17.95px;
 }
 
 .iconButton:hover {
@@ -306,4 +312,30 @@
   font-size: var(--font-size-base);
   line-height: 24px;
   color: var(--color-text-secondary);
+}
+
+.iconButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.likesWrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.likesCount {
+  font-size: var(--font-size-sm);
+  line-height: 24px;
+  color: var(--color-text);
+  min-inline-size: 16px;
+  text-align: right;
+}
+
+.favoriteError {
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+  text-align: center;
+  margin-top: calc(-1 * var(--space-md));
 }
