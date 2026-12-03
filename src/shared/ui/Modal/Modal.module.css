@@ -4,7 +4,6 @@
   width: min(556px, calc(100% - 32px));
   max-height: calc(100% - 32px);
   margin: auto;
-  padding: var(--space-2xl);
   overflow: auto;
   border: none;
   border-radius: var(--radius-lg);

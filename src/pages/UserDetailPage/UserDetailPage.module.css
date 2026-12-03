@@ -295,23 +295,28 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-lg);
-  padding: var(--space-2xl);
-  max-width: 400px;
+  max-width: 556px;
   text-align: center;
+  padding: calc(var(--space-60) + var(--space-20)) var(--space-60);
 }
 
 .modalTitle {
   font-family: var(--font-jost);
   font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-2xl);
   color: var(--color-text);
+  margin: var(--space-2xl) 0 var(--space-12);
 }
 
 .modalText {
   font-size: var(--font-size-base);
   line-height: 24px;
   color: var(--color-text-secondary);
+  margin-bottom: var(--space-xl);
+}
+
+.modalButton {
+  inline-size: 100%;
 }
 
 .iconButton:disabled {
