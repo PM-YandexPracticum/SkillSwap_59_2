@@ -48,6 +48,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const [openedDropdown, setOpenedDropdown] = useState<OpenedDropdown>(null)
   const headerRef = useRef<HTMLElement>(null)
   const skillsPopoverRef = useRef<HTMLDivElement>(null)
+  const notificationsPopoverRef = useRef<HTMLDivElement>(null)
 
   // Bildirim ile ilgili kısımlar (senin kodun)
   const [notifications, setNotifications] = useState<Notification[]>([])
@@ -179,6 +180,12 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
 
     const startScrollY = window.scrollY
     const popoverEl = skillsPopoverRef.current
+    const notificationsEl = notificationsPopoverRef.current
+
+    if (openedDropdown === 'notification' && notificationsEl) {
+      const { top } = notificationsEl.getBoundingClientRect()
+      notificationsEl.style.maxBlockSize = `${Math.max(200, Math.floor(window.innerHeight - top - 24))}px`
+    }
 
     const getLimits = () => {
       if (!popoverEl) return { overflow: 0, maxScrollY: startScrollY }
@@ -195,6 +202,13 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
     }
 
     const syncScroll = () => {
+      if (openedDropdown === 'notification') {
+        if (window.scrollY !== startScrollY) {
+          window.scrollTo({ top: startScrollY, behavior: 'instant' as ScrollBehavior })
+        }
+        return
+      }
+
       if (openedDropdown !== 'skills' || !popoverEl) return
 
       const { overflow, maxScrollY } = getLimits()
@@ -207,6 +221,15 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
     }
 
     const handleWheel = (e: WheelEvent) => {
+      if (openedDropdown === 'notification') {
+        const target = e.target as HTMLElement | null
+        // Разрешаем скролл только внутри окна уведомлений, основную страницу блокируем
+        if (!target?.closest(`.${styles.notificationsPopover}`)) {
+          e.preventDefault()
+        }
+        return
+      }
+
       if (openedDropdown === 'skills' && e.deltaY > 0 && window.scrollY >= getLimits().maxScrollY) {
         e.preventDefault()
       }
@@ -215,6 +238,19 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         closeDropdowns()
+        return
+      }
+
+      const scrollKeys = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']
+      if (!scrollKeys.includes(e.key)) return
+
+      const target = e.target as HTMLElement | null
+      if (target && ['INPUT', 'TEXTAREA'].includes(target.tagName)) return
+
+      if (openedDropdown === 'notification') {
+        if (!target?.closest(`.${styles.notificationsPopover}`)) {
+          e.preventDefault()
+        }
         return
       }
 
@@ -256,9 +292,6 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
       if (popoverEl) popoverEl.style.transform = ''
     }
   }, [openedDropdown])
-
-
-
 
   return (
     <header
@@ -367,7 +400,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                 </button>
 
                 {openedDropdown === 'notification' && (
-                  <div className={styles.notificationsPopover}>
+                  <div ref={notificationsPopoverRef} className={styles.notificationsPopover}>
                     {isNotificationsLoading ? (
                       <div style={{ padding: '20px', textAlign: 'center' }}>Загрузка...</div>
                     ) : notificationsError ? (
