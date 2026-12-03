@@ -17,7 +17,11 @@ import {
   SunIcon,
 } from '@/shared/ui/icons'
 import { CategoryDirectory } from '../CategoryDirectory'
-import { getNotifications } from '@/api/notifications'
+import {
+  getNotifications,
+  markAllNotificationsRead,
+  clearReadNotifications,
+} from '@/api/notifications'
 import type { Notification } from '@/shared/types'
 import { formatNotificationDate } from '@/shared/lib/helpers'
 
@@ -50,8 +54,11 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const [hasUnread, setHasUnread] = useState(false)
   const [isNotificationsLoading, setIsNotificationsLoading] = useState(false)
   const [notificationsError, setNotificationsError] = useState<string | null>(null)
+  const [isNotificationActionLoading, setIsNotificationActionLoading] = useState(false)
 
   const searchQuery = searchParams.get('search') ?? ''
+  const newNotifications = notifications.filter((n) => !n.is_read)
+  const readNotifications = notifications.filter((n) => n.is_read)
 
   const loadNotifications = async () => {
     try {
@@ -64,6 +71,43 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
       setNotificationsError('Не удалось загрузить уведомления')
     } finally {
       setIsNotificationsLoading(false)
+    }
+  }
+  const handleMarkAllNotificationsRead = async () => {
+    if (isNotificationActionLoading || newNotifications.length === 0) return
+
+    try {
+      setIsNotificationActionLoading(true)
+      await markAllNotificationsRead()
+
+      setNotifications((prev) =>
+        prev.map((notification) => ({
+          ...notification,
+          is_read: true,
+          read_at: new Date().toISOString(),
+        })),
+      )
+
+      setHasUnread(false)
+    } catch {
+      setNotificationsError('Не удалось прочитать уведомления')
+    } finally {
+      setIsNotificationActionLoading(false)
+    }
+  }
+
+  const handleClearReadNotifications = async () => {
+    if (isNotificationActionLoading || readNotifications.length === 0) return
+
+    try {
+      setIsNotificationActionLoading(true)
+      await clearReadNotifications()
+
+      setNotifications((prev) => prev.filter((notification) => !notification.is_read))
+    } catch {
+      setNotificationsError('Не удалось очистить уведомления')
+    } finally {
+      setIsNotificationActionLoading(false)
     }
   }
 
@@ -213,8 +257,8 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
     }
   }, [openedDropdown])
 
-  const newNotifications = notifications.filter((n) => !n.is_read)
-  const readNotifications = notifications.filter((n) => n.is_read)
+
+
 
   return (
     <header
@@ -339,7 +383,12 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                           <div className={styles.popoverHeader}>
                             <h3 className={styles.popoverTitle}>Новые уведомления</h3>
                             {newNotifications.length > 0 && (
-                              <button type="button" className={styles.popoverActionButton}>
+                              <button
+                                type="button"
+                                className={styles.popoverActionButton}
+                                onClick={handleMarkAllNotificationsRead}
+                                disabled={isNotificationActionLoading}
+                              >
                                 Прочитать все
                               </button>
                             )}
@@ -390,7 +439,12 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                           <div className={styles.popoverHeader}>
                             <h3 className={styles.popoverTitle}>Просмотренные</h3>
                             {readNotifications.length > 0 && (
-                              <button type="button" className={styles.popoverActionButton}>
+                              <button
+                                type="button"
+                                className={styles.popoverActionButton}
+                                onClick={handleClearReadNotifications}
+                                disabled={isNotificationActionLoading}
+                              >
                                 Очистить
                               </button>
                             )}
