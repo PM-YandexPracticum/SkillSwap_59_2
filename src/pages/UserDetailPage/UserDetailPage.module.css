@@ -297,7 +297,7 @@
   align-items: center;
   max-width: 556px;
   text-align: center;
-  padding: calc(var(--space-60) + var(--space-20)) var(--space-60);
+  padding: calc(80px - var(--space-2xl)) calc(var(--space-60) - var(--space-2xl));
 }
 
 .modalTitle {
