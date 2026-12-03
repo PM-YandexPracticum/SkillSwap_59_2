@@ -110,7 +110,7 @@
 
 .notificationsPopover {
   position: absolute;
-  top: 70px;
+  top: 64px;
   right: 0;
   z-index: 10;
   display: flex;
@@ -121,10 +121,25 @@
   padding: var(--space-40);
   background-color: var(--color-bg-secondary);
   inline-size: min(556px, calc(100vw - 32px));
-  max-block-size: calc(100vh - 110px);
+  max-block-size: calc(100vh - 130px);
   overflow-y: auto;
+  scrollbar-gutter: stable;
   overscroll-behavior: contain;
   box-sizing: border-box;
+}
+
+.notificationsPopover::-webkit-scrollbar {
+  width: 6px;
+}
+
+.notificationsPopover::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background-color: var(--color-text-secondary);
+}
+
+.notificationsPopover::-webkit-scrollbar-track {
+  margin-block: var(--radius-md);
+  background-color: transparent;
 }
 
 .notificationSection {
@@ -181,14 +196,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
-  max-block-size: 240px;
-  overflow-y: auto;
-  padding-inline-end: var(--space-sm);
+  padding: 0;
+  margin: 0;
   list-style: none;
-  overscroll-behavior: contain;
 }
 
-.notificationList::-webkit-scrollbar {
+/* .notificationList::-webkit-scrollbar {
   width: 6px;
 }
 
@@ -199,7 +212,7 @@
 
 .notificationList::-webkit-scrollbar-track {
   background-color: transparent;
-}
+} */
 
 .notificationItem {
   display: flex;
