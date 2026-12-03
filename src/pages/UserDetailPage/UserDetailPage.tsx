@@ -34,6 +34,9 @@ export default function UserDetailPage() {
   const [isFavoriteSubmitting, setIsFavoriteSubmitting] = useState(false)
   const [favoriteError, setFavoriteError] = useState<string | null>(null)
 
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false)
+  const [shareError, setShareError] = useState<string | null>(null)
+
   useEffect(() => {
     if (!id) return
 
@@ -100,6 +103,16 @@ export default function UserDetailPage() {
       setFavoriteError('Не удалось изменить избранное. Попробуйте позже.')
     } finally {
       setIsFavoriteSubmitting(false)
+    }
+  }
+
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setShareError(null)
+      setIsShareModalOpen(true)
+    } catch {
+      setShareError('Не удалось скопировать ссылку. Попробуйте вручную.')
     }
   }
 
@@ -192,7 +205,7 @@ export default function UserDetailPage() {
               type="button"
               className={styles.iconButton}
               aria-label="Поделиться"
-              onClick={() => console.log('Поделиться — заглушка')}
+              onClick={handleShare}
             >
               <ShareIcon size={24} />
             </button>
@@ -207,6 +220,7 @@ export default function UserDetailPage() {
           </div>
 
           {favoriteError && <p className={styles.favoriteError}>{favoriteError}</p>}
+          {shareError && <p className={styles.favoriteError}>{shareError}</p>}
 
           <div className={styles.skillBody}>
             <div className={styles.skillContent}>
@@ -270,6 +284,22 @@ export default function UserDetailPage() {
             Пользователь получит уведомление и сможет принять или отклонить ваше предложение.
           </p>
           <Button variant="primary" onClick={() => setIsModalOpen(false)}>
+            Готово
+          </Button>
+        </div>
+      </Modal>
+      <Modal
+        isOpen={isShareModalOpen}
+        onClose={() => setIsShareModalOpen(false)}
+        ariaLabel="Ссылка скопирована"
+      >
+        <div className={styles.modalContent}>
+          <BellIcon size={48} />
+          <h3 className={styles.modalTitle}>Ссылка скопирована</h3>
+          <p className={styles.modalText}>
+            Вы можете поделиться профилем пользователя, вставив ссылку в любое место.
+          </p>
+          <Button variant="primary" onClick={() => setIsShareModalOpen(false)}>
             Готово
           </Button>
         </div>
