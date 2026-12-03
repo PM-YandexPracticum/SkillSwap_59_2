@@ -58,8 +58,8 @@ export function UserCard({ user, onLikeToggle, onDetailsClick }: Props) {
       const gap = parseFloat(getComputedStyle(tags).columnGap) || 0
 
       const minSecondTagWidth = 88
-    
-    
+
+
 
       const requiredWidth =
         firstWidth + gap + minSecondTagWidth + (remainingCount > 0 ? gap + counterWidth : 0)
@@ -100,15 +100,17 @@ export function UserCard({ user, onLikeToggle, onDetailsClick }: Props) {
           </div>
         </div>
 
-        <button
-          type="button"
-          className={styles.likeButton}
-          onClick={() => onLikeToggle(user.id)}
-          aria-label={`${user.is_liked ? 'Убрать лайк' : 'Поставить лайк'}. Лайков: ${user.likes_count}`}
-        >
-          <HeartIcon isActive={user.is_liked} size="20" />
+        <div className={styles.likesWrapper}>
           <span className={styles.likeCount}>{user.likes_count}</span>
-        </button>
+          <button
+            type="button"
+            className={styles.likeButton}
+            onClick={() => onLikeToggle(user.id)}
+            aria-label={`${user.is_liked ? 'Убрать лайк' : 'Поставить лайк'}. Лайков: ${user.likes_count}`}
+          >
+            <HeartIcon isActive={user.is_liked} size="20" />
+          </button>
+        </div>
       </div>
 
       <div className={styles.skills}>

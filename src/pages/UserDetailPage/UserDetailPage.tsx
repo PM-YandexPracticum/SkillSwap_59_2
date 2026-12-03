@@ -1,16 +1,41 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useLocation } from 'react-router-dom'
 import { fetchUserById } from '@/api/users'
+import { offerExchange, setFavorite } from '@/api/social'
 import type { UserDetail } from '@/shared/types'
+import { Modal } from '@/shared/ui/Modal'
+import { Button } from '@/shared/ui/Button'
 import { Tag } from '@/shared/ui/Tag'
-import { HeartIcon, MoreIcon, ShareIcon, UserIcon } from '@/shared/ui/icons'
+import { ImageGallery } from '@/shared/ui/ImageGallery'
+import { BellIcon, HeartIcon, MoreIcon, ShareIcon, UserIcon } from '@/shared/ui/icons'
+import { useAppSelector } from '@/store/hooks'
+import { SimilarOffers } from '@/widgets/SimilarOffers'
+import defaultImage from '@/shared/ui/ImageGallery/assets/default.png'
 import styles from './UserDetailPage.module.css'
+import { ClockIcon } from '@/shared/ui/icons'
 
 export default function UserDetailPage() {
   const { id } = useParams<{ id: string }>()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { user: currentUser, isAuthChecked } = useAppSelector((state) => state.auth)
+
   const [user, setUser] = useState<UserDetail | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [exchangeError, setExchangeError] = useState<string | null>(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [exchangeOffered, setExchangeOffered] = useState(false)
+
+  const [isLiked, setIsLiked] = useState(false)
+  const [likesCount, setLikesCount] = useState(0)
+  const [isFavoriteSubmitting, setIsFavoriteSubmitting] = useState(false)
+  const [favoriteError, setFavoriteError] = useState<string | null>(null)
+
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false)
+  const [shareError, setShareError] = useState<string | null>(null)
 
   useEffect(() => {
     if (!id) return
@@ -20,6 +45,9 @@ export default function UserDetailPage() {
         setLoading(true)
         const data = await fetchUserById(Number(id))
         setUser(data)
+        setExchangeOffered(data.exchange_offered)
+        setIsLiked(data.is_liked)
+        setLikesCount(data.likes_count)
         setError(null)
       } catch {
         setError('Не удалось загрузить данные пользователя')
@@ -31,6 +59,62 @@ export default function UserDetailPage() {
 
     loadUser()
   }, [id])
+
+  const handleOfferExchange = async () => {
+    if (!isAuthChecked || !currentUser) {
+      navigate('/login', { state: { from: location.pathname } })
+      return
+    }
+
+    if (exchangeOffered) return
+
+    try {
+      setIsSubmitting(true)
+      setExchangeError(null)
+      const response = await offerExchange(Number(id))
+      setExchangeOffered(true)
+      setIsModalOpen(true)
+
+      if (response.has_unread_notifications) {
+        window.dispatchEvent(new Event('notifications:updated'))
+      }
+    } catch {
+      setExchangeError('Не удалось предложить обмен. Попробуйте позже.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  const handleToggleFavorite = async () => {
+    if (!isAuthChecked || !currentUser) {
+      navigate('/login')
+      return
+    }
+
+    if (isFavoriteSubmitting) return
+
+    try {
+      setIsFavoriteSubmitting(true)
+      setFavoriteError(null)
+      const response = await setFavorite(Number(id), !isLiked)
+      setIsLiked(response.is_favorite)
+      setLikesCount(response.likes_count)
+    } catch {
+      setFavoriteError('Не удалось изменить избранное. Попробуйте позже.')
+    } finally {
+      setIsFavoriteSubmitting(false)
+    }
+  }
+
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setShareError(null)
+      setIsShareModalOpen(true)
+    } catch {
+      setShareError('Не удалось скопировать ссылку. Попробуйте вручную.')
+    }
+  }
 
   if (loading) {
     return (
@@ -53,8 +137,11 @@ export default function UserDetailPage() {
   }
 
   const { skill_offer } = user
-  const firstImage = skill_offer.images[0]
-  const otherImages = skill_offer.images.slice(1, 3)
+
+  const galleryImages = skill_offer.images.map((img) => ({
+    url: img.url,
+    id: img.id,
+  }))
 
   return (
     <div className={styles.page}>
@@ -71,9 +158,7 @@ export default function UserDetailPage() {
             <div className={styles.userText}>
               <h1 className={styles.userName}>{user.name}</h1>
               <p className={styles.userMeta}>
-                {[user.city, user.age && `${user.age} года`]
-                  .filter(Boolean)
-                  .join(', ')}
+                {[user.city, user.age && `${user.age} года`].filter(Boolean).join(', ')}
               </p>
             </div>
           </div>
@@ -103,14 +188,24 @@ export default function UserDetailPage() {
 
         <section className={styles.skillCard}>
           <div className={styles.actions}>
-            <button type="button" className={styles.iconButton} aria-label="В избранное">
-              <HeartIcon size={24} />
-            </button>
+            <div className={styles.likesWrapper}>
+              <span className={styles.likesCount}>{likesCount}</span>
+              <button
+                type="button"
+                className={styles.iconButton}
+                aria-label={isLiked ? 'Убрать из избранного' : 'Добавить в избранное'}
+                aria-pressed={isLiked}
+                disabled={isFavoriteSubmitting}
+                onClick={handleToggleFavorite}
+              >
+                <HeartIcon size={24} isActive={isLiked} />
+              </button>
+            </div>
             <button
               type="button"
               className={styles.iconButton}
               aria-label="Поделиться"
-              onClick={() => console.log('Поделиться — заглушка')}
+              onClick={handleShare}
             >
               <ShareIcon size={24} />
             </button>
@@ -124,6 +219,9 @@ export default function UserDetailPage() {
             </button>
           </div>
 
+          {favoriteError && <p className={styles.favoriteError}>{favoriteError}</p>}
+          {shareError && <p className={styles.favoriteError}>{shareError}</p>}
+
           <div className={styles.skillBody}>
             <div className={styles.skillContent}>
               <div className={styles.skillHeader}>
@@ -135,42 +233,77 @@ export default function UserDetailPage() {
 
               <p className={styles.skillDescription}>{skill_offer.description}</p>
 
-              <button
-                type="button"
-                className={styles.exchangeButton}
-                onClick={() => console.log('Предложить обмен — заглушка')}
-              >
-                Предложить обмен
-              </button>
+              <div className={styles.exchangeSection}>
+                <Button
+                  variant={exchangeOffered ? 'secondary' : 'primary'}
+                  isFullWidth
+                  className={exchangeOffered ? styles.offeredButton : undefined}
+                  disabled={isSubmitting || exchangeOffered}
+                  onClick={handleOfferExchange}
+                >
+                  {exchangeOffered ? (
+                    <span className={styles.offeredContent}>
+                      <ClockIcon size={20} />
+                      <span>Обмен предложен</span>
+                    </span>
+                  ) : (
+                    'Предложить обмен'
+                  )}
+                </Button>
+                {exchangeError && <p className={styles.exchangeError}>{exchangeError}</p>}
+              </div>
             </div>
 
-            <div className={styles.gallery}>
-              {firstImage ? (
-                <img
-                  src={firstImage.url}
-                  alt={skill_offer.title}
-                  className={styles.mainImage}
-                />
-              ) : (
-                <div className={styles.galleryPlaceholder}>Нет фото</div>
-              )}
-
-              {otherImages.length > 0 && (
-                <div className={styles.thumbnails}>
-                  {otherImages.map((image) => (
-                    <img
-                      key={image.id}
-                      src={image.url}
-                      alt={`${skill_offer.title} ${image.sort}`}
-                      className={styles.thumbnail}
-                    />
-                  ))}
-                </div>
-              )}
+            <div className={styles.galleryWrapper}>
+              <ImageGallery
+                images={galleryImages}
+                fallbackImage={defaultImage}
+                title={skill_offer.title}
+                withNavigation={true}
+              />
             </div>
           </div>
         </section>
       </div>
+
+      <SimilarOffers
+        key={user.id}
+        userId={user.id}
+        categoryId={skill_offer.subcategory.category_id}
+      />
+
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        ariaLabel="Вы предложили обмен"
+      >
+        <div className={styles.modalContent}>
+          <BellIcon size={48} />
+          <h3 className={styles.modalTitle}>Вы предложили обмен</h3>
+          <p className={styles.modalText}>
+            Пользователь получит уведомление и сможет принять или отклонить ваше предложение.
+          </p>
+          <Button variant="primary" onClick={() => setIsModalOpen(false)}>
+            Готово
+          </Button>
+        </div>
+      </Modal>
+      <Modal
+        isOpen={isShareModalOpen}
+        onClose={() => setIsShareModalOpen(false)}
+        ariaLabel="Ссылка скопирована"
+      >
+        <div className={styles.modalContent}>
+          <BellIcon size={48} />
+          <h3 className={styles.modalTitle}>Ссылка скопирована</h3>
+          <p className={styles.modalText}>
+            Вы можете поделиться профилем пользователя, вставив ссылку в любое место.
+          </p>
+          <Button variant="primary" onClick={() => setIsShareModalOpen(false)}>
+            Готово
+          </Button>
+        </div>
+      </Modal>
     </div>
   )
 }

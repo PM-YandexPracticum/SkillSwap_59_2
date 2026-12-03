@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import type { City, Gender, ProfileUpdate } from '@/shared/types'
 import { Input } from '@/shared/ui/Input'
 import { Select } from '@/shared/ui/Select'
@@ -7,11 +7,11 @@ import type { SelectOption } from '@/shared/ui/Select/Select'
 import { Textarea } from '@/shared/ui/Textarea'
 import { Button } from '@/shared/ui/Button'
 import { BirthDatePicker } from '@/shared/ui/BirthDatePicker'
-import { EditIcon } from '@/shared/ui/icons'
+import { EditIcon, EyeIcon } from '@/shared/ui/icons'
 
 import styles from './PersonalDataForm.module.css'
 
-export type ProfileFormData = Required<ProfileUpdate>
+export type ProfileFormData = Required<Omit<ProfileUpdate, 'password'>> & { password?: string }
 
 export type PersonalDataFormProps = {
   data: ProfileFormData
@@ -25,6 +25,7 @@ export type PersonalDataFormProps = {
 type FormErrors = {
   email?: string
   name?: string
+  password?: string
 }
 
 const GENDER_OPTIONS: SelectOption[] = [
@@ -34,6 +35,7 @@ const GENDER_OPTIONS: SelectOption[] = [
 ]
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const MIN_PASSWORD_LENGTH = 8
 
 export const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
   data,
@@ -44,10 +46,33 @@ export const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
   error = null,
 }) => {
   const [errors, setErrors] = useState<FormErrors>({})
+  const [isPasswordOpen, setIsPasswordOpen] = useState(false)
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false)
+  const wasSavingRef = useRef(false)
+
+  useEffect(() => {
+    if (wasSavingRef.current && !isSaving && !error) {
+      setIsPasswordOpen(false)
+      setIsPasswordVisible(false)
+      onChange({ password: undefined })
+    }
+    wasSavingRef.current = isSaving
+  }, [isSaving, error, onChange])
 
   const handleGenderChange = (value: string) => {
     const gender: Gender = value === 'male' || value === 'female' ? value : null
     onChange({ gender })
+  }
+
+  const handleTogglePassword = () => {
+    if (isPasswordOpen) {
+      setIsPasswordOpen(false)
+      setIsPasswordVisible(false)
+      onChange({ password: undefined })
+      setErrors((prev) => ({ ...prev, password: undefined }))
+    } else {
+      setIsPasswordOpen(true)
+    }
   }
 
   const validate = (): boolean => {
@@ -61,6 +86,11 @@ export const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
 
     if (!data.name.trim()) {
       nextErrors.name = 'Введите имя'
+    }
+
+    const passwordValue = data.password ?? ''
+    if (isPasswordOpen && passwordValue.length > 0 && passwordValue.length < MIN_PASSWORD_LENGTH) {
+      nextErrors.password = 'Пароль должен быть не короче 8 символов'
     }
 
     setErrors(nextErrors)
@@ -95,9 +125,33 @@ export const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
             isError={Boolean(errors.email)}
             errorText={errors.email}
           />
-          <button type="button" className={styles.changePasswordButton} onClick={() => undefined}>
+          <button
+            type="button"
+            className={styles.changePasswordButton}
+            onClick={handleTogglePassword}
+          >
             Изменить пароль
           </button>
+
+          {isPasswordOpen && (
+            <Input
+              label="Новый пароль"
+              type={isPasswordVisible ? 'text' : 'password'}
+              placeholder="Введите новый пароль"
+              value={data.password ?? ''}
+              iconRight={<EyeIcon />}
+              onIconRightClick={() => setIsPasswordVisible((prev) => !prev)}
+              onChange={(e) => {
+                const nextValue = e.target.value
+                onChange({ password: nextValue || undefined })
+                if (errors.password) {
+                  setErrors((prev) => ({ ...prev, password: undefined }))
+                }
+              }}
+              isError={Boolean(errors.password)}
+              errorText={errors.password}
+            />
+          )}
         </div>
 
         <Input
@@ -155,7 +209,9 @@ export const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
         />
       </div>
 
-      {error && <p className={styles.submitError}>{error}</p>}
+      <p role="alert" className={styles.submitError}>
+        {error}
+      </p>
 
       <div className={styles.actions}>
         <Button type="submit" variant="primary" isFullWidth disabled={isSaving}>

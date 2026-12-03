@@ -2,20 +2,28 @@
   position: sticky;
   top: 0;
   z-index: 9;
-  padding: 18px 36px;
+  padding-inline: 36px;
+  padding-block: 36px 20px;
   background-color: var(--color-bg);
+  inline-size: 100%;
+}
+
+.headerAuthorized {
+  padding-block: 42px 26px;
 }
 
 .container {
   display: flex;
+  gap: 32px;
   align-items: center;
-  margin: 16px auto 10px;
   max-inline-size: 1368px;
+  min-block-size: 48px;
+  inline-size: 100%;
+  margin-inline: auto;
 }
 
 .logoContainer {
   flex-shrink: 0;
-  margin-right: 32px;
 }
 
 .logoIcon {
@@ -26,7 +34,6 @@
 .menu {
   display: inline-flex;
   gap: var(--space-xl);
-  margin-right: 32px;
 }
 
 .menuLink {
@@ -48,16 +55,15 @@
 }
 
 .searchWrapper {
-  margin-right: 32px;
-  inline-size: 50%;
-  max-inline-size: 648px;
+  flex: 1;
+  min-inline-size: 200px;
 }
 
 .groupeRight {
-  display: inline-flex;
-  flex-direction: row;
-  justify-content: space-between;
+  display: flex;
   align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
 }
 
 .iconButton {
@@ -71,29 +77,31 @@
   text-decoration: none;
   background: transparent;
   cursor: pointer;
-  inline-size: 40px;
+  inline-size: 24px;
 }
 
 .authButtonsContainer {
   display: flex;
   gap: var(--space-sm);
-  margin-left: 32px;
   inline-size: 308px;
 }
 
 .userControls {
   display: flex;
   align-items: center;
+  gap: 24px;
 }
 
 .dropdownWrapper {
   position: relative;
+  display: flex;
+  gap: 20px;
 }
 
 .badge {
   position: absolute;
   top: var(--space-sm);
-  right: var(--space-sm);
+  right: 4px;
   height: var(--space-sm);
   border-radius: 50%;
   background-color: #e05b41;
@@ -147,13 +155,14 @@
 
 .skillsPopover {
   position: absolute;
-  top: 70px;
+  top: 50px;
   left: -293px;
   z-index: 10;
   display: none;
   border: var(--control-border-width) solid var(--color-text-secondary);
   border-radius: var(--radius-lg);
   background-color: var(--color-bg-secondary);
+  padding: 60px;
 }
 
 .skillsPopover > * {
@@ -221,9 +230,8 @@
 .profileTrigger {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: 8px;
   border: none;
-  padding: var(--space-xs);
   background: none;
   cursor: pointer;
 }
@@ -233,7 +241,15 @@
   font-size: var(--font-size-base);
 }
 
+.userNameOverflow {
+  max-inline-size: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .avatar {
+  flex-shrink: 0;
   height: 48px;
   border-radius: 50%;
   object-fit: cover;

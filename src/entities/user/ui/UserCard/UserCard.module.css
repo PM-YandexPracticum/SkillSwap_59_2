@@ -42,7 +42,7 @@
   justify-content: center;
   align-items: center;
   background-color: var(--color-primary);
-  color: var(--color-text);
+  color: var(--color-text-on-light);
   font-size: 32px;
   font-weight: var(--font-weight-medium);
 }
@@ -56,6 +56,9 @@
   font-size: 20px;
   font-weight: var(--font-weight-medium);
   line-height: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .location {
@@ -70,15 +73,26 @@
 .likeButton {
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
   flex-shrink: 0;
   padding: var(--space-xs);
   color: var(--color-text);
+  background: transparent;
+  border: none;
+  cursor: pointer;
 }
 
 .likeButton svg {
   width: 20px;
   height: 17.95px;
+  flex-shrink: 0;
+}
+
+.likesWrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
 .likeButton:focus-visible {
@@ -126,16 +140,16 @@
   list-style: none;
 }
 
-.tags > li {
+.tags>li {
   display: flex;
   min-width: 0;
 }
 
-.tags > li:first-child {
+.tags>li:first-child {
   flex: 0 0 auto;
 }
 
-.tags > .more {
+.tags>.more {
   flex: 0 0 auto;
 }
 
@@ -146,7 +160,7 @@
   overflow: hidden;
 }
 
-.secondTag > span {
+.secondTag>span {
   display: flex;
   flex: 0 1 auto;
   box-sizing: border-box;
@@ -168,7 +182,7 @@
   white-space: nowrap;
 }
 
-.tags > li.secondTagHidden {
+.tags>li.secondTagHidden {
   display: none;
 }
 

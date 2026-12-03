@@ -113,6 +113,11 @@
 /* Выбранная опция */
 .selected {
   background-color: var(--color-primary);
+  color: var(--color-text-on-light);
+}
+
+.selected:hover {
+  color: var(--color-text);
 }
 
 /* Отключенное состояние */

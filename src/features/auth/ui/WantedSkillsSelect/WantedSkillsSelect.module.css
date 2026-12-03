@@ -1,6 +1,4 @@
 .container {
-  --wanted-skills-select-border-light: #e4e8df;
-
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
@@ -39,7 +37,7 @@
 }
 
 .trigger[aria-expanded='true'] {
-  border-color: var(--wanted-skills-select-border-light);
+  border-color: var(--indicator-color);
   background-color: var(--color-bg-secondary);
 }
 
@@ -108,7 +106,7 @@
 }
 
 .dropdown::-webkit-scrollbar-thumb {
-  background-color: var(--wanted-skills-select-border-light);
+  background-color: var(--indicator-color);
   border-radius: var(--radius-sm);
 }
 

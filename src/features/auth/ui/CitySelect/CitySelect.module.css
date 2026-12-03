@@ -1,6 +1,4 @@
 .citySelect {
-  --city-select-border-light: #e4e8df;
-
   position: relative;
   inline-size: 100%;
 }
@@ -25,7 +23,7 @@
 }
 
 .open .inputWrapper input {
-  border-color: var(--city-select-border-light);
+  border-color: var(--indicator-color);
   background-color: var(--color-bg-secondary);
 }
 
@@ -71,7 +69,7 @@
 }
 
 .cityList::-webkit-scrollbar-thumb {
-  background-color: var(--city-select-border-light);
+  background-color: var(--indicator-color);
   border-radius: var(--radius-sm);
 }
 

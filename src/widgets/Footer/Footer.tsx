@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { SkillSwapWordmark } from '@/shared/ui/icons'
 import styles from './Footer.module.css'
 
 export interface FooterProps {
@@ -10,7 +11,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
       <div className={styles.container}>
         <div className={styles.logoContainer}>
           <Link to="/" className={styles.logoIcon} aria-label="SkillSwap — на главную">
-            <img src="/images/icons/logo.svg" alt="SkillSwap" />
+            <SkillSwapWordmark aria-hidden="true" />
           </Link>
         </div>
         <div className={styles.gridContainer}>
@@ -31,7 +32,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
               </Link>
             </li>
             <li>
-              <Link to="/all-skills" className={styles.link}>
+              <Link to="/categories" className={styles.link}>
                 Все навыки
               </Link>
             </li>

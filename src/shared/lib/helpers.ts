@@ -1,5 +1,3 @@
-
-
 /** Форматирует дату в читаемый вид */
 export function formatDate(dateString: string): string {
   return new Intl.DateTimeFormat('ru-RU', {
@@ -18,4 +16,38 @@ export function truncate(str: string, maxLength: number): string {
 /** Генерирует уникальный id */
 export function generateId(): string {
   return crypto.randomUUID()
+}
+
+export function formatNotificationDate(dateString: string): string {
+  const date = new Date(dateString)
+  const now = new Date()
+
+  const isToday =
+    date.getDate() === now.getDate() &&
+    date.getMonth() === now.getMonth() &&
+    date.getFullYear() === now.getFullYear()
+
+  if (isToday) {
+    return 'сегодня'
+  }
+
+  const yesterday = new Date(now)
+  yesterday.setDate(now.getDate() - 1)
+
+  const isYesterday =
+    date.getDate() === yesterday.getDate() &&
+    date.getMonth() === yesterday.getMonth() &&
+    date.getFullYear() === yesterday.getFullYear()
+
+  if (isYesterday) {
+    return 'вчера'
+  }
+
+  return (
+    new Intl.DateTimeFormat('ru-RU', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(date) + ' г.'
+  )
 }
