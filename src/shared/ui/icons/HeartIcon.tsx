@@ -4,7 +4,7 @@ export interface HeartIconProps extends IconProps {
   isActive?: boolean
 }
 
-export const HeartIcon = ({ isActive = false, size = '100%', ...props }: HeartIconProps) => {
+export const HeartIcon = ({ isActive = false, size = '100%', style, ...props }: HeartIconProps) => {
   if (isActive) {
     return (
       <svg
@@ -14,6 +14,7 @@ export const HeartIcon = ({ isActive = false, size = '100%', ...props }: HeartIc
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
+        style={{ color: 'var(--color-primary)', ...style }}
         {...props}
       >
         <path
