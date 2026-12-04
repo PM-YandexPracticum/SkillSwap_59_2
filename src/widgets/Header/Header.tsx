@@ -38,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
 
-  // Tema ile ilgili kısımlar (develop'tan gelen)
+
   const { theme, toggleTheme } = useTheme()
   const themeButtonLabel = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'
 
@@ -50,7 +50,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const skillsPopoverRef = useRef<HTMLDivElement>(null)
   const notificationsPopoverRef = useRef<HTMLDivElement>(null)
 
-  // Bildirim ile ilgili kısımlar (senin kodun)
+
   const [notifications, setNotifications] = useState<Notification[]>([])
   const [hasUnread, setHasUnread] = useState(false)
   const [isNotificationsLoading, setIsNotificationsLoading] = useState(false)
@@ -174,7 +174,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
     }
   }, [openedDropdown])
 
-  // Dış tıklama, scroll ve tema (develop'tan gelen) dinleyicileri
+  // Обработка кликов вне меню, прокрутки и нажатий клавиш
   useEffect(() => {
     if (!openedDropdown) return
 
@@ -347,7 +347,6 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
         </div>
 
         <div className={styles.groupeRight}>
-          {/* Tema Butonu (develop'tan gelen) */}
           <button
             type="button"
             className={styles.iconButton}
@@ -411,7 +410,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                       <div style={{ padding: '20px', textAlign: 'center' }}>Нет уведомлений</div>
                     ) : (
                       <>
-                        {/* Yeni Bildirimler */}
+                        {/* Новые уведомления */}
                         <div className={styles.notificationSection}>
                           <div className={styles.popoverHeader}>
                             <h3 className={styles.popoverTitle}>Новые уведомления</h3>
@@ -467,7 +466,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                           )}
                         </div>
 
-                        {/* Görüntülenenler */}
+                        {/* Просмотренные уведомления */}
                         <div className={styles.notificationSection}>
                           <div className={styles.popoverHeader}>
                             <h3 className={styles.popoverTitle}>Просмотренные</h3>
