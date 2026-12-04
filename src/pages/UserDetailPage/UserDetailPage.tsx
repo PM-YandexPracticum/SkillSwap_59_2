@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams, useLocation } from 'react-router-dom'
+import { useNavigate, useParams, useLocation } from 'react-router-dom'
 import { fetchUserById } from '@/api/users'
 import { offerExchange, setFavorite } from '@/api/social'
 import type { UserDetail } from '@/shared/types'
@@ -38,27 +38,56 @@ export default function UserDetailPage() {
   const [shareError, setShareError] = useState<string | null>(null)
 
   useEffect(() => {
-    if (!id) return
+    const userId = Number(id)
+
+    if (!id || !/^\d+$/.test(id) || !Number.isSafeInteger(userId) || userId <= 0) {
+      navigate('/404', { replace: true })
+      return
+    }
+
+    let isCancelled = false
 
     const loadUser = async () => {
       try {
         setLoading(true)
-        const data = await fetchUserById(Number(id))
+        setError(null)
+        setUser(null)
+
+        const data = await fetchUserById(userId)
+
+        if (isCancelled) return
+
         setUser(data)
         setExchangeOffered(data.exchange_offered)
         setIsLiked(data.is_liked)
         setLikesCount(data.likes_count)
-        setError(null)
-      } catch {
-        setError('Не удалось загрузить данные пользователя')
+      } catch (err) {
+        if (isCancelled) return
+
+        if (
+          err instanceof Error &&
+          'statusCode' in err &&
+          err.statusCode === 404
+        ) {
+          navigate('/404', { replace: true })
+          return
+        }
+
+        setError('Не удалось загрузить данные пользователя. Попробуйте позже.')
         setUser(null)
       } finally {
-        setLoading(false)
+        if (!isCancelled) {
+          setLoading(false)
+        }
       }
     }
 
-    loadUser()
-  }, [id])
+    void loadUser()
+
+    return () => {
+      isCancelled = true
+    }
+  }, [id, navigate])
 
   const handleOfferExchange = async () => {
     if (!isAuthChecked || !currentUser) {
@@ -126,12 +155,8 @@ export default function UserDetailPage() {
 
   if (error || !user) {
     return (
-      <div className={styles.notFound}>
-        <h2>Пользователь не найден</h2>
-        <p>Проверьте правильность ссылки или вернитесь на главную</p>
-        <Link to="/" className={styles.backLink}>
-          На главную
-        </Link>
+      <div className={styles.loadError} role="alert">
+        <p>{error ?? 'Не удалось загрузить данные пользователя'}</p>
       </div>
     )
   }
@@ -288,6 +313,7 @@ export default function UserDetailPage() {
           </Button>
         </div>
       </Modal>
+
       <Modal
         isOpen={isShareModalOpen}
         onClose={() => setIsShareModalOpen(false)}
