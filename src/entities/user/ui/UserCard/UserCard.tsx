@@ -3,31 +3,13 @@ import { Button } from '@/shared/ui/Button'
 import { Tag } from '@/shared/ui/Tag'
 import { HeartIcon } from '@/shared/ui/icons'
 import type { UserCard as UserCardType } from '@/shared/types'
+import { getAgeWord } from '@/shared/lib/helpers'
 import styles from './UserCard.module.css'
 
 interface Props {
   user: UserCardType
   onLikeToggle: (id: number) => void
   onDetailsClick: (id: number) => void
-}
-
-function getAgeWord(age: number): string {
-  const lastTwoDigits = age % 100
-  const lastDigit = age % 10
-
-  if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
-    return 'лет'
-  }
-
-  if (lastDigit === 1) {
-    return 'год'
-  }
-
-  if (lastDigit >= 2 && lastDigit <= 4) {
-    return 'года'
-  }
-
-  return 'лет'
 }
 
 export function UserCard({ user, onLikeToggle, onDetailsClick }: Props) {

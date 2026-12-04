@@ -10,6 +10,7 @@ import { ImageGallery } from '@/shared/ui/ImageGallery'
 import { BellIcon, HeartIcon, MoreIcon, ShareIcon, UserIcon } from '@/shared/ui/icons'
 import { useAppSelector } from '@/store/hooks'
 import { SimilarOffers } from '@/widgets/SimilarOffers'
+import { getAgeWord } from '@/shared/lib/helpers'
 import defaultImage from '@/shared/ui/ImageGallery/assets/default.png'
 import styles from './UserDetailPage.module.css'
 import { ClockIcon } from '@/shared/ui/icons'
@@ -183,7 +184,12 @@ export default function UserDetailPage() {
             <div className={styles.userText}>
               <h1 className={styles.userName}>{user.name}</h1>
               <p className={styles.userMeta}>
-                {[user.city, user.age && `${user.age} года`].filter(Boolean).join(', ')}
+                {[
+                  user.city,
+                  user.age !== null ? `${user.age} ${getAgeWord(user.age)}` : null,
+                ]
+                  .filter(Boolean)
+                  .join(', ')}
               </p>
             </div>
           </div>
