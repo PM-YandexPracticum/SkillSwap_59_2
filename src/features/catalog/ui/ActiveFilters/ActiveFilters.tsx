@@ -21,22 +21,23 @@ export const ActiveFilters = ({
   }
 
   return (
-    <div className={styles.list} role="list">
+    <ul className={styles.list}>
       {items.map((item) => (
-        <button
-          key={item.id}
-          type="button"
-          className={styles.chip}
-          onClick={() => onRemove(item.id)}
-          aria-label={`Удалить фильтр ${item.label}`}
-        >
-          <span>{item.label}</span>
-          <span className={styles.icon} aria-hidden="true">
-            <CloseIcon />
-          </span>
-        </button>
+        <li key={item.id}>
+          <button
+            type="button"
+            className={styles.chip}
+            onClick={() => onRemove(item.id)}
+            aria-label={`Удалить фильтр ${item.label}`}
+          >
+            <span>{item.label}</span>
+            <span className={styles.icon} aria-hidden="true">
+              <CloseIcon />
+            </span>
+          </button>
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }
 
