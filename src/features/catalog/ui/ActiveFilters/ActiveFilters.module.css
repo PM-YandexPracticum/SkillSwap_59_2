@@ -3,6 +3,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
+  list-style-type: '';
 }
 
 .chip {
