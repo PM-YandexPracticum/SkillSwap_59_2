@@ -278,12 +278,12 @@ export default function UserDetailPage() {
         ariaLabel="Вы предложили обмен"
       >
         <div className={styles.modalContent}>
-          <BellIcon size={48} />
+          <BellIcon size={100} />
           <h3 className={styles.modalTitle}>Вы предложили обмен</h3>
           <p className={styles.modalText}>
-            Пользователь получит уведомление и сможет принять или отклонить ваше предложение.
+            Теперь дождитесь подтверждения. Вам придёт уведомление.
           </p>
-          <Button variant="primary" onClick={() => setIsModalOpen(false)}>
+          <Button variant="primary" className={styles.modalButton} onClick={() => setIsModalOpen(false)}>
             Готово
           </Button>
         </div>
@@ -294,12 +294,12 @@ export default function UserDetailPage() {
         ariaLabel="Ссылка скопирована"
       >
         <div className={styles.modalContent}>
-          <BellIcon size={48} />
+          <BellIcon size={100} />
           <h3 className={styles.modalTitle}>Ссылка скопирована</h3>
           <p className={styles.modalText}>
             Вы можете поделиться профилем пользователя, вставив ссылку в любое место.
           </p>
-          <Button variant="primary" onClick={() => setIsShareModalOpen(false)}>
+          <Button variant="primary" className={styles.modalButton} onClick={() => setIsShareModalOpen(false)}>
             Готово
           </Button>
         </div>
