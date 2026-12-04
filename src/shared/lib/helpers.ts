@@ -13,6 +13,26 @@ export function truncate(str: string, maxLength: number): string {
   return str.slice(0, maxLength).trimEnd() + '...'
 }
 
+/** Возвращает правильное склонение слова для возраста */
+export function getAgeWord(age: number): string {
+  const lastTwoDigits = age % 100
+  const lastDigit = age % 10
+
+  if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
+    return 'лет'
+  }
+
+  if (lastDigit === 1) {
+    return 'год'
+  }
+
+  if (lastDigit >= 2 && lastDigit <= 4) {
+    return 'года'
+  }
+
+  return 'лет'
+}
+
 /** Генерирует уникальный id */
 export function generateId(): string {
   return crypto.randomUUID()
