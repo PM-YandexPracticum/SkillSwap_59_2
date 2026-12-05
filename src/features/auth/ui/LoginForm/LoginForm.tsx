@@ -7,12 +7,14 @@ import styles from './LoginForm.module.css'
 
 type LoginFormProps = {
   onSubmit: (data: LoginInput) => void
+  onInputChange?: () => void
   isLoading?: boolean
   error?: string | null
 }
 
 export const LoginForm = ({
   onSubmit,
+  onInputChange,
   isLoading: externalLoading,
   error: externalError,
 }: LoginFormProps) => {
@@ -57,7 +59,11 @@ export const LoginForm = ({
         label="Email"
         placeholder="Введите email"
         value={email}
-        onChange={(event) => setEmail(event.target.value)}
+        onChange={(event) => {
+          setEmail(event.target.value)
+          setEmailError(null)
+          onInputChange?.()
+        }}
         isError={Boolean(displayError)}
       />
 
@@ -66,7 +72,11 @@ export const LoginForm = ({
         type={showPassword ? 'text' : 'password'}
         placeholder="Введите ваш пароль"
         value={password}
-        onChange={(event) => setPassword(event.target.value)}
+        onChange={(event) => {
+          setPassword(event.target.value)
+          setPasswordError(null)
+          onInputChange?.()
+        }}
         iconRight={<EyeIcon />}
         onIconRightClick={() => setShowPassword((prev) => !prev)}
         isError={Boolean(displayError)}

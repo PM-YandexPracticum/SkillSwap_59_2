@@ -3,7 +3,12 @@ import { Input } from '@/shared/ui/Input'
 import React, { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
-import { logout } from '@/features/auth/model/authSlice'
+import {
+  logout,
+  selectAuthCheckError,
+  selectAuthUser,
+  selectIsAuthChecked,
+} from '@/features/auth/model/authSlice'
 import { useTheme } from '@/shared/hooks/useTheme'
 import {
   ArrowDownIcon,
@@ -43,7 +48,9 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
   const themeButtonLabel = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'
 
   const dispatch = useAppDispatch()
-  const { user, isAuthChecked, authCheckError } = useAppSelector((state) => state.auth)
+  const user = useAppSelector(selectAuthUser)
+  const isAuthChecked = useAppSelector(selectIsAuthChecked)
+  const authCheckError = useAppSelector(selectAuthCheckError)
 
   const [openedDropdown, setOpenedDropdown] = useState<OpenedDropdown>(null)
   const headerRef = useRef<HTMLElement>(null)
