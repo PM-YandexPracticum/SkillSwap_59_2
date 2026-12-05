@@ -19,10 +19,14 @@
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.dropzone:hover,
+.dropzone:hover {
+  border-color: var(--color-link);
+}
+
 .dropzone:focus-visible {
   border-color: var(--color-link);
-  outline: none;
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* Стили для состояния Drag-and-Drop */
@@ -102,4 +106,9 @@
 
 .removeButton:hover {
   color: var(--color-error);
+}
+
+.removeButton:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
 }
