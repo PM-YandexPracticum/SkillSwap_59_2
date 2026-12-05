@@ -11,7 +11,7 @@ import {
   type SkillData,
 } from '@/features/auth/ui/RegisterSkillForm'
 import { RegisterPreview } from '@/features/auth/ui/RegisterPreview'
-import { register, selectAuthError, selectAuthIsLoading } from '@/features/auth/model/authSlice'
+import { clearError, register, selectAuthError, selectAuthIsLoading } from '@/features/auth/model/authSlice'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { getCities, getCategories, getSubcategories } from '@/api'
 import type {
@@ -33,6 +33,10 @@ export default function RegisterPage() {
   const isLoading = useAppSelector(selectAuthIsLoading)
   const error = useAppSelector(selectAuthError)
   const [dataError, setDataError] = useState<string | null>(null)
+
+  const clearServerError = () => {
+    if (error) dispatch(clearError())
+  }
 
   const [step, setStep] = useState<TStep>(1)
   const [isPreviewOpen, setIsPreviewOpen] = useState(false)
@@ -60,6 +64,26 @@ export default function RegisterPage() {
   const [cities, setCities] = useState<City[]>([])
   const [categories, setCategories] = useState<Category[]>([])
   const [subcategories, setSubcategories] = useState<Subcategory[]>([])
+
+  const handleEmailChange = (value: string) => {
+    setEmail(value)
+    clearServerError()
+  }
+
+  const handlePasswordChange = (value: string) => {
+    setPassword(value)
+    clearServerError()
+  }
+
+  const handlePersonalChange = (patch: Partial<PersonalData>) => {
+    setPersonalData((prev) => ({ ...prev, ...patch }))
+    clearServerError()
+  }
+
+  const handleSkillChange = (patch: Partial<SkillData>) => {
+    setSkillData((prev) => ({ ...prev, ...patch }))
+    clearServerError()
+  }
 
   useEffect(() => {
     const loadData = async () => {
@@ -159,8 +183,8 @@ export default function RegisterPage() {
           <RegisterAccountForm
             email={email}
             password={password}
-            onEmailChange={setEmail}
-            onPasswordChange={setPassword}
+            onEmailChange={handleEmailChange}
+            onPasswordChange={handlePasswordChange}
             onNext={handleNextFromStep1}
             onLoginClick={handleLoginClick}
             error={error}
@@ -173,9 +197,7 @@ export default function RegisterPage() {
             cities={cities}
             categories={categories}
             subcategories={subcategories}
-            onChange={(patch) =>
-              setPersonalData((prev) => ({ ...prev, ...patch }))
-            }
+            onChange={handlePersonalChange}
             onBack={handleBack}
             onNext={handleNextFromStep2}
           />
@@ -186,9 +208,7 @@ export default function RegisterPage() {
             data={skillData}
             categories={categories}
             subcategories={subcategories}
-            onChange={(patch) =>
-              setSkillData((prev) => ({ ...prev, ...patch }))
-            }
+            onChange={handleSkillChange}
             onBack={handleBack}
             onNext={handleNextFromStep3}
           />

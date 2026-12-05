@@ -75,7 +75,11 @@ export const logout = createAsyncThunk('auth/logout', async () => {
 const authSlice = createSlice({
   name: 'auth',
   initialState,
-  reducers: {},
+  reducers: {
+    clearError: (state) => {
+      state.error = null
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(checkAuth.fulfilled, (state, action) => {
@@ -127,6 +131,8 @@ const authSlice = createSlice({
       })
   },
 })
+
+export const { clearError } = authSlice.actions
 
 export const selectAuthUser = (state: RootState) => state.auth.user
 export const selectIsAuthChecked = (state: RootState) => state.auth.isAuthChecked
