@@ -29,15 +29,39 @@ export const checkAuth = createAsyncThunk('auth/checkAuth', async () => {
   }
 })
 
-export const login = createAsyncThunk('auth/login', async (data: LoginInput) => {
-  const response = await loginUser(data)
-  return response.user
-})
+export const login = createAsyncThunk<CurrentUser, LoginInput, { rejectValue: string }>(
+  'auth/login',
+  async (data, { rejectWithValue }) => {
+    try {
+      const response = await loginUser(data)
+      return response.user
+    } catch (error) {
+      const message =
+        error instanceof Error && 'statusCode' in error && error.message
+          ? error.message
+          : 'Не удалось войти'
 
-export const register = createAsyncThunk('auth/register', async (data: RegisterInput) => {
-  const response = await registerUser(data)
-  return response.user
-})
+      return rejectWithValue(message)
+    }
+  },
+)
+
+export const register = createAsyncThunk<CurrentUser, RegisterInput, { rejectValue: string }>(
+  'auth/register',
+  async (data, { rejectWithValue }) => {
+    try {
+      const response = await registerUser(data)
+      return response.user
+    } catch (error) {
+      const message =
+        error instanceof Error && 'statusCode' in error && error.message
+          ? error.message
+          : 'Не удалось зарегистрироваться'
+
+      return rejectWithValue(message)
+    }
+  },
+)
 
 export const logout = createAsyncThunk('auth/logout', async () => {
   try {
@@ -74,7 +98,7 @@ const authSlice = createSlice({
       })
       .addCase(login.rejected, (state, action) => {
         state.isLoading = false
-        state.error = action.error.message ?? 'Не удалось войти'
+        state.error = action.payload ?? 'Не удалось войти'
       })
       .addCase(register.pending, (state) => {
         state.isLoading = true
@@ -88,7 +112,7 @@ const authSlice = createSlice({
       })
       .addCase(register.rejected, (state, action) => {
         state.isLoading = false
-        state.error = action.error.message ?? 'Не удалось зарегистрироваться'
+        state.error = action.payload ?? 'Не удалось зарегистрироваться'
       })
       .addCase(logout.pending, (state) => {
         state.isLoading = true

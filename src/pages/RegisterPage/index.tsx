@@ -130,10 +130,7 @@ export default function RegisterPage() {
       setIsPreviewOpen(false)
       setIsSuccessModalOpen(true)
     } catch (err) {
-      const errorMessage =
-        err instanceof Error ? err.message : 'Неизвестная ошибка'
-
-      console.error('Ошибка регистрации:', errorMessage)
+      console.error('Ошибка регистрации:', err)
     }
   }
 
