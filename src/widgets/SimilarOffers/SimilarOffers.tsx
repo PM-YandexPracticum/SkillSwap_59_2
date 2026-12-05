@@ -3,6 +3,7 @@ import type { MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { fetchUsers, setFavorite } from '@/api'
+import { selectAuthUser } from '@/features/auth/model/authSlice'
 import { UserCard } from '@/entities/user/ui/UserCard'
 import { ROUTES } from '@/shared/lib/constants'
 import type { UserCard as UserCardType } from '@/shared/types'
@@ -19,7 +20,7 @@ export type SimilarOffersProps = {
 
 export const SimilarOffers = ({ userId, categoryId }: SimilarOffersProps) => {
   const navigate = useNavigate()
-  const currentUser = useAppSelector((state) => state.auth.user)
+  const currentUser = useAppSelector(selectAuthUser)
   const titleId = useId()
   const prevButtonRef = useRef<HTMLButtonElement>(null)
   const nextButtonRef = useRef<HTMLButtonElement>(null)

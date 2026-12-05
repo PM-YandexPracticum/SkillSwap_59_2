@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { getCities, updateMe, uploadMyAvatar } from '@/api'
 import type { City, CurrentUser, ProfileUpdate } from '@/shared/types'
-import { checkAuth } from '@/features/auth/model/authSlice'
+import { checkAuth, selectAuthUser } from '@/features/auth/model/authSlice'
 import { ProfileSidebar } from '@/features/profile/ui/ProfileSidebar'
 import { PersonalDataForm } from '@/features/profile/ui/PersonalDataForm'
 import type { ProfileFormData } from '@/features/profile/ui/PersonalDataForm'
@@ -111,7 +111,7 @@ const ProfileContent = ({ user }: ProfileContentProps) => {
 }
 
 export default function ProfilePage() {
-  const user = useAppSelector((state) => state.auth.user)
+  const user = useAppSelector(selectAuthUser)
 
   if (!user) return null
 

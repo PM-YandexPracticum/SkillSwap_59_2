@@ -11,7 +11,7 @@ import {
   type SkillData,
 } from '@/features/auth/ui/RegisterSkillForm'
 import { RegisterPreview } from '@/features/auth/ui/RegisterPreview'
-import { register } from '@/features/auth/model/authSlice'
+import { register, selectAuthError, selectAuthIsLoading } from '@/features/auth/model/authSlice'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { getCities, getCategories, getSubcategories } from '@/api'
 import type {
@@ -30,7 +30,8 @@ export default function RegisterPage() {
   const navigate = useNavigate()
   const dispatch = useAppDispatch()
 
-  const { isLoading, error } = useAppSelector((state) => state.auth)
+  const isLoading = useAppSelector(selectAuthIsLoading)
+  const error = useAppSelector(selectAuthError)
   const [dataError, setDataError] = useState<string | null>(null)
 
   const [step, setStep] = useState<TStep>(1)

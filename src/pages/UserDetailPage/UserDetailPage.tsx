@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams, useLocation } from 'react-router-dom'
 import { fetchUserById } from '@/api/users'
 import { offerExchange, setFavorite } from '@/api/social'
+import { selectAuthUser, selectIsAuthChecked } from '@/features/auth/model/authSlice'
 import type { UserDetail } from '@/shared/types'
 import { Modal } from '@/shared/ui/Modal'
 import { Button } from '@/shared/ui/Button'
@@ -19,7 +20,8 @@ export default function UserDetailPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const location = useLocation()
-  const { user: currentUser, isAuthChecked } = useAppSelector((state) => state.auth)
+  const currentUser = useAppSelector(selectAuthUser)
+  const isAuthChecked = useAppSelector(selectIsAuthChecked)
 
   const [user, setUser] = useState<UserDetail | null>(null)
   const [loading, setLoading] = useState(true)

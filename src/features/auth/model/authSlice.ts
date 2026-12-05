@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { getAuthToken, getMe, loginUser, logoutUser, registerUser } from '@/api'
 import type { CurrentUser, LoginInput, RegisterInput } from '@/shared/types'
+import type { RootState } from '@/store'
 
 interface AuthState {
   user: CurrentUser | null
@@ -126,5 +127,11 @@ const authSlice = createSlice({
       })
   },
 })
+
+export const selectAuthUser = (state: RootState) => state.auth.user
+export const selectIsAuthChecked = (state: RootState) => state.auth.isAuthChecked
+export const selectAuthCheckError = (state: RootState) => state.auth.authCheckError
+export const selectAuthIsLoading = (state: RootState) => state.auth.isLoading
+export const selectAuthError = (state: RootState) => state.auth.error
 
 export default authSlice.reducer
