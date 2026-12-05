@@ -59,9 +59,9 @@
 }
 
 /* Фокус с клавиатуры */
-.input:focus-visible+.box {
-  box-shadow: 0 0 0 3px var(--color-focus-shadow);
-  outline: none;
+.input:focus-visible + .box {
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* Текст */
