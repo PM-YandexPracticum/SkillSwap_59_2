@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Checkbox } from '@/shared/ui/Checkbox'
 import { ArrowDownIcon } from '@/shared/ui/icons'
 import type { Category } from '@/shared/types'
@@ -15,6 +15,8 @@ export const SkillsFilter = ({
   selectedSubcategoryIds,
   onChange,
 }: SkillsFilterProps) => {
+  const listId = useId()
+  const categoriesListId = `${listId}-categories`
   const [expandedCategories, setExpandedCategories] = useState<number[]>([])
   const [showAllCategories, setShowAllCategories] = useState(false)
 
@@ -48,7 +50,7 @@ export const SkillsFilter = ({
     <div className={styles.container}>
       <h3 className={styles.title}>Навыки</h3>
 
-      <div className={styles.list}>
+      <div id={categoriesListId} className={styles.list}>
         {visibleCategories.map((category) => {
           const subIds = category.subcategories.map((s) => s.id)
           const selectedInCategory = subIds.filter((id) => selectedSubcategoryIds.includes(id))
@@ -58,6 +60,7 @@ export const SkillsFilter = ({
             selectedInCategory.length > 0 && selectedInCategory.length < subIds.length
 
           const isExpanded = expandedCategories.includes(category.id)
+          const subcategoriesListId = `${listId}-category-${category.id}`
 
           return (
             <div key={category.id} className={styles.categoryBlock}>
@@ -74,26 +77,29 @@ export const SkillsFilter = ({
                   type="button"
                   className={`${styles.expandButton} ${isExpanded ? styles.expanded : ''}`}
                   onClick={() => toggleCategoryExpand(category.id)}
-                  aria-label={isExpanded ? 'Свернуть' : 'Развернуть'}
+                  aria-label={`${isExpanded ? 'Свернуть' : 'Развернуть'} категорию «${category.name}»`}
                   aria-expanded={isExpanded}
+                  aria-controls={subcategoriesListId}
                 >
                   <ArrowDownIcon size={16} />
                 </button>
               </div>
 
-              {isExpanded && (
-                <div className={styles.subcategoriesList}>
-                  {category.subcategories.map((sub) => (
-                    <Checkbox
-                      key={sub.id}
-                      checked={selectedSubcategoryIds.includes(sub.id)}
-                      onChange={(checked) => handleSubcategoryToggle(sub.id, checked)}
-                    >
-                      {sub.name}
-                    </Checkbox>
-                  ))}
-                </div>
-              )}
+              <div
+                id={subcategoriesListId}
+                className={styles.subcategoriesList}
+                hidden={!isExpanded}
+              >
+                {category.subcategories.map((sub) => (
+                  <Checkbox
+                    key={sub.id}
+                    checked={selectedSubcategoryIds.includes(sub.id)}
+                    onChange={(checked) => handleSubcategoryToggle(sub.id, checked)}
+                  >
+                    {sub.name}
+                  </Checkbox>
+                ))}
+              </div>
             </div>
           )
         })}
@@ -104,6 +110,8 @@ export const SkillsFilter = ({
           type="button"
           className={styles.showAllButton}
           onClick={() => setShowAllCategories((prev) => !prev)}
+          aria-expanded={showAllCategories}
+          aria-controls={categoriesListId}
         >
           {showAllCategories ? 'Свернуть' : 'Все категории'}
           <span className={`${styles.showAllIcon} ${showAllCategories ? styles.expanded : ''}`}>
