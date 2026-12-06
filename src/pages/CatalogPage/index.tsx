@@ -13,6 +13,7 @@ import { useInfiniteUsers } from '@/shared/lib/hooks/useInfiniteUsers'
 import { SortIcon } from '@/shared/ui/icons'
 import { fetchUsers } from '@/api'
 import { setFavorite } from '@/api/social'
+import { selectAuthUser } from '@/features/auth/model/authSlice'
 import { useAppSelector } from '@/store/hooks'
 import { ROUTES } from '@/shared/lib/constants'
 import styles from './CatalogPage.module.css'
@@ -25,7 +26,7 @@ export default function CatalogPage() {
   const [searchParams] = useSearchParams()
   const searchQuery = searchParams.get('search') ?? ''
 
-  const currentUser = useAppSelector((state) => state.auth.user)
+  const currentUser = useAppSelector(selectAuthUser)
 
   const [categories, setCategories] = useState<Category[]>([])
   const [cities, setCities] = useState<City[]>([])

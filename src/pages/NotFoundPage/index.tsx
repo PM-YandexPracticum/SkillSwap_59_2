@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Button } from '@/shared/ui/Button'
+import buttonStyles from '@/shared/ui/Button/Button.module.css'
+import { ROUTES } from '@/shared/lib/constants'
 import styles from './NotFoundPage.module.css'
 
 export default function NotFoundPage() {
@@ -27,13 +29,16 @@ export default function NotFoundPage() {
           </div>
 
           <div className={styles.buttonContainer}>
-            <Button className={styles.button} type="button" variant="secondary">
+            <Button type="button" variant="secondary">
               Сообщить об ошибке
             </Button>
 
-            <Button className={styles.button} type="button">
-              <Link to="/">На главную</Link>
-            </Button>
+            <Link
+              to={ROUTES.HOME}
+              className={`${buttonStyles.button} ${buttonStyles.primary} ${styles.homeLink}`}
+            >
+              На главную
+            </Link>
           </div>
         </div>
       </div>

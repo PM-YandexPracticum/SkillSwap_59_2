@@ -33,7 +33,6 @@
   text-align: center;
 }
 
-
 .textContainer h1 {
   color: var(--color-text);
   font-family: Jost, var(--font-sans);
@@ -53,10 +52,13 @@
   letter-spacing: 0.02em;
 }
 
-
 .buttonContainer {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
   max-height: 48px;
+}
+
+.homeLink {
+  text-decoration: none;
 }

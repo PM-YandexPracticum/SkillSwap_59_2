@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { getAuthToken, getMe, loginUser, logoutUser, registerUser } from '@/api'
 import type { CurrentUser, LoginInput, RegisterInput } from '@/shared/types'
+import type { RootState } from '@/store'
 
 interface AuthState {
   user: CurrentUser | null
@@ -29,15 +30,39 @@ export const checkAuth = createAsyncThunk('auth/checkAuth', async () => {
   }
 })
 
-export const login = createAsyncThunk('auth/login', async (data: LoginInput) => {
-  const response = await loginUser(data)
-  return response.user
-})
+export const login = createAsyncThunk<CurrentUser, LoginInput, { rejectValue: string }>(
+  'auth/login',
+  async (data, { rejectWithValue }) => {
+    try {
+      const response = await loginUser(data)
+      return response.user
+    } catch (error) {
+      const message =
+        error instanceof Error && 'statusCode' in error && error.message
+          ? error.message
+          : 'Не удалось войти'
 
-export const register = createAsyncThunk('auth/register', async (data: RegisterInput) => {
-  const response = await registerUser(data)
-  return response.user
-})
+      return rejectWithValue(message)
+    }
+  },
+)
+
+export const register = createAsyncThunk<CurrentUser, RegisterInput, { rejectValue: string }>(
+  'auth/register',
+  async (data, { rejectWithValue }) => {
+    try {
+      const response = await registerUser(data)
+      return response.user
+    } catch (error) {
+      const message =
+        error instanceof Error && 'statusCode' in error && error.message
+          ? error.message
+          : 'Не удалось зарегистрироваться'
+
+      return rejectWithValue(message)
+    }
+  },
+)
 
 export const logout = createAsyncThunk('auth/logout', async () => {
   try {
@@ -50,7 +75,11 @@ export const logout = createAsyncThunk('auth/logout', async () => {
 const authSlice = createSlice({
   name: 'auth',
   initialState,
-  reducers: {},
+  reducers: {
+    clearError: (state) => {
+      state.error = null
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(checkAuth.fulfilled, (state, action) => {
@@ -74,7 +103,7 @@ const authSlice = createSlice({
       })
       .addCase(login.rejected, (state, action) => {
         state.isLoading = false
-        state.error = action.error.message ?? 'Не удалось войти'
+        state.error = action.payload ?? 'Не удалось войти'
       })
       .addCase(register.pending, (state) => {
         state.isLoading = true
@@ -88,7 +117,7 @@ const authSlice = createSlice({
       })
       .addCase(register.rejected, (state, action) => {
         state.isLoading = false
-        state.error = action.error.message ?? 'Не удалось зарегистрироваться'
+        state.error = action.payload ?? 'Не удалось зарегистрироваться'
       })
       .addCase(logout.pending, (state) => {
         state.isLoading = true
@@ -102,5 +131,13 @@ const authSlice = createSlice({
       })
   },
 })
+
+export const { clearError } = authSlice.actions
+
+export const selectAuthUser = (state: RootState) => state.auth.user
+export const selectIsAuthChecked = (state: RootState) => state.auth.isAuthChecked
+export const selectAuthCheckError = (state: RootState) => state.auth.authCheckError
+export const selectAuthIsLoading = (state: RootState) => state.auth.isLoading
+export const selectAuthError = (state: RootState) => state.auth.error
 
 export default authSlice.reducer
