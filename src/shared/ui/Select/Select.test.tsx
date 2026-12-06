@@ -110,4 +110,44 @@ describe('Select', () => {
     expect(hidden.name).toBe('language');
     expect(hidden.value).toBe('ru');
   });
+
+  it('без новых пропсов не добавляет кнопке подпись и ошибку', () => {
+    render(<Select options={options} value="" onChange={() => { }} />);
+
+    const trigger = screen.getByRole('button');
+    expect(trigger).not.toHaveAttribute('id');
+    expect(trigger).not.toHaveAttribute('aria-labelledby');
+    expect(trigger).not.toHaveAttribute('aria-invalid');
+    expect(trigger).not.toHaveAttribute('aria-describedby');
+  });
+
+  it('называет кнопку подписью и выбранным значением', () => {
+    render(
+      <>
+        <span id="language-label">Язык</span>
+        <Select options={options} value="en" onChange={() => { }} labelId="language-label" />
+      </>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Язык English' })).toBeInTheDocument();
+  });
+
+  it('помечает кнопку ошибкой и связывает с ней текст ошибки', () => {
+    render(
+      <>
+        <Select
+          options={options}
+          value=""
+          onChange={() => { }}
+          isError
+          aria-describedby="language-error"
+        />
+        <p id="language-error">Выберите язык</p>
+      </>,
+    );
+
+    const trigger = screen.getByRole('button');
+    expect(trigger).toHaveAttribute('aria-invalid', 'true');
+    expect(trigger).toHaveAccessibleDescription('Выберите язык');
+  });
 });

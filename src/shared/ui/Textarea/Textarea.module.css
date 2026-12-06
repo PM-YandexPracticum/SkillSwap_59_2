@@ -41,6 +41,10 @@
   );
 }
 
+.fieldError {
+  border-color: var(--color-error);
+}
+
 .icon {
   position: absolute;
   inset-block: 0;
@@ -53,4 +57,11 @@
   margin-block: auto;
   color: var(--color-text-secondary);
   pointer-events: none;
+}
+
+.errorText {
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-xs);
+  letter-spacing: var(--font-letter-spacing);
+  color: var(--color-error);
 }

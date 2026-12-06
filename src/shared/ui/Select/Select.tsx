@@ -3,6 +3,7 @@ import {
   useState,
   useRef,
   useEffect,
+  useId,
   type HTMLAttributes,
   type KeyboardEvent,
 } from 'react'
@@ -21,6 +22,8 @@ export interface SelectProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onCha
   placeholder?: string
   disabled?: boolean
   name?: string
+  labelId?: string
+  isError?: boolean
 }
 
 export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
@@ -31,13 +34,17 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
     placeholder = 'Не указано',
     disabled = false,
     name,
+    labelId,
+    isError = false,
     className,
+    'aria-describedby': ariaDescribedBy,
     ...props
   },
   ref,
 ) {
   const [isOpen, setIsOpen] = useState(false)
   const selectRef = useRef<HTMLDivElement>(null)
+  const triggerId = useId()
 
   const currentOption = options.find((opt) => opt.value === value)
   const displayText = currentOption ? currentOption.label : placeholder
@@ -96,14 +103,18 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(function Select(
       {...props}
     >
       <button
+        id={labelId ? triggerId : undefined}
         type="button"
-        className={styles.trigger}
+        className={isError ? `${styles.trigger} ${styles.triggerError}` : styles.trigger}
         onClick={() => !disabled && setIsOpen((prev) => !prev)}
         onKeyDown={handleKeyDown}
         disabled={disabled}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-disabled={disabled}
+        aria-labelledby={labelId ? `${labelId} ${triggerId}` : undefined}
+        aria-invalid={isError || undefined}
+        aria-describedby={ariaDescribedBy}
       >
         <span className={`${styles.value} ${isPlaceholder ? styles.placeholder : ''}`}>
           {displayText}
