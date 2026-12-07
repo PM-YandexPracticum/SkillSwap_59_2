@@ -90,7 +90,10 @@ export const SkillImagesPicker = ({ files, onChange }: SkillImagesPickerProps) =
         role="button"
         tabIndex={0}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') handleZoneClick()
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            handleZoneClick()
+          }
         }}
       >
         <p className={styles.text}>Перетащите или выберите изображения навыка</p>
