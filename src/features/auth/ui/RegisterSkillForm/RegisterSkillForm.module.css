@@ -13,13 +13,6 @@
   gap: var(--space-xs);
 }
 
-/* Ошибка валидации */
-.error {
-  font-size: var(--font-size-sm);
-  line-height: var(--font-line-height-sm);
-  color: var(--color-error);
-}
-
 /* Кнопки */
 .actions {
   display: flex;

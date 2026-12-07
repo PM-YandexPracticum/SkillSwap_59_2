@@ -38,6 +38,15 @@ export const SixRows: Story = {
   args: { rows: 6 },
 }
 
+export const WithError: Story = {
+  args: {
+    label: 'Описание',
+    placeholder: 'Коротко опишите, чему можете научить',
+    isError: true,
+    errorText: 'Введите описание',
+  },
+}
+
 export const Disabled: Story = {
   args: { disabled: true, defaultValue: 'Люблю учиться новому и делиться знаниями.' },
   parameters: {

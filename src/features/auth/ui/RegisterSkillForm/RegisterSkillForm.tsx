@@ -96,8 +96,9 @@ export const RegisterSkillForm = ({
           placeholder="Введите название вашего навыка"
           value={data.skill_title}
           onChange={handleTitleChange}
+          isError={Boolean(errors.skill_title)}
+          errorText={errors.skill_title}
         />
-        {errors.skill_title && <span className={styles.error}>{errors.skill_title}</span>}
       </div>
 
       <div className={styles.field}>
@@ -106,10 +107,8 @@ export const RegisterSkillForm = ({
           subcategories={subcategories}
           selectedSubcategoryId={data.teach_subcategory_id}
           onChange={handleSubcategoryChange}
+          subcategoryErrorText={errors.teach_subcategory_id}
         />
-        {errors.teach_subcategory_id && (
-          <span className={styles.error}>{errors.teach_subcategory_id}</span>
-        )}
       </div>
 
       <div className={styles.field}>
@@ -118,10 +117,9 @@ export const RegisterSkillForm = ({
           placeholder="Коротко опишите, чему можете научить"
           value={data.skill_description}
           onChange={handleDescriptionChange}
+          isError={Boolean(errors.skill_description)}
+          errorText={errors.skill_description}
         />
-        {errors.skill_description && (
-          <span className={styles.error}>{errors.skill_description}</span>
-        )}
       </div>
 
       <div className={styles.field}>

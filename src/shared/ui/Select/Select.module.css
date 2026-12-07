@@ -46,6 +46,10 @@
   outline-offset: var(--focus-ring-offset);
 }
 
+.trigger.triggerError {
+  border-color: var(--color-error);
+}
+
 /* Текст внутри */
 .value {
   flex-grow: 1;

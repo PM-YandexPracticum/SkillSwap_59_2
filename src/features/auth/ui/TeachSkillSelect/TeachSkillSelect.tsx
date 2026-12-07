@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useId } from 'react'
 import { Select } from '@/shared/ui/Select'
 import type { Category, Subcategory } from '@/shared/types'
 import styles from './TeachSkillSelect.module.css'
@@ -8,6 +8,7 @@ export type TeachSkillSelectProps = {
   subcategories: Subcategory[]
   selectedSubcategoryId: number | null
   onChange: (id: number | null) => void
+  subcategoryErrorText?: string
 }
 
 export const TeachSkillSelect = ({
@@ -15,8 +16,13 @@ export const TeachSkillSelect = ({
   subcategories,
   selectedSubcategoryId,
   onChange,
+  subcategoryErrorText,
 }: TeachSkillSelectProps) => {
   const [categoryId, setCategoryId] = useState<number | null>(null)
+  const id = useId()
+  const categoryLabelId = `${id}-category`
+  const subcategoryLabelId = `${id}-subcategory`
+  const subcategoryErrorId = `${id}-subcategory-error`
 
   useEffect(() => {
     if (selectedSubcategoryId === null) return
@@ -57,8 +63,11 @@ export const TeachSkillSelect = ({
   return (
     <>
       <div className={styles.field}>
-        <label className={styles.label}>Категория навыка</label>
+        <label id={categoryLabelId} className={styles.label}>
+          Категория навыка
+        </label>
         <Select
+          labelId={categoryLabelId}
           options={categories.map((cat) => ({ value: String(cat.id), label: cat.name }))}
           value={categoryId !== null ? String(categoryId) : ''}
           onChange={handleCategoryChange}
@@ -68,18 +77,30 @@ export const TeachSkillSelect = ({
       </div>
 
       <div className={styles.field}>
-        <label className={styles.label}>Подкатегория навыка</label>
-        <Select
-          options={availableSubcategories.map((sub) => ({
-            value: String(sub.id),
-            label: sub.name,
-          }))}
-          value={selectedSubcategoryId !== null ? String(selectedSubcategoryId) : ''}
-          onChange={handleSubcategoryChange}
-          placeholder="Выберите подкатегорию"
-          style={{ width: '100%', display: 'block' }}
-          disabled={availableSubcategories.length === 0}
-        />
+        <label id={subcategoryLabelId} className={styles.label}>
+          Подкатегория навыка
+        </label>
+        <div className={styles.control}>
+          <Select
+            labelId={subcategoryLabelId}
+            options={availableSubcategories.map((sub) => ({
+              value: String(sub.id),
+              label: sub.name,
+            }))}
+            value={selectedSubcategoryId !== null ? String(selectedSubcategoryId) : ''}
+            onChange={handleSubcategoryChange}
+            placeholder="Выберите подкатегорию"
+            style={{ width: '100%', display: 'block' }}
+            disabled={availableSubcategories.length === 0}
+            isError={Boolean(subcategoryErrorText)}
+            aria-describedby={subcategoryErrorText ? subcategoryErrorId : undefined}
+          />
+          {subcategoryErrorText && (
+            <p id={subcategoryErrorId} className={styles.errorText}>
+              {subcategoryErrorText}
+            </p>
+          )}
+        </div>
       </div>
     </>
   )

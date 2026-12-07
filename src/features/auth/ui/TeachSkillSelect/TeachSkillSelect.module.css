@@ -24,3 +24,16 @@
 .selectWrapper > div {
   width: 100%;
 }
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.errorText {
+  font-size: var(--font-size-xs);
+  line-height: var(--font-line-height-xs);
+  letter-spacing: var(--font-letter-spacing);
+  color: var(--color-error);
+}
