@@ -12,6 +12,7 @@ import { BellIcon, HeartIcon, MoreIcon, ShareIcon, UserIcon } from '@/shared/ui/
 import { useAppSelector } from '@/store/hooks'
 import { SimilarOffers } from '@/widgets/SimilarOffers'
 import { getAgeWord } from '@/shared/lib/helpers'
+import { createReturnState } from '@/shared/lib/returnPath'
 import defaultImage from '@/shared/ui/ImageGallery/assets/default.png'
 import styles from './UserDetailPage.module.css'
 import { ClockIcon } from '@/shared/ui/icons'
@@ -94,7 +95,7 @@ export default function UserDetailPage() {
 
   const handleOfferExchange = async () => {
     if (!isAuthChecked || !currentUser) {
-      navigate('/login', { state: { from: location.pathname } })
+      navigate('/login', { state: createReturnState(location) })
       return
     }
 
@@ -119,7 +120,7 @@ export default function UserDetailPage() {
 
   const handleToggleFavorite = async () => {
     if (!isAuthChecked || !currentUser) {
-      navigate('/login')
+      navigate('/login', { state: createReturnState(location) })
       return
     }
 

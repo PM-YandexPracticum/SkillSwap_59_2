@@ -1,11 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { fetchUsers, setFavorite } from '@/api'
 import { selectAuthUser } from '@/features/auth/model/authSlice'
 import { UserCard } from '@/entities/user/ui/UserCard'
 import { ROUTES } from '@/shared/lib/constants'
+import { createReturnState } from '@/shared/lib/returnPath'
 import type { UserCard as UserCardType } from '@/shared/types'
 import { GalleryArrowLeftIcon, GalleryArrowRightIcon } from '@/shared/ui/icons'
 import { useAppSelector } from '@/store/hooks'
@@ -20,6 +21,7 @@ export type SimilarOffersProps = {
 
 export const SimilarOffers = ({ userId, categoryId }: SimilarOffersProps) => {
   const navigate = useNavigate()
+  const location = useLocation()
   const currentUser = useAppSelector(selectAuthUser)
   const titleId = useId()
   const prevButtonRef = useRef<HTMLButtonElement>(null)
@@ -85,7 +87,7 @@ export const SimilarOffers = ({ userId, categoryId }: SimilarOffersProps) => {
 
   const handleLikeToggle = async (id: number) => {
     if (!currentUser) {
-      navigate(ROUTES.LOGIN)
+      navigate(ROUTES.LOGIN, { state: createReturnState(location) })
       return
     }
 

@@ -5,14 +5,14 @@ import { LoginForm } from '@/features/auth/ui/LoginForm'
 import { clearError, login, selectAuthError, selectAuthIsLoading } from '@/features/auth/model/authSlice'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { ROUTES } from '@/shared/lib/constants'
+import { getReturnPath } from '@/shared/lib/returnPath'
 import type { LoginInput } from '@/shared/types'
 
 export default function LoginPage() {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const location = useLocation()
-  const state = location.state as { from?: string } | null
-  const from = state?.from ?? ROUTES.HOME
+  const from = getReturnPath(location.state)
   const isLoading = useAppSelector(selectAuthIsLoading)
   const error = useAppSelector(selectAuthError)
 

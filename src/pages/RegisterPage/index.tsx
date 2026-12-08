@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { AuthLayout } from '@/features/auth/ui/AuthLayout'
 import { RegisterAccountForm } from '@/features/auth/ui/RegisterAccountForm'
 import {
@@ -14,6 +14,7 @@ import { RegisterPreview } from '@/features/auth/ui/RegisterPreview'
 import { clearError, register, selectAuthError, selectAuthIsLoading } from '@/features/auth/model/authSlice'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { getCities, getCategories, getSubcategories } from '@/api'
+import { getReturnPath } from '@/shared/lib/returnPath'
 import type {
   City,
   Category,
@@ -28,6 +29,8 @@ type TStep = 1 | 2 | 3
 
 export default function RegisterPage() {
   const navigate = useNavigate()
+  const location = useLocation()
+  const from = getReturnPath(location.state)
   const dispatch = useAppDispatch()
 
   const isLoading = useAppSelector(selectAuthIsLoading)
@@ -118,11 +121,11 @@ export default function RegisterPage() {
   }
 
   const handleClose = () => navigate('/')
-  const handleLoginClick = () => navigate('/login')
+  const handleLoginClick = () => navigate('/login', { state: { from } })
 
   const handleSuccessClose = () => {
     setIsSuccessModalOpen(false)
-    navigate('/')
+    navigate(from, { replace: true })
   }
 
   const handleConfirm = async () => {

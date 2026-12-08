@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useCallback } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { getCategories, getCities } from '@/api/catalog'
 import type { Category, City, UserCard } from '@/shared/types'
 import { FiltersPanel } from '@/features/catalog/ui/FiltersPanel/FiltersPanel'
@@ -16,15 +16,22 @@ import { setFavorite } from '@/api/social'
 import { selectAuthUser } from '@/features/auth/model/authSlice'
 import { useAppSelector } from '@/store/hooks'
 import { ROUTES } from '@/shared/lib/constants'
+import { createReturnState } from '@/shared/lib/returnPath'
+import { parseCatalogFilters, writeCatalogFilters, type CatalogFilters } from './catalogFilters'
 import styles from './CatalogPage.module.css'
-
-type SearchMode = 'all' | 'learn' | 'teach'
-type AuthorGender = 'any' | 'male' | 'female'
 
 export default function CatalogPage() {
   const navigate = useNavigate()
-  const [searchParams] = useSearchParams()
+  const location = useLocation()
+  const [searchParams, setSearchParams] = useSearchParams()
   const searchQuery = searchParams.get('search') ?? ''
+  const {
+    mode,
+    gender,
+    subcategoryIds: selectedSubcategoryIds,
+    cityIds: selectedCityIds,
+    isNewestFirst,
+  } = useMemo(() => parseCatalogFilters(searchParams), [searchParams])
 
   const currentUser = useAppSelector(selectAuthUser)
 
@@ -40,12 +47,6 @@ export default function CatalogPage() {
 
   const [pendingLikes, setPendingLikes] = useState<Set<number>>(new Set())
   const [likeError, setLikeError] = useState<string | null>(null)
-
-  const [mode, setMode] = useState<SearchMode>('all')
-  const [gender, setGender] = useState<AuthorGender>('any')
-  const [selectedSubcategoryIds, setSelectedSubcategoryIds] = useState<number[]>([])
-  const [selectedCityIds, setSelectedCityIds] = useState<number[]>([])
-  const [isNewestFirst, setIsNewestFirst] = useState(true)
 
   useEffect(() => {
     let isCancelled = false
@@ -99,7 +100,7 @@ export default function CatalogPage() {
   const handleLikeToggle = useCallback(
     async (userId: number) => {
       if (!currentUser) {
-        navigate(ROUTES.LOGIN)
+        navigate(ROUTES.LOGIN, { state: createReturnState(location) })
         return
       }
 
@@ -137,7 +138,7 @@ export default function CatalogPage() {
         })
       }
     },
-    [currentUser, navigate, pendingLikes, users],
+    [currentUser, navigate, location, pendingLikes, users],
   )
 
   const filteredUsers = useMemo(() => {
@@ -262,25 +263,28 @@ export default function CatalogPage() {
     }
   })
 
+  const updateFilters = (changes: Partial<CatalogFilters>) => {
+    setSearchParams((previous) => writeCatalogFilters(previous, changes), { replace: true })
+  }
+
   const handleRemove = (id: string) => {
     if (id === 'mode') {
-      setMode('all')
+      updateFilters({ mode: 'all' })
     } else if (id === 'gender') {
-      setGender('any')
+      updateFilters({ gender: 'any' })
     } else if (id.startsWith('subcategory:')) {
       const subcategoryId = Number(id.split(':')[1])
-      setSelectedSubcategoryIds((previous) => previous.filter((item) => item !== subcategoryId))
+      updateFilters({
+        subcategoryIds: selectedSubcategoryIds.filter((item) => item !== subcategoryId),
+      })
     } else if (id.startsWith('city:')) {
       const cityId = Number(id.split(':')[1])
-      setSelectedCityIds((previous) => previous.filter((item) => item !== cityId))
+      updateFilters({ cityIds: selectedCityIds.filter((item) => item !== cityId) })
     }
   }
 
   const handleReset = () => {
-    setMode('all')
-    setGender('any')
-    setSelectedSubcategoryIds([])
-    setSelectedCityIds([])
+    updateFilters({ mode: 'all', gender: 'any', subcategoryIds: [], cityIds: [] })
   }
 
   const onDetailsClick = (id: number) => navigate(`/user/${id}`)
@@ -316,10 +320,10 @@ export default function CatalogPage() {
           selectedSubcategoryIds={selectedSubcategoryIds}
           selectedCityIds={selectedCityIds}
           activeFiltersCount={items.length}
-          onModeChange={setMode}
-          onGenderChange={setGender}
-          onSubcategoryIdsChange={setSelectedSubcategoryIds}
-          onCityIdsChange={setSelectedCityIds}
+          onModeChange={(value) => updateFilters({ mode: value })}
+          onGenderChange={(value) => updateFilters({ gender: value })}
+          onSubcategoryIdsChange={(ids) => updateFilters({ subcategoryIds: ids })}
+          onCityIdsChange={(ids) => updateFilters({ cityIds: ids })}
           onReset={handleReset}
         />
       </aside>
@@ -358,7 +362,7 @@ export default function CatalogPage() {
                     <button
                       type="button"
                       className={styles.sortButton}
-                      onClick={() => setIsNewestFirst((prev) => !prev)}
+                      onClick={() => updateFilters({ isNewestFirst: !isNewestFirst })}
                     >
                       <SortIcon size={24} />
                       {isNewestFirst ? 'Сначала новые' : 'Сначала старые'}

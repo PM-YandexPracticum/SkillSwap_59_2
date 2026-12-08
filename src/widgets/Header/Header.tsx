@@ -29,6 +29,7 @@ import {
 } from '@/api/notifications'
 import type { Notification } from '@/shared/types'
 import { formatNotificationDate } from '@/shared/lib/helpers'
+import { createReturnState } from '@/shared/lib/returnPath'
 
 import styles from './Header.module.css'
 
@@ -374,7 +375,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                 variant="secondary"
                 onClick={() => {
                   closeDropdowns()
-                  navigate('/login')
+                  navigate('/login', { state: createReturnState(location) })
                 }}
               >
                 Войти
@@ -383,7 +384,7 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
                 variant="primary"
                 onClick={() => {
                   closeDropdowns()
-                  navigate('/register')
+                  navigate('/register', { state: createReturnState(location) })
                 }}
               >
                 Зарегистрироваться
