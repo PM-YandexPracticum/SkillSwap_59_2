@@ -71,19 +71,20 @@ export const SkillsFilter = ({
                   checked={isChecked}
                   indeterminate={isIndeterminate}
                   onChange={(checked) => handleCategoryToggle(category, checked)}
-                >
-                  {category.name}
-                </Checkbox>
+                  aria-label={`Выбрать все: ${category.name}`}
+                />
 
                 <button
                   type="button"
                   className={`${styles.expandButton} ${isExpanded ? styles.expanded : ''}`}
                   onClick={() => toggleCategoryExpand(category.id)}
-                  aria-label={`${isExpanded ? 'Свернуть' : 'Развернуть'} категорию «${category.name}»`}
                   aria-expanded={isExpanded}
                   aria-controls={subcategoriesListId}
                 >
-                  <ArrowDownIcon size={16} />
+                  {category.name}
+                  <span className={styles.expandIcon} aria-hidden="true">
+                    <ArrowDownIcon size={16} />
+                  </span>
                 </button>
               </div>
 

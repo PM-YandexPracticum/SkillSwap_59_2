@@ -190,6 +190,11 @@ button {
   font: inherit;
 }
 
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-link);
+  outline-offset: var(--focus-ring-offset);
+}
+
 .visually-hidden {
   position: absolute;
   inline-size: 1px;
