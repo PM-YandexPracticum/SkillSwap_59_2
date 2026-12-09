@@ -9,9 +9,17 @@ type CitySelectProps = {
   cities: City[]
   selectedCityId: number | null
   onCityChange: (cityId: number | null) => void
+  isError?: boolean
+  'aria-describedby'?: string
 }
 
-export const CitySelect = ({ cities, selectedCityId, onCityChange }: CitySelectProps) => {
+export const CitySelect = ({
+  cities,
+  selectedCityId,
+  onCityChange,
+  isError = false,
+  'aria-describedby': ariaDescribedBy,
+}: CitySelectProps) => {
   const [isOpen, setIsOpen] = useState(false)
   const [query, setQuery] = useState('')
 
@@ -89,6 +97,8 @@ export const CitySelect = ({ cities, selectedCityId, onCityChange }: CitySelectP
           onChange={(event) => handleSearch(event.target.value)}
           aria-expanded={isOpen}
           aria-controls={isOpen ? listId : undefined}
+          isError={isError}
+          aria-describedby={ariaDescribedBy}
           autoComplete="off"
           spellCheck={false}
         />

@@ -13,7 +13,7 @@ export const SocialAuthButtons = (): JSX.Element => {
           Продолжить с Apple
         </Button>
       </div>
-      <div className={styles.divider} role="seperator" aria-label="или">
+      <div className={styles.divider} role="separator" aria-label="или">
         <span className={styles.dividerText}>или</span>
       </div>
     </>

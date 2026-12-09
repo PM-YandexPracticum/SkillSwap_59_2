@@ -21,9 +21,16 @@ const YEARS = Array.from({ length: CURRENT_YEAR - 1920 + 1 }, (_, i) => CURRENT_
 export type BirthDatePickerProps = {
   value: string // '' or YYYY-MM-DD
   onChange: (value: string) => void
+  isError?: boolean
+  'aria-describedby'?: string
 }
 
-export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({ value, onChange }) => {
+export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({
+  value,
+  onChange,
+  isError = false,
+  'aria-describedby': ariaDescribedBy,
+}) => {
   const [isOpen, setIsOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<'month' | 'year' | null>(null)
   const headerRef = useRef<HTMLDivElement>(null)
@@ -93,6 +100,8 @@ export const BirthDatePicker: React.FC<BirthDatePickerProps> = ({ value, onChang
         locale="ru"
         dateFormat="dd.MM.yyyy"
         placeholderText="дд.мм.гггг"
+        ariaInvalid={isError ? 'true' : undefined}
+        ariaDescribedBy={ariaDescribedBy}
         maxDate={new Date()}
         popperPlacement="bottom-start"
         className={styles.input}

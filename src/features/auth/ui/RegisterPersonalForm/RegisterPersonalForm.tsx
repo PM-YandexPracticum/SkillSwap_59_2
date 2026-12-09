@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useId, useState } from 'react'
 import type { Category, City, Gender, Subcategory } from '@/shared/types'
 import { Input } from '@/shared/ui/Input'
 import { Select } from '@/shared/ui/Select'
@@ -53,9 +53,10 @@ export const RegisterPersonalForm: React.FC<RegisterPersonalFormProps> = ({
   onNext,
 }) => {
   const [errors, setErrors] = useState<FormErrors>({})
-
-  // Временное состояние категории до подключения готового WantedSkillsSelect
-  // const [selectedCategoryId, setSelectedCategoryId] = useState<string>('');
+  const errorIdPrefix = useId()
+  const birthDateErrorId = `${errorIdPrefix}-birth-date-error`
+  const cityErrorId = `${errorIdPrefix}-city-error`
+  const skillsErrorId = `${errorIdPrefix}-skills-error`
 
   const handleGenderChange = (value: string) => {
     const gender: Gender = value === 'male' || value === 'female' ? value : null
@@ -92,19 +93,6 @@ export const RegisterPersonalForm: React.FC<RegisterPersonalFormProps> = ({
     }
   }
 
-  // // Временные опции для проверки в Storybook до готовности WantedSkillsSelect
-  // const categoryOptions: SelectOption[] = categories.map((cat) => ({
-  //   value: String(cat.id),
-  //   label: cat.name,
-  // }));
-
-  // const subcategoryOptions: SelectOption[] = subcategories
-  //   .filter((sub) => String(sub.category_id) === selectedCategoryId)
-  //   .map((sub) => ({
-  //     value: String(sub.id),
-  //     label: sub.name,
-  //   }));
-
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
       <div className={styles.avatarSection}>
@@ -129,6 +117,8 @@ export const RegisterPersonalForm: React.FC<RegisterPersonalFormProps> = ({
             <span className={styles.label}>Дата рождения</span>
             <BirthDatePicker
               value={data.birth_date}
+              isError={Boolean(errors.birth_date)}
+              aria-describedby={errors.birth_date ? birthDateErrorId : undefined}
               onChange={(birth_date) => {
                 onChange({ birth_date })
                 if (errors.birth_date) {
@@ -136,7 +126,11 @@ export const RegisterPersonalForm: React.FC<RegisterPersonalFormProps> = ({
                 }
               }}
             />
-            {errors.birth_date && <p className={styles.errorText}>{errors.birth_date}</p>}
+            {errors.birth_date && (
+              <p id={birthDateErrorId} className={styles.errorText}>
+                {errors.birth_date}
+              </p>
+            )}
           </div>
 
           <div className={styles.fieldGroup}>
@@ -154,6 +148,8 @@ export const RegisterPersonalForm: React.FC<RegisterPersonalFormProps> = ({
           <CitySelect
             cities={cities}
             selectedCityId={data.city_id}
+            isError={Boolean(errors.city_id)}
+            aria-describedby={errors.city_id ? cityErrorId : undefined}
             onCityChange={(city_id) => {
               onChange({ city_id })
               if (errors.city_id) {
@@ -161,7 +157,11 @@ export const RegisterPersonalForm: React.FC<RegisterPersonalFormProps> = ({
               }
             }}
           />
-          {errors.city_id && <p className={styles.errorText}>{errors.city_id}</p>}
+          {errors.city_id && (
+            <p id={cityErrorId} className={styles.errorText}>
+              {errors.city_id}
+            </p>
+          )}
         </div>
 
         <div
@@ -171,6 +171,8 @@ export const RegisterPersonalForm: React.FC<RegisterPersonalFormProps> = ({
             categories={categories}
             subcategories={subcategories}
             selectedSubcategoryIds={data.wanted_subcategory_ids}
+            isError={Boolean(errors.wanted_subcategory_ids)}
+            aria-describedby={errors.wanted_subcategory_ids ? skillsErrorId : undefined}
             onChange={(wanted_subcategory_ids) => {
               onChange({ wanted_subcategory_ids })
               if (errors.wanted_subcategory_ids) {
@@ -182,7 +184,9 @@ export const RegisterPersonalForm: React.FC<RegisterPersonalFormProps> = ({
             }}
           />
           {errors.wanted_subcategory_ids && (
-            <p className={styles.errorText}>{errors.wanted_subcategory_ids}</p>
+            <p id={skillsErrorId} className={styles.errorText}>
+              {errors.wanted_subcategory_ids}
+            </p>
           )}
         </div>
       </div>

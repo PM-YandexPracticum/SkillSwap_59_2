@@ -2,6 +2,7 @@ import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { Button } from '@/shared/ui/Button'
 import { EyeIcon } from '@/shared/ui/icons'
 import { Input } from '@/shared/ui/Input'
+import { isValidEmail, normalizeEmail } from '@/shared/lib/email'
 import styles from './RegisterAccountForm.module.css'
 
 type RegisterAccountFormProps = {
@@ -14,12 +15,11 @@ type RegisterAccountFormProps = {
   error?: string | null
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const PASSWORD_MIN_LENGTH = 8
 
 const getEmailError = (value: string) => {
-  if (value === '') return 'Введите email'
-  if (!EMAIL_PATTERN.test(value)) return 'Некорректный формат email'
+  if (normalizeEmail(value) === '') return 'Введите email'
+  if (!isValidEmail(value)) return 'Некорректный формат email'
   return null
 }
 

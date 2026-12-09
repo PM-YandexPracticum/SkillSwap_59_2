@@ -2,6 +2,7 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { getAuthToken, getMe, loginUser, logoutUser, registerUser } from '@/api'
 import type { CurrentUser, LoginInput, RegisterInput } from '@/shared/types'
 import type { RootState } from '@/store'
+import { getLoginErrorMessage } from './loginErrors'
 
 interface AuthState {
   user: CurrentUser | null
@@ -39,7 +40,7 @@ export const login = createAsyncThunk<CurrentUser, LoginInput, { rejectValue: st
     } catch (error) {
       const message =
         error instanceof Error && 'statusCode' in error && error.message
-          ? error.message
+          ? getLoginErrorMessage(error.message)
           : 'Не удалось войти'
 
       return rejectWithValue(message)

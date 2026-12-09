@@ -1,4 +1,6 @@
 import { LoginInput } from '@/api'
+import { isValidEmail, normalizeEmail } from '@/shared/lib/email'
+import { WRONG_CREDENTIALS_MESSAGE } from '@/features/auth/model/loginErrors'
 import { Button } from '@/shared/ui/Button'
 import { EyeIcon } from '@/shared/ui/icons'
 import { Input } from '@/shared/ui/Input'
@@ -24,28 +26,26 @@ export const LoginForm = ({
   const [emailError, setEmailError] = useState<string | null>(null)
   const [passwordError, setPasswordError] = useState<string | null>(null)
   const [showPassword, setShowPassword] = useState(false)
-  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
   const handleSubmit = (e: SyntheticEvent): void => {
     e.preventDefault()
     setPasswordError(null)
     setEmailError(null)
-    const trimmedEmail = email.trim()
 
     if (password.length < 8) {
-      setPasswordError('Неверный email или пароль')
+      setPasswordError(WRONG_CREDENTIALS_MESSAGE)
       setInternalLoading(false)
       return
     }
 
-    if (!EMAIL_REGEX.test(trimmedEmail)) {
+    if (!isValidEmail(email)) {
       setEmailError('Некорректный формат email')
       setInternalLoading(false)
       return
     }
 
     setInternalLoading(true)
-    onSubmit({ email, password })
+    onSubmit({ email: normalizeEmail(email), password })
     setInternalLoading(false)
   }
 
@@ -53,7 +53,7 @@ export const LoginForm = ({
   const displayError = externalError || emailError || passwordError
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form}>
+    <form onSubmit={handleSubmit} className={styles.form} noValidate>
       <Input
         type="email"
         label="Email"

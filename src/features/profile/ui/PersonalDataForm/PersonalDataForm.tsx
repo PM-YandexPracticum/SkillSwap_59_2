@@ -8,6 +8,7 @@ import { Textarea } from '@/shared/ui/Textarea'
 import { Button } from '@/shared/ui/Button'
 import { BirthDatePicker } from '@/shared/ui/BirthDatePicker'
 import { EditIcon, EyeIcon } from '@/shared/ui/icons'
+import { isValidEmail, normalizeEmail } from '@/shared/lib/email'
 
 import styles from './PersonalDataForm.module.css'
 
@@ -34,7 +35,6 @@ const GENDER_OPTIONS: SelectOption[] = [
   { value: 'female', label: 'Женский' },
 ]
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const MIN_PASSWORD_LENGTH = 8
 
 export const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
@@ -78,9 +78,9 @@ export const PersonalDataForm: React.FC<PersonalDataFormProps> = ({
   const validate = (): boolean => {
     const nextErrors: FormErrors = {}
 
-    if (!data.email.trim()) {
+    if (!normalizeEmail(data.email)) {
       nextErrors.email = 'Введите почту'
-    } else if (!EMAIL_REGEX.test(data.email.trim())) {
+    } else if (!isValidEmail(data.email)) {
       nextErrors.email = 'Введите корректный email'
     }
 

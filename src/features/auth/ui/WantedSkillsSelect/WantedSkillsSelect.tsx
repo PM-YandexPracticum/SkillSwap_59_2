@@ -11,6 +11,8 @@ type WantedSkillsSelectProps = {
   subcategories: Subcategory[]
   selectedSubcategoryIds: number[]
   onChange: (ids: number[]) => void
+  isError?: boolean
+  'aria-describedby'?: string
 }
 
 export const WantedSkillsSelect = ({
@@ -18,6 +20,8 @@ export const WantedSkillsSelect = ({
   subcategories,
   selectedSubcategoryIds,
   onChange,
+  isError = false,
+  'aria-describedby': ariaDescribedBy,
 }: WantedSkillsSelectProps) => {
   const [selectedCategoryIds, setSelectedCategoryIds] = useState<number[]>(() => {
     const categoryIds = subcategories
@@ -175,6 +179,8 @@ export const WantedSkillsSelect = ({
           className={styles.trigger}
           onClick={() => handleDropdownToggle('subcategory')}
           aria-expanded={openDropdown === 'subcategory'}
+          aria-invalid={isError || undefined}
+          aria-describedby={ariaDescribedBy}
           iconRight={<ArrowDownIcon className={styles.arrow} />}
         >
           <span

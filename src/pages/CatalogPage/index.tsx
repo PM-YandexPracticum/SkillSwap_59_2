@@ -13,7 +13,7 @@ import { useInfiniteUsers } from '@/shared/lib/hooks/useInfiniteUsers'
 import { SortIcon } from '@/shared/ui/icons'
 import { fetchUsers } from '@/api'
 import { setFavorite } from '@/api/social'
-import { selectAuthUser } from '@/features/auth/model/authSlice'
+import { selectAuthUser, selectIsAuthChecked } from '@/features/auth/model/authSlice'
 import { useAppSelector } from '@/store/hooks'
 import { ROUTES } from '@/shared/lib/constants'
 import { createReturnState } from '@/shared/lib/returnPath'
@@ -34,6 +34,8 @@ export default function CatalogPage() {
   } = useMemo(() => parseCatalogFilters(searchParams), [searchParams])
 
   const currentUser = useAppSelector(selectAuthUser)
+  const isAuthChecked = useAppSelector(selectIsAuthChecked)
+  const currentUserId = currentUser?.id ?? null
 
   const [categories, setCategories] = useState<Category[]>([])
   const [cities, setCities] = useState<City[]>([])
@@ -73,6 +75,8 @@ export default function CatalogPage() {
   }, [])
 
   useEffect(() => {
+    if (!isAuthChecked) return
+
     let isCancelled = false
 
     setIsUsersLoading(true)
@@ -95,7 +99,7 @@ export default function CatalogPage() {
     return () => {
       isCancelled = true
     }
-  }, [])
+  }, [isAuthChecked, currentUserId])
 
   const handleLikeToggle = useCallback(
     async (userId: number) => {

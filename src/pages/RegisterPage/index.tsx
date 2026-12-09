@@ -15,6 +15,7 @@ import { clearError, register, selectAuthError, selectAuthIsLoading } from '@/fe
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { getCities, getCategories, getSubcategories } from '@/api'
 import { getReturnPath } from '@/shared/lib/returnPath'
+import { normalizeEmail } from '@/shared/lib/email'
 import type {
   City,
   Category,
@@ -138,7 +139,7 @@ export default function RegisterPage() {
     }
 
     const registerInput: RegisterInput = {
-      email,
+      email: normalizeEmail(email),
       password,
       name: personalData.name,
       birth_date: personalData.birth_date,

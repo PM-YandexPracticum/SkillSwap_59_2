@@ -7,6 +7,7 @@ import { PersonalDataForm } from '@/features/profile/ui/PersonalDataForm'
 import type { ProfileFormData } from '@/features/profile/ui/PersonalDataForm'
 import { ProfileAvatarPicker } from '@/features/profile/ui/ProfileAvatarPicker'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { normalizeEmail } from '@/shared/lib/email'
 import styles from './ProfilePage.module.css'
 
 type ProfileContentProps = {
@@ -60,7 +61,7 @@ const ProfileContent = ({ user }: ProfileContentProps) => {
     let isProfileSaved = false
 
     try {
-      await updateMe(formData)
+      await updateMe({ ...formData, email: normalizeEmail(formData.email) })
       isProfileSaved = true
       setFormData((prev) => ({ ...prev, password: undefined }))
 
