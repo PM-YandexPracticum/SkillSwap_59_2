@@ -67,11 +67,7 @@ export default function UserDetailPage() {
       } catch (err) {
         if (isCancelled) return
 
-        if (
-          err instanceof Error &&
-          'statusCode' in err &&
-          err.statusCode === 404
-        ) {
+        if (err instanceof Error && 'statusCode' in err && err.statusCode === 404) {
           navigate('/404', { replace: true })
           return
         }
@@ -186,10 +182,7 @@ export default function UserDetailPage() {
             <div className={styles.userText}>
               <h1 className={styles.userName}>{user.name}</h1>
               <p className={styles.userMeta}>
-                {[
-                  user.city,
-                  user.age !== null ? `${user.age} ${getAgeWord(user.age)}` : null,
-                ]
+                {[user.city, user.age !== null ? `${user.age} ${getAgeWord(user.age)}` : null]
                   .filter(Boolean)
                   .join(', ')}
               </p>
@@ -271,7 +264,7 @@ export default function UserDetailPage() {
                   variant={exchangeOffered ? 'secondary' : 'primary'}
                   isFullWidth
                   className={exchangeOffered ? styles.offeredButton : undefined}
-                  disabled={isSubmitting || exchangeOffered}
+                  disabled={isSubmitting || exchangeOffered || currentUser?.id === user.id}
                   onClick={handleOfferExchange}
                 >
                   {exchangeOffered ? (
@@ -279,6 +272,8 @@ export default function UserDetailPage() {
                       <ClockIcon size={20} />
                       <span>Обмен предложен</span>
                     </span>
+                  ) : currentUser?.id === user.id ? (
+                    'Предложить обмен невозможно'
                   ) : (
                     'Предложить обмен'
                   )}
@@ -316,7 +311,11 @@ export default function UserDetailPage() {
           <p className={styles.modalText}>
             Теперь дождитесь подтверждения. Вам придёт уведомление.
           </p>
-          <Button variant="primary" className={styles.modalButton} onClick={() => setIsModalOpen(false)}>
+          <Button
+            variant="primary"
+            className={styles.modalButton}
+            onClick={() => setIsModalOpen(false)}
+          >
             Готово
           </Button>
         </div>
@@ -333,7 +332,11 @@ export default function UserDetailPage() {
           <p className={styles.modalText}>
             Вы можете поделиться профилем пользователя, вставив ссылку в любое место.
           </p>
-          <Button variant="primary" className={styles.modalButton} onClick={() => setIsShareModalOpen(false)}>
+          <Button
+            variant="primary"
+            className={styles.modalButton}
+            onClick={() => setIsShareModalOpen(false)}
+          >
             Готово
           </Button>
         </div>
