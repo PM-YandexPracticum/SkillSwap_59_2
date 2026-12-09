@@ -314,4 +314,12 @@
   background: transparent;
   cursor: pointer;
   inline-size: 100%;
+  align-items: center;
 }
+
+@media (prefers-color-scheme: dark) {
+  .profileMenuItem {
+    align-items: center;
+  }
+}
+
