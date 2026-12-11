@@ -81,12 +81,16 @@
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 32px;
-  --space-2xl: 48px;
   --space-12: 12px;
   --space-20: 20px;
   --space-36: 36px;
   --space-40: 40px;
   --space-60: 60px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-40: 40px;
+  --space-48: 48px;
 
   /* Controls */
   --control-height: 48px;
